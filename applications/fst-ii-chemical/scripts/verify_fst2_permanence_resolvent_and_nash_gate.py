@@ -20,6 +20,8 @@ Datum: 2026-09-28
 
 import sys
 import json
+from pathlib import Path
+
 import numpy as np
 import scipy.linalg as la
 
@@ -271,7 +273,7 @@ def main():
         "theorem_3": t3_res
     }
 
-    out_json = "C:/Users/lukas/OneDrive/.TOPICS/.RESEARCH/.LAB/.ZETA-ZOO/FST_PRACTICAL/FST-II_Chemical/_results/FST2_R118_STANDALONE_GATE_VERIFICATION_2026-09-28.json"
+    out_json = Path(__file__).resolve().parent.parent / "results" / "FST2_R118_STANDALONE_GATE_VERIFICATION_2026-09-28.json"
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
     print(f"\nResults successfully written to: {out_json}")

@@ -1,17 +1,24 @@
 #!/bin/bash
 # =============================================================================
 # FST Computation Pipeline -- Sequential Runner
-# Runs all 4 FST computation scripts on ellmos-services after MCMC completes.
+# Runs all 4 FST computation scripts on the compute server after MCMC completes.
 #
 # Usage:
-#   1. Upload to server:  scp run_all_fst_computations.sh root@46.62.243.71:/opt/fst_calculations/
-#   2. Run:               ssh root@46.62.243.71 "nohup bash /opt/fst_calculations/run_all_fst_computations.sh > /opt/fst_calculations/pipeline.log 2>&1 &"
-#   3. Monitor:           ssh root@46.62.243.71 "tail -f /opt/fst_calculations/pipeline.log"
+#   Set COMPUTE_SSH_KEY, COMPUTE_HOST, and COMPUTE_USER locally and on the server.
+#   1. Upload:  scp -i "$COMPUTE_SSH_KEY" run_all_fst_computations.sh "$COMPUTE_USER@$COMPUTE_HOST:/opt/fst_calculations/"
+#   2. Run on the server: nohup bash /opt/fst_calculations/run_all_fst_computations.sh > /opt/fst_calculations/pipeline.log 2>&1 &
+#   3. Monitor: ssh -i "$COMPUTE_SSH_KEY" "$COMPUTE_USER@$COMPUTE_HOST" "tail -f /opt/fst_calculations/pipeline.log"
 #
 # Estimated total runtime: ~7-8 hours
 # =============================================================================
 
 set -euo pipefail
+
+if [[ -z "${COMPUTE_SSH_KEY:-}" || -z "${COMPUTE_HOST:-}" || -z "${COMPUTE_USER:-}" ]]; then
+    echo "Usage: set COMPUTE_SSH_KEY, COMPUTE_HOST, and COMPUTE_USER before running this script." >&2
+    exit 1
+fi
+
 export PYTHONIOENCODING=utf-8
 
 # Paths
@@ -145,7 +152,7 @@ if [ $FAILED -eq 0 ]; then
     echo "  $RESULTS/fst_i/stellar/"
     echo ""
     echo "Next: Download results to local machine:"
-    echo "  scp -r -i ~/.ssh/id_ed25519_mcmc root@46.62.243.71:$RESULTS/ ./results/"
+    echo "  scp -r -i \"\$COMPUTE_SSH_KEY\" \"\$COMPUTE_USER@\$COMPUTE_HOST:$RESULTS/\" ./results/"
 else
     echo "WARNING: $FAILED step(s) failed. Check log above."
 fi
