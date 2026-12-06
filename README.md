@@ -420,6 +420,8 @@ These stand independently of FST. The RFEP was abstracted from them; they are no
 <a id="numerische-validierungsskripte"></a>
 ## Numerical Validation Scripts
 
+To fetch remote MCMC results with `applications/scripts/download_mcmc_results.sh`, first set `COMPUTE_SSH_KEY`, `COMPUTE_HOST`, and `COMPUTE_USER` in the environment.
+
 | Script | Paper | Description |
 |--------|-------|-------------|
 | `masters/zookeeper/scripts/` | Zookeeper | CCM microcluster-closure reproducibility pipeline; compact outputs in `masters/zookeeper/results/` |
