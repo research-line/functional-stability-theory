@@ -1,7 +1,7 @@
 % FST-DE_DarkEnergy_Skeleton_v1_en.tex
-% Skeleton draft -- Dark Energy as Residual Vacuum Free Energy
-% Status: Research preprint v1.13; reduced result established, physical research ongoing
-% Date: 2026-03-10
+% Research preprint -- Dark Energy as Residual Vacuum Free Energy
+% Status: Research preprint v1.14; reduced result established, physical research ongoing
+% Date: 2026-03-10 (original), 2026-12-14 (revision)
 
 \documentclass[12pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
@@ -21,6 +21,12 @@
 \usepackage{geometry}
 \geometry{a4paper, margin=2.5cm}
 \usepackage[english]{babel}
+\usepackage{caption}
+\captionsetup[table]{position=above,skip=6pt}
+\captionsetup[figure]{position=below,skip=6pt}
+\usepackage[section]{placeins}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.12\textheight}
 \usepackage{xurl}
 \usepackage{microtype}
 \usepackage[unicode]{hyperref}
@@ -48,6 +54,7 @@
 \renewcommand{\bottomfraction}{0.85}
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.80}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
 \setlength{\emergencystretch}{2em}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
@@ -76,16 +83,18 @@
 \newcommand{\LIR}{\Lambda_{\mathrm{IR}}}
 \newcommand{\rhov}{\rho_{\mathrm{vac}}}
 \newcommand{\dd}{\mathrm{d}}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxivlink}[2][]{\href{https://arxiv.org/abs/#2}{\nolinkurl{arXiv:#2}}\ifx&#1&\else\ [#1]\fi}
 
-\title{\textbf{Dark Energy as Residual Vacuum Free Energy:\\
-A Thermodynamic Bound on the Cosmological Constant}\\
+\title{{\Large\textbf{Dark Energy as Residual Vacuum Free Energy:\\
+A Thermodynamic Bound on the Cosmological Constant}}\\
 \large\textit{Part of the FST Program~\cite{GeigerFST-Hub-2026}}}
 
 \author{Lukas Geiger\\
 \small Independent Researcher, Bernau, Germany\\
 \small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
 
-\date{October 2026 --- v1.13}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -93,27 +102,24 @@ A Thermodynamic Bound on the Cosmological Constant}\\
 
 % ============================================================
 \begin{abstract}\small
-We study a thermodynamic framework in which dark energy is associated with
-residual vacuum free energy. For the dimensionally closed reduced function
-\(\Phi_{\rm red}=A+B\rho\ln(\rho/\rho_{\rm Pl})+C\rho^2\), \(B,C>0\),
-we prove existence, uniqueness, strict convexity, and an explicit Lambert-\(W\)
-minimizer. The original momentum-space expression is dimensionally
-inhomogeneous and does not determine the matching coefficients.
-The scaling \(\Lambda_{\rm eff}\sim H_0^2/[c^2\ln(M_{\rm Pl}/H_0)]\)
-therefore remains an external RG-matching ansatz. It gives
-\(3.8\times10^{-55}\,{\rm m}^{-2}\), about \(290\) times below observation.
+We test whether a minimum of vacuum free energy fixes the density of dark energy.
+For \(\Phi_{\rm red}=A+B\rho\ln(\rho/\rho_{\rm Pl})+C\rho^2\) with
+\(B,C,\rho_{\rm Pl}>0\), strict convexity gives a unique Lambert-\(W\)
+minimizer. Varying \(C/B>0\) at fixed \(\rho_{\rm Pl}\) spans exactly
+\(0<\rho_\ast<\rho_{\rm Pl}/e\). An independent determination of that
+ratio and a physical identification of the gravitating density are still
+needed. The original integrand combines terms with different dimensions.
+The conditional scale \(H_0^2/(c^2L)\) with \(L=140\) gives
+\(3.8\times10^{-55}\,{\rm m}^{-2}\), about a factor of \(290\) below
+the observational benchmark.
 
-The Pöschl--Teller potential \(V_0\,{\rm sech}^2(\phi/\phi_0)\) has an
-unstable maximum at \(\phi=0\); a \(\tanh\) history is a phenomenological
-proxy rather than a derived stable attractor. Standard quasistatic metric
-\(f(R)\) perturbations approach a slip of \(1/2\) (or reciprocal \(2\),
-by convention) and a GR-like lensing combination \(\Sigma\simeq1/F\).
-The Hu--Sawicki environment ledger supplies necessary curvature thresholds,
-but a source-bound local profile is still missing; neither
-\(|f_{R0}|=1.2\times10^{-5}\) nor \(10^{-6}\) alone establishes Cassini
-compatibility. The current result is a proved reduced mathematical model
-within an ongoing physical research programme. RG matching, a stable scalar
-history, local screening, and official cosmological likelihood tests remain open.
+The canonical Pöschl--Teller potential has an unstable maximum. The
+\(\tanh\) density is a phenomenological parametrization. The unscreened
+quasistatic metric \(f(R)\) response has a slip of \(1/2\) in the
+\(\Phi/\Psi\) convention and a lensing coefficient \(\Sigma\simeq1/F\).
+Two thin-shell approximations give different environmental thresholds
+for the same solar-system benchmark. Neither supplies a local profile.
+A stable cosmological history and tests with official likelihoods remain open.
 \par\vspace{0.6em}
 \noindent\textbf{Keywords:} cosmological constant, dark energy, vacuum energy,
 scalar-tensor gravity, gravitational slip
@@ -125,39 +131,52 @@ scalar-tensor gravity, gravitational slip
 % ============================================================
 \section{Introduction}\label{sec:intro}
 
-This paper develops a thermodynamic research framework for dark energy and
-states its current mathematical and physical status. The reduced variational
-model has a proven unique minimum; connecting that minimum to a gravitating
-cosmological density remains an open matching problem.
+The cosmological constant problem~\cite{Weinberg1989,Zeldovich1968,PeeblesRatra2003,Carroll2001}
+and the evidence for accelerated expansion~\cite{Riess1998,Perlmutter1999}
+raise two different questions. Can a variational principle select a unique
+density? Does that density enter the gravitational field equations with
+the observed magnitude? We answer the first question for a specified
+one-variable function. The second requires additional physics.
 
-Four established limitations guide the continuing programme. The original
-momentum-space integrand is dimensionally inhomogeneous and does not define a
-physical free-energy density without explicit matching coefficients. The
-Pöschl--Teller hilltop is unstable, and the proposed saturation law does not
-follow from the canonical Klein--Gordon--Friedmann system. A thermodynamic
-beta function defined by differentiating a stationarity identity is identically
-zero. Standard metric \(f(R)\) perturbations give limits different from the
-earlier forecasts \(\eta=5/4\) and \(\Sigma=9/8\). Those forecasts and the
-stable-attractor interpretation are not supported; their history and the
-underlying derivations are documented below. Table~\ref{tab:claim-gate-ledger}
-records the current evidence and remaining requirements, while
-Figure~\ref{fig:epistemic_architecture} summarizes the four research layers.
+This distinction also matters for Functional Stability Theory
+(FST)~\cite{GeigerFST-Hub-2026}. Related studies examine selection and
+stability across different mathematical and physical systems
+\cite{FST-Unified2026,GeigerRH2026c,FST-NS2026,Geiger2026-YM,Geiger2026-BSD}.
+A common variational language does not fix a cosmological energy scale.
+
+Four limitations guide the analysis. The initial momentum integral mixes
+terms with different dimensions. The canonical Pöschl--Teller potential
+has an unstable maximum. Differentiating a stationarity identity gives
+zero. Finally, the unscreened quasistatic response in metric \(f(R)\)
+gravity differs from the earlier predictions \(\eta=5/4\) and
+\(\Sigma=9/8\). We withdraw those predictions and the interpretation
+of the hilltop as a stable attractor.
+
+Table~\ref{tab:claim-gate-ledger} separates the results from the remaining
+tests. Figure~\ref{fig:epistemic_architecture} shows how the mathematical
+problem, its normalization and its observational tests are related.
 
 \begin{table}[htbp]
 \centering
 \small
 \renewcommand{\arraystretch}{1.15}
-\caption{Current evidence and remaining requirements for the research programme.}
+\caption{Results and open tests of the model.}
 \label{tab:claim-gate-ledger}
-\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\begin{tabularx}{\linewidth}{@{}L{3.1cm}YY@{}}
 \toprule
-\textbf{Layer} & \textbf{What is established here} & \textbf{Stop gate before a stronger claim}\\
+\textbf{Question} & \textbf{Result} & \textbf{Evidence still needed}\\
 \midrule
-Reduced variational core & Existence, uniqueness, strict convexity, and the Lambert-\(W\) minimizer for specified \(B,C>0\). & Independent physical derivation of \(B(H)\), \(C(H)\), and the subtraction scheme.\\
-Conditional cosmological scale & The corrected ansatz value is \(3.8\times10^{-55}\,{\rm m}^{-2}\), about \(290\) below observation. & No target-value input when fixing \(C/B\); compare only after the RG ledger is closed.\\
-Scalar and perturbation sector & Earlier hilltop, beta-response, \(\eta=5/4\), and \(\Sigma=9/8\) claims are withdrawn. & Stable scalar history and standard \(f(R)\) response must be derived from the full equations.\\
-Local and observational gates & Environment thresholds are arithmetically defined; proxy MCMC is background-level only. & Source-bound local \(f_R({\rm env})\) profile and official Planck/DESI likelihood.\\
-RVM/entropy audit & The 3~August 2026 evaluator is only an exploratory insertion calculation. & Derive \(\nu\), horizon entropy, \(A(E)\), ensemble, and Cassini convention without inserted pass values.\\
+Minimum & A unique Lambert-\(W\) minimizer for fixed \(B,C,\rho_{\rm Pl}>0\). & A physical derivation of the coefficients and the subtraction term.\\
+\addlinespace[2pt]
+Scale & At \(L=140\) the estimate falls short by a factor of about \(290\). & Fix the ratio \(C/B\) independently of the observed density.\\
+\addlinespace[2pt]
+Dynamics & The stable hilltop and the earlier slip and lensing forecasts are withdrawn. & A stable scalar history and its perturbations from the field equations.\\
+\addlinespace[2pt]
+Local tests & The two screening thresholds depend on the thin-shell prescription. & A galactic and solar field profile with boundary conditions.\\
+\addlinespace[2pt]
+Cosmology & The exploratory calculation uses approximate background data. & Independent predictions for the official Planck and DESI likelihoods.\\
+\addlinespace[2pt]
+Horizon & Inserting a running coefficient does not derive it. & Specify the horizon and ensemble and derive the entropy law.\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -167,65 +186,62 @@ RVM/entropy audit & The 3~August 2026 evaluator is only an exploratory insertion
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
   node distance=0.65cm and 0.75cm,
-  box/.style={rectangle, rounded corners=4pt, draw=#1!80!black, fill=#1!7, line width=0.85pt, inner sep=6pt, text width=6.9cm, align=left, font=\footnotesize},
-  arrow/.style={-{Latex[length=2.5mm]}, line width=1pt, draw=gray!70}
+  box/.style={rectangle, rounded corners=4pt, draw=#1!80!black, fill=#1!5, line width=0.85pt, inner sep=7pt, text width=6.9cm, minimum height=5.1cm, align=left, font=\footnotesize},
+  arrow/.style={-{Latex[length=2.5mm]}, dashed, line width=0.9pt, draw=gray!80}
 ]
-
-% Node 1: Variational Core
 \node[box=coregreen] (core) {
   {\bfseries\color{coregreen} 1. Variational core}\par
-  {\scriptsize\color{coregreen} Proved reduced model (Theorem 3.1)}\par\medskip
-  $\Phi_{\rm red}(\rho) = A + B\rho\ln(\rho/\rho_{\rm Pl}) + C\rho^2$\\[2pt]
-  $\bullet$ Strict convexity: $\Phi_{\rm red}''(\rho) = \frac{B}{\rho} + 2C > 0$\\[2pt]
-  $\bullet$ Unique global minimum via Lambert-$W$:\\[1pt]
-  \phantom{$\bullet$} $\rho_\ast = \frac{B}{2C} W_0\!\left(\frac{2C\rho_{\rm Pl}}{eB}\right) > 0$\\[2pt]
-  $\Leff = \frac{8\pi G}{c^4}\rho_\ast$\\[2pt]
-  $\bullet$ Independent of raw inhomogeneous mode sum
+  Theorem~\ref{thm:main}, $B,C,\rho_{\rm Pl}>0$\par\medskip
+  $\Phi_{\rm red}(\rho)=A+B\rho\ln(\rho/\rho_{\rm Pl})+C\rho^2$\\[4pt]
+  $\Phi_{\rm red}''(\rho)=B/\rho+2C>0$ for $\rho>0$\par\medskip
+  Unique minimizer\\[3pt]
+  $\displaystyle \rho_\ast=\frac{B}{2C}W_0\!\left(\frac{2C\rho_{\rm Pl}}{eB}\right)$\\[4pt]
+  $0<\rho_\ast<\rho_{\rm Pl}/e$
 };
 
-% Node 2: Cosmological Scaling
 \node[box=ansatzorange, right=of core] (ansatz) {
-  {\bfseries\color{ansatzorange} 2. RG matching}\par
-  {\scriptsize\color{ansatzorange} Conditional matching}\par\medskip
-  Ansatz: $\Leff^{\rm ansatz} \sim \frac{H_0^2}{c^2\ln(M_{\rm Pl}/H_0)}$\\[2pt]
-  $\bullet$ Evaluation ($L \simeq 140$): $\Leff^{\rm ansatz} \simeq 3.8\times 10^{-55}\,{\rm m}^{-2}$\\[2pt]
-  $\bullet$ Observation (Planck 2018): $\Lambda_{\rm obs} \simeq 1.11\times 10^{-52}\,{\rm m}^{-2}$\\[2pt]
-  $\bullet$ Deficit: $\Lambda_{\rm obs}/\Leff^{\rm ansatz} \approx 2.9\times 10^2$ ($\approx 290\times$)\\[2pt]
-  $\bullet$ Status: Open conditional matching $B(H), C(H)$
+  {\bfseries\color{ansatzorange} 2. Conditional scale}\par
+  Assume $\Leff=8\pi G\rho_\ast/c^4$ (SI units)\par\medskip
+  Benchmark with $L=140$ (rounded)\\[2pt]
+  $H_0=67.4\,{\rm km\,s^{-1}\,Mpc^{-1}}$, $\Omega_\Lambda=0.685$\\[3pt]
+  $H_0^2/(c^2L)\simeq3.8\times10^{-55}\,{\rm m}^{-2}$\\[3pt]
+  $3\Omega_\Lambda(H_0/c)^2\simeq1.09\times10^{-52}\,{\rm m}^{-2}$\\[3pt]
+  Ratio $3\Omega_\Lambda L=287.7$\par\medskip
+  Matching for $B(H),C(H)$ remains open
 };
 
-% Node 3: Withdrawn Sector
 \node[box=withdrawnred, below=of core] (withdrawn) {
-  {\bfseries\color{withdrawnred} 3. Dynamics and perturbations}\par
-  {\scriptsize\color{withdrawnred} Current limits; discarded forecasts}\par\medskip
-  $\bullet$ Hilltop: $V_{\rm PT}''(0) = -2V_0/\phi_0^2 < 0$ (unstable maximum)\\[2pt]
-  $\bullet$ $\tanh$ history is phenomenological proxy $X_{\rm DE}^{\rm proxy}(a)$\\[2pt]
-  $\bullet$ Metric $f(R)$ limit: $\eta_{\rm std} \to 1/2$ (reciprocal $2$)\\[2pt]
-  $\bullet$ Lensing: $\Sigma \simeq 1/F \simeq 1$ (GR-like response)\\[2pt]
-  $\bullet$ Withdrawn: $\eta=5/4$, $\Sigma=9/8$, stable attractor
+  {\bfseries\color{withdrawnred} 3. Dynamical limits}\par
+  $V_0>0,\ \phi_0\ne0$\par\medskip
+  Unstable maximum\\[2pt]
+  $V_{\rm PT}''(0)=-2V_0/\phi_0^2<0$\par\medskip
+  Unscreened quasistatic $f(R)$\\[2pt]
+  $k/a\gg m_{\rm eff}\gg H$, $|F-1|=|f_R|\ll1$\\[3pt]
+  $\Phi/\Psi\to1/2$, $\Sigma\simeq1/F\simeq1$\\[3pt]
+  Regime in Section~\ref{sec:predictions-falsifiable}
 };
 
-% Node 4: Observational Gates
 \node[box=gateblue, below=of ansatz] (gates) {
-  {\bfseries\color{gateblue} 4. Screening and observation}\par
-  {\scriptsize\color{gateblue} Open physical tests}\par\medskip
-  $\bullet$ Cassini threshold ($n=1, \Phi_\odot = 2.12\times 10^{-6}$):\\[1pt]
-  \phantom{$\bullet$} $R_{\rm env}/R_0 \ge 350.8$ ($|f_{R0}|=1.2\times 10^{-5}$),\\[1pt]
-  \phantom{$\bullet$} $R_{\rm env}/R_0 \ge 101.3$ ($|f_{R0}|=10^{-6}$)\\[2pt]
-  $\bullet$ Screening profile $f_R({\rm env})$ currently source-blocked\\[2pt]
-  $\bullet$ Exploratory MCMC: background-level proxy only\\[2pt]
-  $\bullet$ Gate requirement: official Planck / DESI DR2 likelihood
+  {\bfseries\color{gateblue} 4. Cassini comparison}\par
+  Estimate $\mathrm{A}$, $n=1$, Table~\ref{tab:cassini-screening-matrix}\par\medskip
+  High curvature, $D=R_{\rm env}/R_0>0$\\[2pt]
+  $|f_{R,\rm env}|\simeq|f_{R0}|/D^2$, $f_{R,\rm in}=0$\\[3pt]
+  Require $D>D_{\mathrm{A},1}$ (before rounding)\\[3pt]
+  $D_{\mathrm{A},1}\simeq350.79$ for $|f_{R0}|=1.2\times10^{-5}$\\[3pt]
+  $D_{\mathrm{A},1}\simeq101.26$ for $|f_{R0}|=10^{-6}$\par\medskip
+  Local field profile still missing
 };
 
-% Arrows
-\draw[arrow, dashed] (core.east) -- (ansatz.west);
+\draw[arrow] (core.east) -- (ansatz.west);
 \draw[arrow] (core.south) -- (withdrawn.north);
 \draw[arrow] (ansatz.south) -- (gates.north);
-\draw[arrow, dashed] (withdrawn.east) -- (gates.west);
-
+\draw[arrow] (withdrawn.east) -- (gates.west);
 \end{tikzpicture}%
 }
-\caption{Current research architecture of the FST dark-energy framework: the proved reduced variational model (green), conditional RG matching (orange), dynamical limits and discarded forecasts (red), and open local screening and likelihood tests (blue). Arrows mark connections and comparison steps that do not constitute completed physical derivations.}
+\caption{The variational problem fixes a minimizer for given coefficients.
+The other panels describe a conditional normalization, limits on previous
+forecasts and an arithmetic comparison for a Hu--Sawicki environment.
+Dashed arrows indicate questions for further work.}
 \label{fig:epistemic_architecture}\label{fig:epistemische_architektur}
 \end{figure}
 
@@ -249,7 +265,9 @@ Planck-unit rescaling does not repair the problem: it hides powers of
 \(M_{\rm Pl}\) and \(H\), precisely the powers that determine the proposed
 cosmological scaling.  Equation~\eqref{eq:Phi-raw} is therefore only a
 schematic motivation, not a physical functional and not a derivation from a
-mode sum.
+mode sum. In curved spacetime the gravitational vacuum term also requires
+a renormalization prescription and finite normalization conditions
+\cite{BirrellDavies1982}.
 
 \subsection{Reduced Model}
 
@@ -306,30 +324,48 @@ the unique global minimizer.  Rearranging Eq.~\eqref{eq:stationarity} gives
 2C\rho_{\rm Pl}/(eB)\), which yields Eq.~\eqref{eq:rho-lambert}.
 \end{proof}
 
+At fixed \(\rho_{\rm Pl}\) the inverse map is
+\[
+ \frac CB=g(\rho_\ast),\qquad
+ g(\rho)=\frac{\ln(\rho_{\rm Pl}/\rho)-1}{2\rho}.
+\]
+On \(0<\rho<\rho_{\rm Pl}/e\), \(g'=-\ln(\rho_{\rm Pl}/\rho)/(2\rho^2)<0\).
+The endpoint limits are \(+\infty\) and zero. Thus every density in this
+open interval is obtained exactly once as \(C/B\) varies. With \(B,C\)
+fixed there is only one point. Fitting the ratio to a target in the
+interval cannot independently predict that target. The minimum value
+\(\Phi_\ast=A-B\rho_\ast[1+\ln(\rho_{\rm Pl}/\rho_\ast)]/2\) depends on
+\(A\) and \(B\) separately.
+
 The associated curvature convention is
 \begin{equation}\label{eq:Leff}
  \Leff=\frac{8\pi G}{c^4}\rho_\ast .
 \end{equation}
 No dependence on \(H_0\) follows until \(B/C\) is independently matched.
-The frequently used expression
+The expression
 \begin{equation}\label{eq:bound}
  \Leff^{\rm ansatz}
- \sim\frac{H_0^2}{c^2\ln(M_{\rm Pl}/H_0)}
+ \sim\frac{H_0^2}{c^2L},\qquad
+ L=\ln\!\left(\frac{M_{\rm Pl}c^2}{\hbar H_0}\right)
 \end{equation}
 is therefore a conditional RG-matching ansatz, not a consequence of
 Theorem~\ref{thm:main}.
 
 \begin{corollary}[Arithmetic of the Conditional Ansatz]\label{cor:numerical}
 For \(H_0=67.4\,{\rm km\,s^{-1}\,Mpc^{-1}}\) and
-\(L=\ln(M_{\rm Pl}/H_0)\simeq140\),
+the reduced Planck mass \(M_{\rm Pl}=\sqrt{\hbar c/(8\pi G)}\),
+one obtains \(L\simeq138.68\). For comparison with earlier work
+we use the rounded benchmark \(L=140\), giving
 \begin{equation}
  \frac{H_0^2}{c^2L}\simeq3.8\times10^{-55}\ {\rm m}^{-2}.
 \end{equation}
-Compared with
-\(\Lambda_{\rm obs}\simeq1.11\times10^{-52}\ {\rm m}^{-2}\)
-from Planck~2018~\cite{Planck2018}, the ansatz is low by a factor of about
-\(2.9\times10^2\).  This is an unresolved normalization/matching factor, not
-order-of-magnitude agreement.
+For the rounded Planck~2018 parameters \(\Omega_\Lambda=0.685\) and
+the same \(H_0\)~\cite{Planck2018}, the benchmark is
+\(3\Omega_\Lambda(H_0/c)^2\simeq1.09\times10^{-52}\,{\rm m}^{-2}\).
+Taking \(L=140\) gives a ratio \(3\Omega_\Lambda L=287.7\).
+The earlier reference \(1.11\times10^{-52}\,{\rm m}^{-2}\) gives
+\(292.7\). The normalization deficit is about a factor of \(290\) in
+both comparisons. One epoch cannot fix the dependence on \(H\).
 \end{corollary}
 
 \noindent\textbf{Physical-identification gate.}
@@ -341,49 +377,62 @@ choices or removes the factor-$290$ matching deficit automatically.
 
 \subsection{Scalar-Sector Status}\label{sec:scalar-tensor}
 
-Consider the phenomenological Lagrangian
+Use signature \((-+++)\) and the phenomenological Lagrangian density
 \begin{equation}\label{eq:Lagrangian}
  \mathcal L=
  \frac{R+\gamma R^2}{16\pi G}
- +\frac12(\partial\phi)^2
+ -\frac12 g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi
  -V_{\rm PT}(\phi)+\mathcal L_m ,
  \qquad
  V_{\rm PT}(\phi)=V_0\,{\rm sech}^2(\phi/\phi_0).
 \end{equation}
-For the quadratic curvature sector the scalaron mass is
-\(m_s^2=1/(6\gamma)\).  The scalar potential obeys
+Let \(V_0,\gamma>0\) and \(\phi_0\ne0\) be real. The squared scalaron mass
+in the quadratic curvature sector is \(m_s^2=1/(6\gamma)\). For the
+canonical scalar we have
 \begin{equation}\label{eq:VPT-curvature}
  V_{\rm PT}'(0)=0,\qquad
  V_{\rm PT}''(0)=-\frac{2V_0}{\phi_0^2}<0 .
 \end{equation}
-Hence \(\phi=0\) is a maximum, not a minimum.  Linear perturbations satisfy
+At this maximum consider the flat expanding de~Sitter solution with no
+matter and \(\phi=\dot\phi=0\). The constant-curvature trace equation
+\(F R-2f=-32\pi G V_0\) for \(f=R+\gamma R^2,\ F=\dd f/\dd R\)
+gives \(R=12H^2=32\pi G V_0\). In the scalar equation the linearized
+friction term involving \(\delta H\) vanishes because \(\dot\phi=0\).
+A homogeneous mode proportional to \(e^{rt}\) satisfies
 \[
  r^2+3Hr-\frac{2V_0}{\phi_0^2}=0 ,
 \]
-and the larger root is positive for every \(V_0>0\).  Hubble friction can
-delay the roll but cannot make the hilltop asymptotically stable.  The earlier
-stable de~Sitter theorem and oscillation forecast are withdrawn.
+with a positive root. Friction delays the roll. It cannot remove this
+growing mode. We withdraw the stable de~Sitter and oscillation forecasts
+for this hilltop. Other potentials have different dynamics
+\cite{CopelandLiddleWands1998}.
 
-For a canonical scalar and pressureless matter, define
+To isolate the canonical scalar, now set \(\gamma=0\). Consider flat
+Einstein gravity with dust and the scalar, \(H>0\), and the reduced
+Planck mass \(M_{\rm Pl}=(8\pi G)^{-1/2}\) in natural units. Define
 \[
  x=\frac{\dot\phi}{\sqrt6\,HM_{\rm Pl}},\qquad
  y=\frac{\sqrt{V}}{\sqrt3\,HM_{\rm Pl}},\qquad
  \lambda=-M_{\rm Pl}\frac{V'}{V},\qquad N=\ln a .
 \]
-The correct autonomous system is
+Primes on \(x,y\) denote derivatives with respect to \(N\).
+The resulting evolution equations are
 \begin{align}
  x'&=-3x+\sqrt{\frac32}\lambda y^2
       +\frac32x(1+x^2-y^2),\label{eq:dx}\\
  y'&=-\sqrt{\frac32}\lambda xy
       +\frac32y(1+x^2-y^2).\label{eq:dy}
 \end{align}
-With \(\Omega_\phi=x^2+y^2\) and
+For the potential above, \(\lambda=(2M_{\rm Pl}/\phi_0)\tanh(\phi/\phi_0)\).
+The pair closes upon adding \(\dd\phi/\dd N=\sqrt6 M_{\rm Pl}x\).
+The extra scalaron degree of freedom is absent from this reduction.
+For \(\Omega_\phi=x^2+y^2>0\) and
 \(w_\phi=(x^2-y^2)/(x^2+y^2)\),
 \begin{equation}\label{eq:dOmega-exact}
  \frac{\dd\Omega_\phi}{\dd N}
  =-3w_\phi\,\Omega_\phi(1-\Omega_\phi).
 \end{equation}
-This does not reduce to the $\tanh$ equation printed in earlier versions.
+This identity gives no unique history for \(\Omega_\phi\).
 
 A bounded $\tanh$ curve may still be used as a data parameterization if it is
 labeled as such.  A dimensionally consistent non-negative choice is
@@ -396,25 +445,44 @@ labeled as such.  A dimensionally consistent non-negative choice is
  \left(1-\frac{X_{\rm DE}^{\rm proxy}}{\Phi_0}\right).
  \label{eq:saturation-ODE}
 \end{align}
-Here \(X_{\rm DE}=\rho_{\rm DE}/\rho_{\rm crit,0}\), not the instantaneous
-fraction \(\rho_{\rm DE}/\rho_{\rm crit}(a)\).  Equations
-\eqref{eq:tanh-solution}--\eqref{eq:saturation-ODE} are a phenomenological
-proxy and are not derived from Eq.~\eqref{eq:Lagrangian}.
+Take \(\Phi_0,\kappa>0\). Here \(X_{\rm DE}=\rho_{\rm DE}/\rho_{\rm crit,0}\)
+uses today's critical density throughout. Equations
+\eqref{eq:tanh-solution}--\eqref{eq:saturation-ODE} specify a proxy.
+They do not follow from Eq.~\eqref{eq:Lagrangian}.
 
 \section{Kinematic Consequences of a Density Proxy}\label{sec:observations}
 
-The conditional estimate from Eq.~\eqref{eq:bound} is
-\(3.8\times10^{-55}\,{\rm m}^{-2}\), not
-\(3.8\times10^{-53}\,{\rm m}^{-2}\).  It is therefore about \(290\) times
-below \(\Lambda_{\rm obs}\), not a factor of three.
+Table~\ref{tab:vacuum-scale-comparison} compares the conditional scale
+with the benchmark derived using the same \(H_0\). The raw mode sum in
+Eq.~\eqref{eq:Phi-raw} has no consistent density unit. A value for the
+reduced minimum would require independent matching. Neither is assigned
+a numerical vacuum density.
 
-A bounded curve may be used as a phenomenological density history only if its
-normalization is defined consistently.  Let
-\(X_{\rm DE}(a)=\rho_{\rm DE}(a)/\rho_{\rm crit,0}\) and
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\caption{Comparison at fixed $H_0$. The second column gives the mass equivalent $\rho/c^2=\Lambda c^2/(8\pi G)$. Ratios are computed before rounding.}
+\label{tab:vacuum-scale-comparison}\label{tab:vakuumskalen-vergleich}
+\begin{tabularx}{\linewidth}{@{}Yccc@{}}
+\toprule
+Reference & $\rho/c^2\;[{\rm kg\,m^{-3}}]$ & $\Lambda\;[{\rm m^{-2}}]$ & $\Lambda/\Lambda_{\rm obs}$\\
+\midrule
+Conditional ansatz & $2.03\times10^{-29}$ & $3.79\times10^{-55}$ & $3.48\times10^{-3}$\\
+Planck benchmark & $5.85\times10^{-27}$ & $1.09\times10^{-52}$ & $1$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For a flat background with separately conserved dust, no radiation
+and \(0<\Omega_m<1\), set \(a_0=1\),
+\(X_{\rm DE}(a)=\rho_{\rm DE}(a)/\rho_{\rm crit,0}>0\) and
 \[
  E^2(a)=\frac{H^2}{H_0^2}=\Omega_ma^{-3}+X_{\rm DE}(a).
 \]
-Then
+Assume \(X_{\rm DE}\in C^1((0,\infty))\) and
+\(X_{\rm DE}(1)=1-\Omega_m\). For \(a>0\), kinematics gives the
+deceleration parameter \(q\). Separate conservation defines the
+effective equation of state \(w_{\rm DE}\). A prime means \(\dd/\dd a\).
 \begin{align}
  q(a)&=-1-\frac{a}{2E^2}\frac{\dd E^2}{\dd a}
  =\frac{\tfrac12\Omega_ma^{-3}-X_{\rm DE}
@@ -429,10 +497,47 @@ the reported acceleration redshift, \(w_0\), CPL map, and proxy
 \(\chi^2\) are withdrawn pending recomputation from a physically derived
 history.  No official DESI likelihood evaluation is claimed.
 
+\begin{remark}[Normalized relaxation and the QCD comparison]
+Take \(\kappa>0\), \(a_t\in\mathbb R\) and \(0<\Omega_m<1\).
+Let \(T(a)=\tanh[\kappa(a-a_t)]\), \(s=\tanh(\kappa a_t)\).
+Equation~\eqref{eq:tanh-solution} gives a logistic profile \(\ell\)
+after normalization at unity. Paper~I of the Curvature Relaxation
+Model (CRM) uses a shifted profile \(S\) and tests \(\ell\) separately
+\cite{CRM85}. Writing the hyperbolic tangent in exponentials gives
+\[
+ \ell(a)=\frac{1+T(a)}{1+T(1)},\qquad S(a)=\frac{T(a)+s}{T(1)+s},\qquad
+ \frac{S(a)}{\ell(a)}=\frac{1-e^{-2\kappa a}}{1-e^{-2\kappa}}.
+\]
+For \(X_{\rm DE}=(1-\Omega_m)\ell\) or \((1-\Omega_m)S\), respectively,
+Eq.~\eqref{eq:weff} and the logarithmic derivative of this ratio give
+\begin{equation}\label{eq:shift-slope}
+ 1+w_\ell=-\frac{\kappa a}{3}(1-T(a))<0,\qquad
+ w_\ell-w_S=\frac{2\kappa a}{3(e^{2\kappa a}-1)}>0.
+\end{equation}
+For finite \(a>0\) both conserved profiles stay below \(w=-1\).
+At fixed \(\kappa,a\) their difference in \(w\) is independent of \(a_t\).
+The saturation law in~\cite{CRM45} alone fixes neither the gravitating
+density nor its clock.
+
+A distinct proposal uses the difference between the QCD vacuum in
+expanding and Minkowski space and motivates a term proportional to
+\(H\Lambda_{\rm QCD}^3\) in an adiabatic regime
+\cite{VZ2026,Lee2026}. A redshift-dependent activation changes the slope.
+In a flat dust model, write \(E^2=\Omega_ma^{-3}+X_{\rm DE}\).
+For \(X_{\rm DE}=X(a,E)\) of class \(C^1\) on a differentiable
+branch, Eq.~\eqref{eq:weff} uses the total derivative
+\(X_{\rm DE}'=\partial_a X+(\partial_E X)E'\).
+The condition \(2E\ne\partial_E X\) suffices locally for such a branch
+through a solution. Neither the QCD scale alone nor a fitted expansion
+history identifies \(B/C\) in Eq.~\eqref{eq:Phi}. A QCD origin of the
+minimum remains an open question.
+\end{remark}
+
 \begin{remark}[DESI DR2 Comparators and the Open Model-Identification Gate]
 Scalar--tensor reconstructions~\cite{Efstratiou2025} and interacting
 quintessence with field-dependent dark-matter masses~\cite{Antusch2026}
-provide distinct mechanisms for an effective phantom crossing.
+provide distinct mechanisms for an effective phantom crossing in light of
+recent DESI observations~\cite{DESI2025}.
 The quintom model of~\cite{Sahoo2026} instead includes a canonical and a
 phantom field; it is not the same ghost-free interacting-quintessence
 mechanism. These external models do not identify the reduced minimizer
@@ -441,13 +546,13 @@ exchange, horizon/ensemble, local-screening, or likelihood gates.
 The $\tanh$ proxy alone establishes no phantom-crossing mechanism.
 \end{remark}
 
-\section{Local Consistency Gates}
+\section{Field theory and the radiation era}
 
 \subsection{Radiation-Era Trace}\label{sec:BBN}
 
-For an ideal perfect fluid with the sign convention used here,
+With signature \((-+++)\) the trace for an ideal fluid is
 \[
- T=(1-3w)\rho .
+ T^\mu{}_\mu=-\rho+3p=(3w-1)\rho .
 \]
 Thus \(T=0\) for exactly massless radiation with \(w=1/3\).  This removes the
 leading classical trace source, but it is not a proof of BBN safety: massive
@@ -456,7 +561,7 @@ be propagated through a quantitative abundance calculation.
 
 \subsection{Convexity and Screening}\label{sec:screening-gamma}
 
-A fixed strictly convex function of \(\rho\) has one minimizer.  This elementary
+A fixed strictly convex function on an interval has at most one minimizer. This elementary
 fact does not constitute a no-go theorem for chameleon screening.  In a
 chameleon model the effective scalar potential depends on ambient density, so
 the function being minimized changes with the environment.  The previous
@@ -467,62 +572,72 @@ illustration and not a Cassini calculation.
 
 \subsection{Scope of the Variational Statement}\label{sec:resolvent-vacuum}
 
-The variational theorem below concerns only the reduced scalar function with
+Theorem~\ref{thm:main} concerns only the reduced scalar function with
 specified positive coefficients.  It does not solve the radiative-stability
 problem, determine a vacuum subtraction scheme, construct an RG trajectory,
 or derive a local screening profile.  Those are independent gates.  In
 particular, neither a resolvent analogy nor a metric on configuration space
 changes the zero set of the differential of a fixed scalar functional.
 
-\section{Renormalization, Beta Response, and Observational Status}
+\section{Renormalization and empirical tests}
 \label{sec:renorm}
 
 The physical scaling problem is concentrated in the matching coefficients
-\(B\) and \(C\).  A valid derivation must provide a source- and
-scheme-controlled ledger
-\[
- {\rm bare}\longrightarrow{\rm Minkowski\ subtraction}
- \longrightarrow{\rm counterterms}
- \longrightarrow{\rm horizon\ remainder}.
-\]
+\(B\) and \(C\).  The proposed subtraction scheme requires a derivation of each step
+\begin{align*}
+ \text{bare} &\longrightarrow \text{Minkowski subtraction}\\
+ &\longrightarrow \text{counterterms} \longrightarrow \text{horizon remainder}.
+\end{align*}
 No such derivation is supplied here.  The RG, data-processing, one-loop, BBN,
 and asymptotic-safety passages in the earlier skeleton were analogies or
-leading-order observations, not proofs.  In particular, the ideal-radiation
-identity \(T=(1-3w)\rho=0\) is correct for \(w=1/3\), but it does not by itself
+leading-order observations, not proofs.
+Theoretical approaches connecting cosmological acceleration to ultraviolet cutoffs,
+running couplings, or horizon degrees of freedom encompass holographic bounds~\cite{CohenKaplanNelson1999,Li2004},
+running vacuum models (RVM)~\cite{ShapiroSola2009,SolaPeracaula2022}, asymptotic
+safety~\cite{Eichhorn2020,EichhornHeld2018}, dynamical dark energy evolution~\cite{Wetterich2024},
+quintessence scaling solutions~\cite{CopelandLiddleWands1998}, gravitational vacuum
+sequestering~\cite{KaloperPadilla2014}, and landscape flux neutralization~\cite{BoussoPolchinski2000,Susskind2003}.  In particular, the ideal-radiation
+identity \(T^\mu{}_\mu=(3w-1)\rho=0\) holds for \(w=1/3\), but it does not by itself
 guarantee sub-percent BBN safety once massive species, trace anomalies, and
 the background scalar dynamics are included.
 
-The earlier definition
+For each \(a>0\), let \(\rho_\ast(a)\) be an interior stationary point
+of the differentiable function \(\Phi(\rho,a)\) with respect to \(\rho\)
+at fixed \(a\). The earlier expression
 \[
  \beta_\Lambda^{\rm old}
  =\frac{\dd}{\dd\ln a}
  \left.\frac{\partial\Phi}{\partial\rho}\right|_{\rho=\rho_\ast(a)}
 \]
-is identically zero because the bracket is zero for every \(a\).  It cannot
-yield a non-zero flow.  If one merely differentiates the conditional ansatz
-\(\rho_\ast^{\rm ansatz}\propto H^2M_{\rm Pl}^2/L\),
-\(L=\ln(M_{\rm Pl}/H)\), the result is
+vanishes because the evaluated derivative is zero for every \(a\).
+This gives no running law. Instead consider the conditional ansatz
+\(\rho_\ast^{\rm ansatz}=H^2M_{\rm Pl}^2/L\) in natural units, with
+\(M_{\rm Pl}=(8\pi G)^{-1/2}\) constant, \(0<H<M_{\rm Pl}\),
+\(H(a)\) differentiable and \(L=\ln(M_{\rm Pl}/H)\).
+Since \(\dd L=-\dd\ln H\),
 \begin{equation}\label{eq:beta-response}
  \frac{\dd\rho_\ast^{\rm ansatz}}{\dd\ln a}
  =\rho_\ast^{\rm ansatz}
  \left(2+\frac1L\right)\frac{\dd\ln H}{\dd\ln a}.
 \end{equation}
-This is a response of an assumed scaling, not an independently extracted beta
-function and not evidence for that scaling.
+This response presupposes the scaling law. It provides no independent
+beta function. In particular, the response vanishes at constant \(H\).
+The ansatz is singular at \(L=0\).
 
-No Wilsonian beta function, fixed-point monotonicity, bound on \(\gamma\) at one loop,
-or Kullback--Leibler data-processing statement is promoted to a result in the
-present framework. Each requires a dimensionally complete action, normalized
-probability objects where information inequalities are invoked, and an explicit
-renormalization prescription.
+No Wilsonian flow, monotonicity theorem or one-loop bound on \(\gamma\)
+is derived here. There is no renormalization prescription for such a
+calculation or a pair of probability measures and a channel for a
+data-processing argument.
 
-The conditional scale
+With unit prefactor and the rounded benchmark \(L=140\),
+Eq.~\eqref{eq:Leff} with \(\rho_\ast^{\rm ansatz}=c^2H_0^2/(8\pi G L)\)
+in SI units gives
 \[
- \Leff^{\rm ansatz}\simeq3.8\times10^{-55}\ {\rm m}^{-2}
+ \Leff^{\rm ansatz}=\frac{H_0^2}{c^2L}\simeq3.8\times10^{-55}\ {\rm m}^{-2}.
 \]
-is about \(290\) times below the observed value.  Accordingly, this paper does
-not claim a solution of the cosmological-constant or coincidence problems,
-a DESI-compatible equation of state, or a stable late-time attractor.
+The remaining factor of about \(290\) is unexplained. This calculation
+settles neither the cosmological constant nor the coincidence problem.
+DESI compatibility and a stable late-time attractor also remain open.
 
 \subsection{\texorpdfstring{Metric \(f(R)\) Perturbations}{Metric f(R) Perturbations}}\label{sec:predictions-falsifiable}
 
@@ -530,14 +645,16 @@ Use the convention
 \[
  \dd s^2=-(1+2\Psi)\dd t^2+a^2(1-2\Phi)\dd\mathbf x^2
 \]
-and define
-\(s(k)= (k^2/a^2)/(k^2/a^2+m_s^2)\).
-For \(F=\dd f/\dd R\simeq1\), the quasistatic linear response has the standard
-form
+and define \(s=k^2/(k^2+a^2m_{\rm eff}^2)\). Write the total metric
+Lagrangian as \(f_{\rm tot}(R)=R+f_{\rm mod}(R)\), so
+\(F=\dd f_{\rm tot}/\dd R=1+f_R\) with \(f_R=\dd f_{\rm mod}/\dd R\).
+Consider \(F>0\) close to unity and a positive effective scalaron mass
+squared \(m_{\rm eff}^2\gg H^2\). For quasistatic subhorizon modes
+with negligible matter anisotropic stress~\cite{DFT2010} the linear response is
 \begin{align}
- k^2\Psi&=-4\pi Ga^2\bar\rho\delta
+ k^2\Psi&\simeq-\frac{4\pi Ga^2\bar\rho\delta}{F}
  \left(1+\frac{s}{3}\right),\label{eq:Poisson-Psi}\\
- k^2\Phi&=-4\pi Ga^2\bar\rho\delta
+ k^2\Phi&\simeq-\frac{4\pi Ga^2\bar\rho\delta}{F}
  \left(1-\frac{s}{3}\right).\label{eq:Poisson-Phi}
 \end{align}
 Thus, with the standard numerator convention,
@@ -552,6 +669,8 @@ combination remains GR-like, apart from the usual \(1/F\) factor:
 \begin{equation}\label{eq:Sigma}
  \Sigma\simeq\frac1F\simeq1 .
 \end{equation}
+Standard metric \(f(R)\) gravity and higher-derivative scalaron dynamics~\cite{Starobinsky1980,HuSawicki2007,SotiriouFaraoni2010}
+yield specific relativistic slip and lensing responses.
 Consequently, \(\eta=5/4\) and \(\Sigma=9/8\) are not predictions of standard
 metric \(f(R)\) gravity and all forecasts based on those values are withdrawn.
 The \(4/3\) enhancement applies to the force potential \(\Psi\), not to a
@@ -565,108 +684,177 @@ positive-definite metric on configuration space cannot move the minimizer of
 a fixed scalar function: \({\rm grad}_g\Phi=0\) if and only if
 \(\dd\Phi=0\).
 
-\subsection{Source-Bound Local Gate}\label{sec:mcmc-results}
+Variational extremization principles in non-equilibrium thermodynamics~\cite{MartyushevSeleznev2006}
+and stability criteria for non-linear solitonic field configurations~\cite{LinYang2004}
+provide conceptual analogues for ground-state selection. Alternative geometric frameworks,
+such as contorted spacetime in CCGG~\cite{VasakCCGG2020}, Finsler--Friedmann kinetic
+cosmology~\cite{FinslerJCAP2025}, and MONDian entropic or informational persistence
+models~\cite{MONDEntropy2025,HuntMOND2026}, offer related examples.
+They do not determine the coefficients in Eq.~\eqref{eq:Phi}.
 
-The 2~July 2026 environment ledger uses
+\subsection{Local screening and the Cassini measurement}\label{sec:mcmc-results}
+
+The Cassini radio test gave \(\gamma_{\rm PPN}-1=(2.1\pm2.3)\times10^{-5}\)
+\cite{Bertotti2003}. We use \(\delta_\gamma=2.3\times10^{-5}\) as a
+sensitivity benchmark adopted in the literature. It is not a new
+confidence limit. The mapping to a thin-shell parameter depends on
+the approximation.
+
+Set \(D=R_{\rm env}/R_0>0\). In the high-curvature limit of the
+Hu--Sawicki model~\cite{HuSawicki2007} with index \(n>0\), use
 \begin{equation}\label{eq:environment-contract}
- |f_R({\rm env})|
- =|f_{R0}|\left(\frac{R_0}{R_{\rm env}}\right)^{n+1}
+ |f_{R,\rm env}|\simeq |f_{R0}|D^{-(n+1)},\qquad
+ \epsilon_{\rm th}\simeq
+ \frac{|f_{R,\rm env}-f_{R,\rm in}|}{2\Phi_\odot}.
 \end{equation}
-together with
-\[
- \epsilon_{\rm th}
- =\frac{|f_{R,{\rm env}}-f_{R,{\rm in}}|}{2\Phi_\odot},
- \qquad f_{R,{\rm in}}\simeq0,\quad
- \Phi_\odot=2.12\times10^{-6}.
-\]
-The Cassini threshold \(\epsilon_{\rm th}<2.3\times10^{-5}\) requires
-\begin{equation}
- \frac{|f_R({\rm env})|}{|f_{R0}|}
- <\frac{2\Phi_\odot(2.3\times10^{-5})}{|f_{R0}|}.
+For the arithmetic below take \(f_{R,\rm in}=0\) and a positive
+dimensionless surface potential \(\Phi_\odot=2.12\times10^{-6}\).
+We compare two estimates of the deviation from unity.
+\begin{itemize}
+\item At the surface \(r=r_c\), Eqs.~(5.50)--(5.51) of~\cite{DFT2010}
+with \(Q^2=1/6\) give \(1-\gamma_{\rm PPN}\simeq\epsilon_{\rm th}\).
+Use \(\epsilon_{\rm A}=\delta_\gamma\).
+\item For \(m_{\rm env}r\ll1\), Eqs.~(14)--(15) of~\cite{CT2008}
+use \(\gamma_{\rm PPN}\simeq(1-\epsilon_{\rm th})/(1+\epsilon_{\rm th})\).
+To first order this gives \(1-\gamma_{\rm PPN}\simeq2\epsilon_{\rm th}\).
+Use \(\epsilon_{\rm B}=\delta_\gamma/2\).
+\end{itemize}
+Within each estimate, \(\epsilon_{\rm th}<\epsilon_j\) requires
+\begin{equation}\label{eq:screening-critical}
+ D>D_{j,n},\qquad
+ D_{j,n}=\left(\frac{|f_{R0}|}{2\Phi_\odot\epsilon_j}\right)^{1/(n+1)} .
 \end{equation}
-For \(n=1\), this gives
-\[
- \frac{R_{\rm env}}{R_0}\ge350.787
- \quad\text{for }|f_{R0}|=1.2\times10^{-5},
- \qquad
- \frac{R_{\rm env}}{R_0}\ge101.264
- \quad\text{for }|f_{R0}|=10^{-6}.
-\]
-These threshold calculations are arithmetically correct.  No independent
-local density/curvature model currently supplies the required
-\(R_{\rm env}/R_0\); the ledger therefore permits no claim upgrade.
-Neither the exploratory best-fit \(1.2\times10^{-5}\) nor the conservative
-\(10^{-6}\) guide is by itself a Cassini proof.  The former is
-background-proxy compatible only and is not demonstrated Cassini-safe.
+Table~\ref{tab:cassini-screening-matrix} reports the equality points.
+Their ratio is \(D_{{\rm B},n}/D_{{\rm A},n}=2^{1/(n+1)}\).
+At \(D=1\) even \(9.8\times10^{-11}\) exceeds both field thresholds,
+\(9.752\times10^{-11}\) and \(4.876\times10^{-11}\).
+The comparison depends on the specified approximations and inputs.
+No density contrast can simply be substituted for \(D\). An independent
+galactic and solar profile with boundary conditions remains necessary.
 
-The previous exploratory MCMC scan used simplified diagonal summary terms
-rather than the official Planck/DESI likelihoods and encoded Cassini through a
-linear hard proxy.  Its numerical samples may be retained as a background
-stress test only; they do not establish model preference, official parameter
-constraints, or local screening.
-Table~\ref{tab:parameter-bounds-ledger} provides a synoptic synthesis of the quantitative parameters, relations, and empirical thresholds governing each sector.
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.16}
+\caption{Rounded equality points $D_{j,n}$ for two prescriptions. The strict test requires $D>D_{j,n}$ before rounding.}
+\label{tab:cassini-screening-matrix}\label{tab:cassini-screening-matrix-en}\label{tab:cassini-screening-matrix-de}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$|f_{R0}|$ & $D_{{\rm A},1}$ & $D_{{\rm A},2}$ & $D_{{\rm B},1}$ & $D_{{\rm B},2}$\\
+\midrule
+$10^{-4}$ & $1012.64$ & $100.84$ & $1432.08$ & $127.05$\\
+$1.2\times10^{-5}$ & $350.79$ & $49.74$ & $496.09$ & $62.67$\\
+$10^{-5}$ & $320.22$ & $46.81$ & $452.86$ & $58.97$\\
+$10^{-6}$ & $101.26$ & $21.73$ & $143.21$ & $27.37$\\
+$10^{-7}$ & $32.02$ & $10.08$ & $45.29$ & $12.71$\\
+$9.8\times10^{-11}$ & $1.0025$ & $1.0016$ & $1.4177$ & $1.2620$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The historical exploratory Markov-chain scan used diagonal summary
+residuals and a linear cutoff for local screening. It tests the background
+only. It supplies neither an official Planck or DESI likelihood nor an
+empirical screening classification.
+
+\subsection{Summary across sectors}
+Table~\ref{tab:parameter-bounds-ledger} uses the definitions and
+assumptions of the respective sections. The two curvature rows use SI
+units. The scalar masses use natural units.
 
 \begin{table}[htbp]
 \centering
 \small
-\renewcommand{\arraystretch}{1.15}
-\caption{Synoptic Parameter, Bound, and Falsification Ledger Across All Sectors of the Framework.}
-\label{tab:parameter-bounds-ledger}\label{tab:parameter-schranken-ledger}
-\begin{tabularx}{\linewidth}{@{}L{2.6cm}L{2.8cm}L{2.5cm}L{2.5cm}Y@{}}
+\renewcommand{\arraystretch}{1.12}
+\caption{Mathematical conditions and their physical scope.}
+\label{tab:parameter-bounds-ledger}
+\begin{tabularx}{\linewidth}{@{}L{3.1cm}L{5.7cm}Y@{}}
 \toprule
-\textbf{Sector / Quantity} & \textbf{Formal Expression} & \textbf{Value / Bound} & \textbf{Reference / Gate} & \textbf{Epistemic Status}\\
+\textbf{Quantity} & \textbf{Relation} & \textbf{Scope}\\
 \midrule
-Variational minimizer & $\rho_\ast = \frac{B}{2C} W_0\!\left(\frac{2C\rho_{\rm Pl}}{eB}\right)$ & $\rho_\ast > 0$ for $B,C>0$ & Def.~\ref{def:functional}, Eq.~\eqref{eq:rho-lambert} & Proven (strictly convex ground state)\\
-Curvature mapping & $\Leff = 8\pi G\rho_\ast/c^4$ & Dependent on $B/C$ & Eq.~\eqref{eq:Leff} & Exact mapping\\
-Cosmological ansatz & $\Leff^{\rm ansatz} \sim \frac{H_0^2}{c^2\ln(M_{\rm Pl}/H_0)}$ & $3.8\times 10^{-55}\ {\rm m}^{-2}$ & Planck 2018 ($1.11\times 10^{-52}\ {\rm m}^{-2}$) & Conditional ($290\times$ deficit; $B, C$ open)\\
-Pöschl--Teller curvature & $V_{\rm PT}''(0) = -2V_0/\phi_0^2$ & Negative ($r_+ > 0$) & Eq.~\eqref{eq:VPT-curvature} & Unstable hilltop ($\tanh$ proxy only)\\
-Scalaron mass & $m_s^2 = 1/(6\gamma)$ & $\gamma > 0$ & Eq.~\eqref{eq:Lagrangian} & Standard $R^2$ gravity\\
-Gravitational slip & $\eta_{\rm std} = \frac{1-s/3}{1+s/3} \to 1/2$ & Reciprocal $\to 2$ & Eq.~\eqref{eq:grav-slip} & Standard metric limit ($5/4$ withdrawn)\\
-Lensing parameter & $\Sigma \simeq 1/F \simeq 1$ & GR-like response & Eq.~\eqref{eq:Sigma} & Standard metric limit ($9/8$ withdrawn)\\
-Cassini gate ($1.2\times 10^{-5}$) & $R_{\rm env}/R_0 \ge 350.787$ & $\epsilon_{\rm th} < 2.3\times 10^{-5}$ & Eq.~\eqref{eq:environment-contract} & Arithmetic pass; local profile source-blocked\\
-Cassini gate ($10^{-6}$) & $R_{\rm env}/R_0 \ge 101.264$ & $\epsilon_{\rm th} < 2.3\times 10^{-5}$ & Eq.~\eqref{eq:environment-contract} & Conservative guide; no screening proof\\
-Radiation trace & $T = (1-3w)\rho$ & $T = 0$ for $w=1/3$ & Massless fluid & Exact identity; BBN quantitative gate open\\
+Minimizer & $0<\rho_\ast<\rho_{\rm Pl}/e$ & Unique for fixed $B,C,\rho_{\rm Pl}>0$.\\
+\addlinespace[2pt]
+Curvature & $\Leff=8\pi G\rho_\ast/c^4$ & Requires a gravitating energy density, a prescription for $A$ and a conservation or exchange law.\\
+\addlinespace[2pt]
+Scale & $\Leff^{\rm ansatz}\sim H_0^2/(c^2L)$ & For $L=140$, $\Omega_\Lambda=0.685$, a shortfall by a factor of about $290$.\\
+\addlinespace[2pt]
+Proxy kinematics & $\displaystyle 1+w_{\rm DE}=-\frac{a}{3X_{\rm DE}}\frac{\dd X_{\rm DE}}{\dd a}$ & $a>0$, $X_{\rm DE}>0$ of class $C^1$, separate conservation.\\
+\addlinespace[2pt]
+Scalar hilltop & $V_{\rm PT}''(0)=-2V_0/\phi_0^2$ & Unstable for a canonical scalar with $V_0>0$ and real $\phi_0\ne0$.\\
+\addlinespace[2pt]
+Scalaron & $m_s^2=1/(6\gamma)$ & $R+\gamma R^2$, $\gamma>0$, $\hbar=c=1$.\\
+\addlinespace[2pt]
+Slip and lensing & $\Phi/\Psi\to1/2$, $\Sigma\simeq1/F$ & $k/a\gg m_{\rm eff}\gg H$, $F\simeq1>0$, negligible matter anisotropic stress as in Sec.~\ref{sec:predictions-falsifiable}.\\
+\addlinespace[2pt]
+Thin shell & $D>D_{j,n}$, $j={\rm A},{\rm B}$ & $n>0$, $f_{R,\rm in}=0$. A at $r=r_c$, B for $m_{\rm env}r\ll1$. A local profile is missing.\\
+\addlinespace[2pt]
+Radiation & $T^\mu{}_\mu=(3w-1)\rho$ & $(-+++)$, zero at $w=1/3$. BBN test open.\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\clearpage
 \section{Proof Status and Next Steps}\label{sec:discussion}
 
-Table~\ref{tab:proof-status-audit} records the current status of the seven research components, distinguishing proved mathematical results, conditional ansätze, and unsupported earlier assertions.
+Table~\ref{tab:proof-status-audit} summarizes eight parts of the analysis
+under the assumptions in Table~\ref{tab:parameter-bounds-ledger}.
 
 \begin{table}[htbp]
 \centering
 \small
-\renewcommand{\arraystretch}{1.15}
-\caption{Current mathematical and physical status of the research programme.}
+\renewcommand{\arraystretch}{1.12}
+\caption{Results, conditional estimates and withdrawals by topic.}
 \label{tab:proof-status-audit}
-\begin{tabularx}{\linewidth}{@{}lY@{}}
+\begin{tabularx}{\linewidth}{@{}L{3.8cm}Y@{}}
 \toprule
 \textbf{Item} & \textbf{Current status}\\
 \midrule
-Reduced functional & Proven: existence, uniqueness, strict convexity, and the Lambert-\(W\) minimizer for specified \(B,C>0\).\\
-Raw mode sum & Invalid as a dimensionally homogeneous functional; motivation only.\\
-Physical \(H_0^2/\ln\) scaling & Open and conditional on explicit RG matching; current arithmetic misses observation by about \(290\).\\
-Pöschl--Teller dynamics & Hilltop transient; no stable de~Sitter attractor and no derived $\tanh$ law.\\
-Metric \(f(R)\) slip/lensing & Standard unscreened limits are \(\eta_{\rm std}\to1/2\) (or reciprocal \(2\)) and \(\Sigma\simeq1/F\), not \(5/4\) and \(9/8\).\\
-Local screening & Open: threshold ledger correct, but all numerical passes are source-blocked.\\
-Exploratory MCMC & Background-level proxy only; no official Planck/DESI likelihood and no Cassini-safe classification.\\
+Reduced function & For fixed \(B,C,\rho_{\rm Pl}>0\), strict convexity and the endpoint slopes give a unique Lambert-\(W\) minimizer on \(\rho>0\).\\
+\addlinespace[2pt]
+Raw mode sum & The terms have incompatible dimensions.\\
+\addlinespace[2pt]
+Scale \(H_0^2/(c^2L)\) & The matching remains open. For \(L=140\) and \(\Omega_\Lambda=0.685\) the estimate falls short by a factor of about \(290\).\\
+\addlinespace[2pt]
+Pöschl--Teller & The hilltop is unstable. The scalar equation does not establish a stable $\tanh$ history.\\
+\addlinespace[2pt]
+Background proxy & The coefficient of \(aX'_{\rm DE}\) in the earlier \(q(a)\) was incorrect. We withdraw the reported \(z_{\rm acc}\), \(w_0\), CPL mapping and proxy \(\chi^2\).\\
+\addlinespace[2pt]
+Metric \(f(R)\) & In the unscreened quasistatic limit of Sec.~\ref{sec:predictions-falsifiable}, \(\eta_{\rm std}=\Phi/\Psi\to1/2\) (reciprocal \(2\)) and \(\Sigma\simeq1/F\). The predictions \(5/4\) and \(9/8\) are withdrawn.\\
+\addlinespace[2pt]
+Local screening & Two conditional estimates. A physical profile and its boundary conditions remain open.\\
+\addlinespace[2pt]
+Exploratory MCMC scan & Background only. The scan establishes neither an official Planck/DESI fit nor Cassini compatibility.\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The next decisive calculations are: (i) determine dimensionally explicit,
-renormalized \(B(H)\) and \(C(H)\); (ii) replace the hilltop potential or
-derive a stable scalar history from the full equations; (iii) supply an
-independent galactic/solar Hu--Sawicki profile whose curvature ratio meets the
-ledger threshold; and (iv) only then rerun an official cosmological
-likelihood.  These gates block stronger physical claims and a validated-model release.
-The programme continues from the proved reduced mathematical result, with
-these open requirements defining the next physical tests.
+To identify \(\rho_\ast\) as a gravitating energy density, one must specify
+the subtraction \(A\) and the conservation or exchange law.
+A physical model would require renormalized \(B(H)\) and \(C(H)\)
+obtained without fitting the target, a stable scalar history, an independent
+galactic and solar profile, a horizon and ensemble with a derived entropy
+law, a quantitative nucleosynthesis test and tests with official cosmological
+likelihoods. Until then the proved result is confined to the reduced
+variational model.
 
 \clearpage
 
-\subsection*{Development since Version 1.12}
+\subsection*{Changes since Version 1.13}
+\begin{itemize}
+\item We give the attainable density interval, separate the minimizing
+argument from the minimum value, and compare the two normalization benchmarks.
+\item The canonical kinetic term and the fluid trace now use the same
+metric signature. The scalar reduction specifies its extra evolution
+equation and omits the independent scalaron.
+\item We distinguish the logistic curve from the shifted profile in
+Paper~I of the CRM, derive their difference in \(w\) and discuss
+a separate QCD vacuum proposal.
+\item The Cassini comparison gives conditional equality points for two
+thin-shell approximations. No rounded boundary establishes local screening.
+\item We checked the bibliography and added the observational and
+theoretical sources for these comparisons.
+\end{itemize}
+
+\subsection*{Changes from Version 1.12 to 1.13}
 \begin{itemize}
 \item The abstract, introduction, and evidence tables now describe the current
 research programme directly; the title and scientific identity remain unchanged.
@@ -676,11 +864,18 @@ specific discarded forecasts.
 \item The proved reduced variational model, the factor-\(290\) matching deficit,
 the unstable hilltop, the standard \(f(R)\) limits, and the open screening and
 likelihood requirements retain their previous evidentiary status.
-\item No additional physical evidence, computation, counterexample, or validation
-is introduced in this version. Earlier counterarguments and discarded forecasts
-remain documented in the relevant sections and the version history.
+\item Version 1.13 changed the presentation. Its scientific scope and
+the record of earlier counterarguments were preserved.
 \end{itemize}
 
+\noindent\textbf{Paper and code.} All editions are linked through
+\doilink{10.5281/zenodo.19036235}. The
+\href{https://github.com/research-line/functional-stability-theory}{FST repository}
+contains the paper series. The script \path{screening_v114.py} in
+\path{fst-cosmology/dark-energy} evaluates the two screening thresholds.
+
+\begin{samepage}
+\phantomsection\addcontentsline{toc}{section}{AI Disclosure}
 \section*{AI Disclosure}
 
 \noindent
@@ -690,7 +885,7 @@ and proof development, creation and checking of the computational scripts,
 execution and evaluation of the computational runs, text, translation, and
 typesetting.
 
-\medskip
+\par\medskip
 
 \noindent
 Quality assurance: use of several independent models from different
@@ -699,237 +894,300 @@ versioned computational scripts with stored result files and checksums;
 continuously maintained proof and register documents; strict claim hygiene
 (assertions only with documented evidence, addenda instead of silent
 corrections); changelogs across all versions.
+\end{samepage}
 
 \begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\small
 \sloppy
 \raggedright
+\interlinepenalty=10000
+\setlength{\itemsep}{0.60em}
+\setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{3em}
 
 \bibitem{Weinberg1989}
 S.~Weinberg,
 \textit{The cosmological constant problem},
 Rev.\ Mod.\ Phys.\ \textbf{61}, 1--23 (1989).
-\href{https://doi.org/10.1103/RevModPhys.61.1}{doi:10.1103/RevModPhys.61.1}.
+\doilink{10.1103/RevModPhys.61.1}.
 
 \bibitem{Zeldovich1968}
 Ya.~B.~Zeldovich,
 \textit{The cosmological constant and the theory of elementary particles},
 Sov.\ Phys.\ Usp.\ \textbf{11}, 381--393 (1968).
-\href{https://doi.org/10.1070/PU1968v011n03ABEH003927}{doi:10.1070/PU1968v011n03ABEH003927}.
+\doilink{10.1070/PU1968v011n03ABEH003927}.
 
 \bibitem{PeeblesRatra2003}
 P.~J.~E.~Peebles and B.~Ratra,
 \textit{The cosmological constant and dark energy},
 Rev.\ Mod.\ Phys.\ \textbf{75}, 559--606 (2003).
-\href{https://doi.org/10.1103/RevModPhys.75.559}{doi:10.1103/RevModPhys.75.559}.
+\doilink{10.1103/RevModPhys.75.559}.
 
 \bibitem{Planck2018}
 Planck Collaboration (N.~Aghanim et~al.),
 \textit{Planck 2018 results. VI. Cosmological parameters},
 Astron.\ Astrophys.\ \textbf{641}, A6 (2020).
-\href{https://doi.org/10.1051/0004-6361/201833910}{doi:10.1051/0004-6361/201833910}.
+\doilink{10.1051/0004-6361/201833910}.
+\arxivlink[astro-ph.CO]{1807.06209}.
 
 \bibitem{Carroll2001}
 S.~M.~Carroll,
 \textit{The cosmological constant},
 Living Rev.\ Relativ.\ \textbf{4}, 1 (2001).
-\href{https://doi.org/10.12942/lrr-2001-1}{doi:10.12942/lrr-2001-1}.
+\doilink{10.12942/lrr-2001-1}.
 
 \bibitem{Riess1998}
 A.~G.~Riess et~al.,
-\textit{Observational evidence from supernovae for an accelerating
-universe and a cosmological constant},
+\textit{Observational evidence from supernovae for an accelerating universe and a cosmological constant},
 Astron.\ J.\ \textbf{116}, 1009--1038 (1998).
-\href{https://doi.org/10.1086/300499}{doi:10.1086/300499}.
+\doilink{10.1086/300499}.
 
 \bibitem{Perlmutter1999}
 S.~Perlmutter et~al.,
-\textit{Measurements of $\Omega$ and $\Lambda$ from 42 high-redshift
-supernovae},
+\textit{Measurements of $\Omega$ and $\Lambda$ from 42 high-redshift supernovae},
 Astrophys.\ J.\ \textbf{517}, 565--586 (1999).
-\href{https://doi.org/10.1086/307221}{doi:10.1086/307221}.
+\doilink{10.1086/307221}.
 
 \bibitem{MartyushevSeleznev2006}
 L.~M.~Martyushev and V.~D.~Seleznev,
 \textit{Maximum entropy production principle in physics, chemistry and biology},
 Phys.\ Rep.\ \textbf{426}, 1--45 (2006).
-\href{https://doi.org/10.1016/j.physrep.2005.12.001}{doi:10.1016/j.physrep.2005.12.001}.
+\doilink{10.1016/j.physrep.2005.12.001}.
 
 \bibitem{Starobinsky1980}
 A.~A.~Starobinsky,
 \textit{A new type of isotropic cosmological models without singularity},
 Phys.\ Lett.\ B \textbf{91}, 99--102 (1980).
-\href{https://doi.org/10.1016/0370-2693(80)90670-X}{doi:10.1016/0370-2693(80)90670-X}.
+\doilink{10.1016/0370-2693(80)90670-X}.
 
 \bibitem{DESI2025}
 DESI Collaboration (M.~Abdul-Karim et~al.),
 \textit{DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints},
 Phys.\ Rev.\ D \textbf{112}, 083515 (2025).
-\href{https://doi.org/10.1103/tr6y-kpc6}{doi:10.1103/tr6y-kpc6}.
-arXiv:2503.14738 [astro-ph.CO].
+\doilink{10.1103/tr6y-kpc6}.
+\arxivlink[astro-ph.CO]{2503.14738}.
 
 \bibitem{Eichhorn2020}
 A.~Eichhorn,
 \textit{Asymptotically safe gravity},
-arXiv:2003.00044 (2020).
+57th International School of Subnuclear Physics, Erice (2019).
+\arxivlink[gr-qc]{2003.00044} (2020).
 
 \bibitem{EichhornHeld2018}
 A.~Eichhorn and A.~Held,
 \textit{Top mass from asymptotic safety},
 Phys.\ Lett.\ B \textbf{777}, 217--221 (2018).
-\href{https://doi.org/10.1016/j.physletb.2017.12.040}{doi:10.1016/j.physletb.2017.12.040}.
-arXiv:1707.01107.
+\doilink{10.1016/j.physletb.2017.12.040}.
+\arxivlink[hep-th]{1707.01107}.
 
 \bibitem{HuSawicki2007}
 W.~Hu and I.~Sawicki,
 \textit{Models of $f(R)$ cosmic acceleration that evade solar-system tests},
 Phys.\ Rev.\ D \textbf{76}, 064004 (2007).
-\href{https://doi.org/10.1103/PhysRevD.76.064004}{doi:10.1103/PhysRevD.76.064004}.
+\doilink{10.1103/PhysRevD.76.064004}.
+\arxivlink[astro-ph]{0705.1158}.
 
 \bibitem{SotiriouFaraoni2010}
 T.~P.~Sotiriou and V.~Faraoni,
 \textit{$f(R)$ theories of gravity},
 Rev.\ Mod.\ Phys.\ \textbf{82}, 451--497 (2010).
-\href{https://doi.org/10.1103/RevModPhys.82.451}{doi:10.1103/RevModPhys.82.451}.
+\doilink{10.1103/RevModPhys.82.451}.
 
 \bibitem{BirrellDavies1982}
 N.~D.~Birrell and P.~C.~W.~Davies,
 \textit{Quantum Fields in Curved Space},
 Cambridge Monographs on Mathematical Physics, Cambridge University Press, 1982.
-\href{https://doi.org/10.1017/CBO9780511622632}{doi:10.1017/CBO9780511622632}.
+\doilink{10.1017/CBO9780511622632}.
 
 \bibitem{MONDEntropy2025}
 Ö.~Sevinç, Ö.~Ökcü, and E.~Aydiner,
 \textit{From MOND entropy to extended uncertainty principles: A unified framework},
 Phys.\ Lett.\ B \textbf{873}, 140169 (2026).
-\href{https://doi.org/10.1016/j.physletb.2026.140169}{doi:10.1016/j.physletb.2026.140169}.
-arXiv:2601.14353 [gr-qc].
+\doilink{10.1016/j.physletb.2026.140169}.
+\arxivlink[gr-qc]{2601.14353}.
 
 \bibitem{FinslerJCAP2025}
 C.~Pfeifer, N.~Voicu, A.~Friedl--Szász, and E.~Popovici-Popescu,
 \textit{From kinetic gases to an exponentially expanding universe -- the Finsler--Friedmann equation},
 JCAP \textbf{2025}(10), 050 (2025).
-\href{https://doi.org/10.1088/1475-7516/2025/10/050}{doi:10.1088/1475-7516/2025/10/050}.
+\doilink{10.1088/1475-7516/2025/10/050}.
+\arxivlink[gr-qc]{2504.08062}.
 
 \bibitem{HuntMOND2026}
 T.~A.~Hunt,
 \textit{Dark Matter Phenomenology as Informational Persistence: Nonlocal Gravity, MOND, and the Survival of Curvature Under Coarse-Graining},
 Zenodo preprint (2026).
-\href{https://doi.org/10.5281/zenodo.18215660}{doi:10.5281/zenodo.18215660}.
+\doilink{10.5281/zenodo.18215660}.
 
 \bibitem{GeigerRH2026c}
-L.~Geiger, \textit{From Landscape to Proof: The Even-Dominance Route to the Riemann Hypothesis}, Zenodo preprint, 2026.
-\href{https://doi.org/10.5281/zenodo.19035640}{doi:10.5281/zenodo.19035640}.
+L.~Geiger,
+\textit{From Landscape to Atlas: Multi-Route Cartography of an Ongoing Expedition Toward the Riemann Hypothesis},
+Zenodo preprint, version~3.3 (2026).
+\doilink{10.5281/zenodo.24410824}.
 
 \bibitem{FST-Unified2026}
-L.~Geiger, \textit{FST Spectrum Duality: The Renormalized Free Energy Principle as Physical Instantiation of Functional Stability Theory}, Zenodo preprint, 2026.
-\href{https://doi.org/10.5281/zenodo.19036190}{doi:10.5281/zenodo.19036190}.
+L.~Geiger,
+\textit{Functional Stability Theory -- Physical Instantiation via the Renormalized Free Energy Principle},
+Zenodo preprint, version~1.10 (2026).
+\doilink{10.5281/zenodo.21385291}.
 
 \bibitem{FST-NS2026}
-L.~Geiger, \textit{A Thermodynamic Obstruction to Finite-Time Blow-Up in the 3D Navier--Stokes Equations},
-Zenodo preprint, 2026.
-\href{https://doi.org/10.5281/zenodo.19087449}{doi:10.5281/zenodo.19087449}.
+L.~Geiger,
+\textit{A Thermodynamic Obstruction to Finite-Time Blow-Up in the 3D Navier--Stokes Equations},
+Zenodo preprint, version~2.6 (2026).
+\doilink{10.5281/zenodo.20674952}.
 
 \bibitem{Geiger2026-YM}
-L.~Geiger, \textit{Volume-Independent Spectral Gap for Strong-Coupling Lattice Gauge Theory via Poincaré--Dobrushin Machinery},
-Zenodo preprint, 2026.
-\href{https://doi.org/10.5281/zenodo.19087433}{doi:10.5281/zenodo.19087433}.
+L.~Geiger,
+\textit{Strong-Coupling Lattice Gauge Theory: Corrections to Poincaré--Dobrushin Bounds and Conditional Gap-Transport Criteria},
+Zenodo preprint, version~2.7 (2026).
+\doilink{10.5281/zenodo.24410760}.
 
 \bibitem{Geiger2026-BSD}
-L.~Geiger, \textit{The BSD Conjecture as a Positivity Normal-Form Theorem},
-Zenodo preprint, 2026.
-\href{https://doi.org/10.5281/zenodo.19087443}{doi:10.5281/zenodo.19087443}.
+L.~Geiger,
+\textit{The BSD Conjecture as a Positivity Normal-Form Theorem},
+Zenodo preprint, version~1.5 (2026).
+\doilink{10.5281/zenodo.21610295}.
 
 \bibitem{CopelandLiddleWands1998}
 E.~J.~Copeland, A.~R.~Liddle, and D.~Wands,
 \textit{Exponential potentials and cosmological scaling solutions},
 Phys.\ Rev.\ D \textbf{57}, 4686--4690 (1998).
-\href{https://doi.org/10.1103/PhysRevD.57.4686}{doi:10.1103/PhysRevD.57.4686}.
+\doilink{10.1103/PhysRevD.57.4686}.
 
 \bibitem{Li2004}
 M.~Li,
 \textit{A model of holographic dark energy},
 Phys.\ Lett.\ B \textbf{603}, 1--5 (2004).
-\href{https://doi.org/10.1016/j.physletb.2004.10.014}{doi:10.1016/j.physletb.2004.10.014}.
+\doilink{10.1016/j.physletb.2004.10.014}.
 
 \bibitem{BoussoPolchinski2000}
 R.~Bousso and J.~Polchinski,
 \textit{Quantization of four-form fluxes and dynamical neutralization of the cosmological constant},
 JHEP \textbf{0006}, 006 (2000).
-\href{https://doi.org/10.1088/1126-6708/2000/06/006}{doi:10.1088/1126-6708/2000/06/006}.
+\doilink{10.1088/1126-6708/2000/06/006}.
 
 \bibitem{Susskind2003}
 L.~Susskind,
 \textit{The anthropic landscape of string theory},
 in: \textit{Universe or Multiverse?}, Cambridge University Press, 247--266 (2007).
-\href{https://doi.org/10.1017/CBO9781107050990.018}{doi:10.1017/CBO9781107050990.018}.
+\doilink{10.1017/CBO9781107050990.018}.
 
 \bibitem{KaloperPadilla2014}
 N.~Kaloper and A.~Padilla,
 \textit{Sequestering the standard model vacuum energy},
 Phys.\ Rev.\ Lett.\ \textbf{112}, 091304 (2014).
-\href{https://doi.org/10.1103/PhysRevLett.112.091304}{doi:10.1103/PhysRevLett.112.091304}.
+\doilink{10.1103/PhysRevLett.112.091304}.
 
 \bibitem{LinYang2004}
 F.~Lin and Y.~Yang,
 \textit{Existence of energy minimizers as stable knotted solitons in the Faddeev model},
 Commun.\ Math.\ Phys.\ \textbf{249}, 273--303 (2004).
-\href{https://doi.org/10.1007/s00220-004-1110-y}{doi:10.1007/s00220-004-1110-y}.
+\doilink{10.1007/s00220-004-1110-y}.
 
 \bibitem{Wetterich2024}
 C.~Wetterich,
 \textit{Dark energy evolution from quantum gravity},
-arXiv:2407.03465 [hep-th] (2024).
+\arxivlink[gr-qc]{2407.03465} (2024).
 
 \bibitem{VasakCCGG2020}
 D.~Vasak, J.~Kirsch, and J.~Struckmeier,
 \textit{Dark energy and inflation invoked in CCGG by locally contorted space-time},
 Eur.\ Phys.\ J.\ Plus \textbf{135}, 404 (2020).
-\href{https://doi.org/10.1140/epjp/s13360-020-00415-7}{doi:10.1140/epjp/s13360-020-00415-7}.
+\doilink{10.1140/epjp/s13360-020-00415-7}.
 
 \bibitem{ShapiroSola2009}
 I.~L.~Shapiro and J.~Solà,
 \textit{The scaling evolution of the cosmological constant},
 JHEP \textbf{2002}(02), 006 (2002).
-\href{https://doi.org/10.1088/1126-6708/2002/02/006}{doi:10.1088/1126-6708/2002/02/006}.
-arXiv:hep-th/0012227.
+\doilink{10.1088/1126-6708/2002/02/006}.
+\arxivlink{hep-th/0012227}.
 
 \bibitem{SolaPeracaula2022}
 J.~Solà Peracaula,
 \textit{The cosmological constant problem and running vacuum in the expanding universe},
 Phil.\ Trans.\ R.\ Soc.\ A \textbf{380}, 20210182 (2022).
-\href{https://doi.org/10.1098/rsta.2021.0182}{doi:10.1098/rsta.2021.0182}.
+\doilink{10.1098/rsta.2021.0182}.
 
 \bibitem{CohenKaplanNelson1999}
 A.~G.~Cohen, D.~B.~Kaplan, and A.~E.~Nelson,
 \textit{Effective Field Theory, Black Holes, and the Cosmological Constant},
-Phys.\ Rev.\ Lett.\ \textbf{82}, 4971 (1999).
-\href{https://doi.org/10.1103/PhysRevLett.82.4971}{doi:10.1103/PhysRevLett.82.4971}.
+Phys.\ Rev.\ Lett.\ \textbf{82}, 4971--4974 (1999).
+\doilink{10.1103/PhysRevLett.82.4971}.
 
 \bibitem{GeigerFST-Hub-2026}
 L.~Geiger,
 \textit{Functional Stability Theory -- A Programmatic Hub: Universal Convexity-Uniqueness Across Scales (From Particles to Cosmology)},
-Zenodo (2026).
-\href{https://doi.org/10.5281/zenodo.20130499}{doi:10.5281/zenodo.20130499}.
+Zenodo preprint, version~1.7 (2026).
+\doilink{10.5281/zenodo.20828913}.
 
 \bibitem{Efstratiou2025}
 D.~Efstratiou, E.~A.~Paraskevas, and L.~Perivolaropoulos,
 \textit{Addressing the DESI DR2 Phantom-Crossing Anomaly and Enhanced $H_0$ Tension with Reconstructed Scalar-Tensor Gravity},
 Phys.\ Rev.\ D \textbf{113}, 123525 (2026).
-\href{https://doi.org/10.1103/zdcg-4sdf}{doi:10.1103/zdcg-4sdf}.
-arXiv:2511.04610 [astro-ph.CO].
+\doilink{10.1103/zdcg-4sdf}.
+\arxivlink[astro-ph.CO]{2511.04610}.
 
 \bibitem{Antusch2026}
 S.~Antusch, S.~F.~King, and X.~Wang,
 \textit{Coupled Dark Energy and Dark Matter for DESI: An Effective Guide to the Phantom Divide},
-arXiv:2604.08449 [astro-ph.CO] (2026).
+JCAP \textbf{2026}(09), 115 (2026).
+\doilink{10.1088/1475-7516/2026/09/115}.
+\arxivlink[astro-ph.CO]{2604.08449}.
 
 \bibitem{Sahoo2026}
 P.~Thanankullaphong, P.~Sahoo, P.~H.~Puttasiddappa, and N.~Roy,
 \textit{Quintom Dark Energy: Future Attractor and Phantom Crossing in Light of DESI DR2 Observations},
 Phys.\ Rev.\ D \textbf{113}, 084069 (2026).
-\href{https://doi.org/10.1103/4b1x-6pcx}{doi:10.1103/4b1x-6pcx}.
-arXiv:2601.02284 [astro-ph.CO].
+\doilink{10.1103/4b1x-6pcx}.
+\arxivlink[astro-ph.CO]{2601.02284}.
+
+\bibitem{Bertotti2003}
+B.~Bertotti, L.~Iess, and P.~Tortora,
+\textit{A test of general relativity using radio links with the Cassini spacecraft},
+Nature \textbf{425}, 374--376 (2003).
+\doilink{10.1038/nature01997}.
+
+\bibitem{CT2008}
+S.~Capozziello and S.~Tsujikawa,
+\textit{Solar system and equivalence principle constraints on $f(R)$ gravity by the chameleon approach},
+Phys.\ Rev.\ D \textbf{77}, 107501 (2008).
+\doilink{10.1103/PhysRevD.77.107501}.
+\arxivlink[gr-qc]{0712.2268}.
+
+\bibitem{DFT2010}
+A.~De Felice and S.~Tsujikawa,
+\textit{$f(R)$ Theories},
+Living Rev.\ Relativ.\ \textbf{13}, 3 (2010).
+\doilink{10.12942/lrr-2010-3}.
+\arxivlink[gr-qc]{1002.4928}.
+
+\bibitem{CRM85}
+L.~Geiger,
+\textit{The Curvature Relaxation Model: A Four-Paper Program for Geometric Cosmology Without the Dark Sector},
+Zenodo preprint, v8.5 (2026), Paper~I.
+\doilink{10.5281/zenodo.25166700}.
+
+\bibitem{CRM45}
+L.~Geiger,
+\textit{The Saturation Theorem: Axiomatic Constraints on Quantum Gravity from Cosmological Relaxation},
+Zenodo preprint, v4.5 (2026).
+\doilink{10.5281/zenodo.25173201}.
+
+\bibitem{VZ2026}
+L.~van Waerbeke and A.~Zhitnitsky,
+\textit{DESI results and dark energy from QCD topological sectors},
+Phys.\ Rev.\ D \textbf{114}, 103509 (2026).
+\doilink{10.1103/16mj-vjg9}.
+\arxivlink{2506.14182}.
+
+\bibitem{Lee2026}
+D.~H.~Lee, C.~van de Bruck, E.~Di Valentino, L.~Van Waerbeke, and A.~Zhitnitsky,
+\textit{Evolving Dark Energy Is Vacuum Energy After All},
+Astrophys.\ J.\ \textbf{1012}, 172 (2026).
+\doilink{10.3847/1538-4357/aeb9cc}.
+\arxivlink{2606.20036}.
 
 \end{thebibliography}
 
