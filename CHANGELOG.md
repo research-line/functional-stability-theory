@@ -5,6 +5,7 @@ All notable changes to the Functional Stability Theory (FST) repository will be 
 ## [Unreleased]
 
 ### Added
+- [FST-DE 1.14](fst-cosmology/dark-energy/README.md) updates the English and German preprints, corrects the scalar and trace conventions, distinguishes the shifted CRM profile from the logistic comparison and provides exact checks of 24 conditional screening thresholds. The preceding 1.13 files are preserved as a separate commit. Software version 1.0.6 remains unchanged.
 - Bilingual [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) community standards based on Contributor Covenant v2.1 with confidential reporting channels (conduct@ellmos.ai and lukas.geiger@outlook.com / support@lukasgeiger.com).
 - Software-specific LLM Product Skill [SKILL.md](SKILL.md) and compatibility pointer [llm.txt](llm.txt) defining autonomous agent execution models, numerical validation runbooks, zero-egress invariants (INV-LOCAL-01 to INV-SLA-10), and testbeds.
 - Community health configuration files: [.github/FUNDING.yml](.github/FUNDING.yml) (GitHub Sponsors for lukisch), structured issue templates [.github/ISSUE_TEMPLATE/bug_report.md](.github/ISSUE_TEMPLATE/bug_report.md) and [.github/ISSUE_TEMPLATE/feature_request.md](.github/ISSUE_TEMPLATE/feature_request.md) for bilingual numerical defect reporting and domain feature requests.
