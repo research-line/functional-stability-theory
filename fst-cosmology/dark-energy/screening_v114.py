@@ -9,17 +9,17 @@ import json
 from decimal import Decimal, localcontext
 from fractions import Fraction
 
-PHI = Fraction("2.12e-6")
+SOLAR_POTENTIAL = Fraction("2.12e-6")
 LIMIT = Fraction("2.3e-5")
 TARGETS = ("1e-4", "1.2e-5", "1e-5", "1e-6", "1e-7", "9.8e-11")
-PRESCRIPTIONS = {"A": LIMIT, "B": LIMIT / 2}
+SHELL_TOLERANCES = {"A": LIMIT, "B": LIMIT / 2}
 
 
 def passes(target, index, eps_max, curvature_ratio):
     """Use a strict inequality before rounding, also at the boundary."""
     if index not in (1, 2) or min(target, eps_max, curvature_ratio) <= 0:
         raise ValueError("Positive inputs and index 1 or 2 are required")
-    return target < (2 * PHI * eps_max) * curvature_ratio ** (index + 1)
+    return target < (2 * SOLAR_POTENTIAL * eps_max) * curvature_ratio ** (index + 1)
 
 
 def bracket(target, index, eps_max, places=18):
@@ -48,7 +48,7 @@ def report():
     for value in TARGETS:
         target = Fraction(value)
         row = {"target": value}
-        for label, eps_max in PRESCRIPTIONS.items():
+        for label, eps_max in SHELL_TOLERANCES.items():
             for n in (1, 2):
                 lo, hi = bracket(target, n, eps_max)
                 digits = 4 if target < Fraction("1e-10") else 2
@@ -66,7 +66,7 @@ def report():
         "solar_potential": "2.12e-6",
         "gamma_benchmark": "2.3e-5",
         "max_field_difference_strict": {
-            name: fmt(2 * PHI * eps, 14) for name, eps in PRESCRIPTIONS.items()
+            method: fmt(2 * SOLAR_POTENTIAL * eps, 14) for method, eps in SHELL_TOLERANCES.items()
         },
         "rows": rows,
     }

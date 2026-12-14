@@ -45,7 +45,7 @@ def test_exact_brackets_and_display(key):
 @pytest.mark.parametrize("key", KEYS)
 def test_equality_is_not_a_pass(key):
     label, n = key[0], int(key[1])
-    eps = SCREEN.PRESCRIPTIONS[label]
+    eps = SCREEN.SHELL_TOLERANCES[label]
     for boundary in (Fraction(1), Fraction(7, 3)):
         target = FIELDS[label] * boundary ** (n + 1)
         step = Fraction(1, 10**20)
