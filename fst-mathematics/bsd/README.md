@@ -46,3 +46,7 @@ Die eigenständige [Arbeit zu Selmergruppen](one-degree/OneDegree_ger.pdf) rekon
 The [paper on random indices](selmer-walk/) asks how long it takes to find the first unit before a minimal index is known. Its [first version](https://doi.org/10.5281/zenodo.25250497) proves a weighted search bound and a distribution law at fixed curve under the extended Riemann hypothesis for Dedekind zeta functions.
 
 Die [Arbeit zu zufälligen Indizes](selmer-walk/SelmerWalk_ger.pdf) untersucht, wie die Gruppe beim Wechsel örtlicher Bedingungen wächst oder schrumpft. §5 präzisiert die lokale Eingabe bei schlechten Primzahlen, die auch in der Arbeit über einen einzigen Grad verwendet wird.
+
+The [regulator paper](height-periods/) studies the real period multiplying the regulator on the arithmetic side of BSD. The [first version](https://doi.org/10.5281/zenodo.25254738) gives unconditional constructions and a classification conditional on a period orbit bound. Section 15 explains the additional input that connects this question to a central derivative of analytic rank one.
+
+Die [Arbeit zu den Regulatoren](height-periods/HeightPeriods_ger.pdf) unterscheidet den bekannten Periodennachweis, die Konstruktion eines Volumens und die bedingte exakte Dimension. Der allgemeine Vergleich mit dem Leitkoeffizienten ab Rang zwei bleibt offen.

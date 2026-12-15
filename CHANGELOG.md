@@ -5,6 +5,7 @@ All notable changes to the Functional Stability Theory (FST) repository will be 
 ## [Unreleased]
 
 ### Added
+- [The real period in elliptic regulators](fst-mathematics/bsd/height-periods/), [Preprint 0.1](https://doi.org/10.5281/zenodo.25254738). The real period times an elliptic regulator has a volume construction in r+2 coordinates. The matching lower bound and ring classification assume an explicit period orbit statement. An exact polynomial calculator and a counterexample over the Gaussian rationals accompany the proofs.
 - [Kurihara numbers at random indices](fst-mathematics/bsd/selmer-walk/), [Preprint 0.1](https://doi.org/10.5281/zenodo.25250497). This paper studies finite Selmer types at random auxiliary primes of a fixed curve. The supplement includes two independent prime censuses, three direct sums modulo 125, a local counterexample and reproducible probability checks.
 - [Selmer groups from unit-valued Kurihara numbers of one degree](fst-mathematics/bsd/one-degree/), [Preprint 0.1](https://doi.org/10.5281/zenodo.25245178). The bilingual paper, sources and calculation archive include two examples modulo 25. A separate test checks both signs for every usable quartet.
 - [Integral Hodge lattices of products of CM elliptic curves](fst-mathematics/hodge/cm-lattices/), [Preprint 0.1](https://doi.org/10.5281/zenodo.25227105). English and German sources and PDFs accompany six replayable calculations, reference data and integrity checks. The results concern products of CM elliptic curves with possibly different conductors.
