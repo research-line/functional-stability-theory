@@ -1,0 +1,777 @@
+\documentclass[12pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=26mm,headheight=25pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{xcolor,booktabs,enumitem,ragged2e,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{xurl,hyperref,bookmark}
+\definecolor{ink}{HTML}{192C41}
+\definecolor{accent}{HTML}{8A3931}
+\definecolor{quiet}{HTML}{3E5869}
+\definecolor{earth}{HTML}{1F586C}
+\definecolor{hair}{HTML}{CFABA0}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,bookmarksopen=true,
+pdfauthor={Lukas Geiger},
+pdftitle={The real period in elliptic regulators},
+pdfsubject={Effective periods and the dimension of a volume},
+pdfkeywords={Periods, elliptic curves, canonical heights, regulators, semialgebraic volume},
+pdflang={en},pdfdisplaydoctitle=true}
+\linespread{1.055}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{accent}ELLIPTIC CURVES\quad{\normalfont\sffamily\color{quiet}Periods and heights}}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}15 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Lukas Geiger\quad\textperiodcentered\quad Preprint 0.1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus .8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16.9}{20}\selectfont\RaggedRight}{\color{accent}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\newcommand{\lead}[1]{\par\noindent\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\hdr}[1]{\par\smallskip\textcolor{accent}{\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\snum}[1]{\needspace{7\baselineskip}\section{#1}}
+\newcommand{\thm}[1]{\needspace{5\baselineskip}\lead{#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Fitt}{\operatorname{Fitt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\ch}{\mathbf{1}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\pfend}{\tag*{\(\square\)}}
+\titleformat{\subsection}{\sffamily\bfseries\color{accent}\fontsize{13.4}{15.8}\selectfont\RaggedRight}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\brak}[1]{\left\langle #1\right\rangle}
+\newcommand{\prf}{\textit{Proof.}\enspace}
+\newcommand{\refpg}[1]{p.~\pageref{#1}}
+\newcommand{\report}[2]{\par\smallskip\noindent\hangindent=1.45em\hangafter=1\textcolor{accent}{\textsf{\textbf{#1}}}\enspace #2\par}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\op}{\operatorname}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\val}{\operatorname{v}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\dsm}{\displaystyle}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\blue}[1]{\textcolor{accent}{#1}}
+\newcommand{\ccol}[1]{\textcolor{earth}{#1}}
+\newcommand{\tmini}[1]{\textsf{\footnotesize #1}}
+\newcommand{\spset}[1]{\{#1\}}
+\newcommand{\Pfsgn}{(-1)^{k(k-1)/2}}
+\newcommand{\anch}{b_0}
+\newcommand{\ordp}{\operatorname{ord}_p}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\K}{\overline{\Q}}
+\newcommand{\Per}{\mathscrP}
+\newcommand{\mathscrP}{\mathcal P}
+\newcommand{\Loc}{\mathcal P_*}
+\newcommand{\Fper}{\mathcal F}
+\newcommand{\Wan}{\operatorname{voldeg}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\htc}{\widehat h}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Gr}{\operatorname{gr}}
+\newcommand{\tpose}{\mathsf t}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\red}[1]{\textcolor{accent}{#1}}
+\newcommand{\qdeg}{\operatorname{d}_1}
+\newcommand{\Mat}{\operatorname{Mat}}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Frac}{Frac}
+\newcommand{\tT}{\mathbb G_m}
+\newcommand{\Grm}{\mathbb G_m}
+\newcommand{\eil}{\ell}
+\newcommand{\assO}{\textup{(O)}}
+\newcommand{\Div}{\operatorname{Div}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+
+\pdfbookmark[1]{Results}{opening}
+{\sffamily\bfseries\fontsize{22.5}{25.6}\selectfont\RaggedRight
+The real period in elliptic regulators\par}
+{\sffamily\color{accent}\normalsize Effective periods and the dimension of a volume\par}
+\smallskip
+\textbf{Lukas Geiger}\quad Bernau, Germany\quad
+\href{https://orcid.org/0009-0005-7296-1534}{\small ORCID 0009-0005-7296-1534}
+\par\smallskip
+\lead{Abstract.}
+Let \(R\) be the regulator of \(r\ge1\) independent rational points on an elliptic curve over \(\Q\), and \(\Omega\) its real period. Kontsevich and Zagier proved that \(\Omega R\) is a period. We ask whether \(R\) itself is a period and how many real coordinates are needed to realize \(\Omega R\) as a volume.
+
+Assuming the period orbit bound of OpenAI, \(R\) is never an ordinary period and the least volume dimension for \(\Omega R\) is exactly \(r+2\). The corresponding dimension of \(L'(E,1)\) at analytic rank one is three. We classify ordinary periods, periods with \(\pi\) inverted and fractions of periods algebraic over the field of the real period, \(\pi\) and the height matrix. A polynomial test in one rank-one direction gives the exact power of \(\Omega\) required. We give the upper constructions unconditionally.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=2pt},
+res/.style={draw=hair,rounded corners=3pt,fill=accent!3,minimum height=1.13cm,minimum width=3.0cm},
+fd/.style={-Stealth,thick,draw=accent}]
+\node[res] (h1) at (1.7,1.3) {\(y_{11}y_{22}\)};
+\node[res] (h2) at (1.7,0) {\(y_{11}y_{22}-y_{12}^2\)};
+\node[res,fill=earth!6] (r1) at (8.25,1.3) {\(\Omega^2 y_{11}y_{22}\)};
+\node[res,fill=earth!6] (r2) at (8.25,0) {\(\Omega\det Y\)};
+\node[font=\sffamily\small\bfseries,text=accent] at (1.7,2.38) {Two points};
+\node[font=\sffamily\small\bfseries,text=accent] at (8.25,2.38) {First period};
+\node[font=\sffamily\small\bfseries,text=accent] at (12.45,2.38) {Volume dimension};
+\draw[fd] (h1.east) -- node[midway,fill=white,text=accent]{\(\times\,\Omega^2\)} (r1.west);
+\draw[fd] (h2.east) -- node[midway,fill=white,text=accent]{\(\times\,\Omega\)} (r2.west);
+\foreach \x in {0,...,4} \fill[earth] (11.57+.44*\x,1.3) circle (.132);
+\foreach \x in {0,...,3} \fill[earth] (11.57+.44*\x,0) circle (.132);
+\draw[hair,thick] (13.33,0) circle (.132);
+\end{tikzpicture}
+\end{center}
+{\small\color{quiet}\textbf{Figure 1.} In rank two a single cancellation saves one power of \(\Omega\) and one real coordinate. The arrows use the least nonnegative exponent of \(\Omega\) under the orbit hypothesis. See \S\ref{sec:rankone}.\par}
+
+\hdr{Status of the argument}
+The lower bounds and classification use [4, Theorem 7.3], a recent preprint outside the scope of its companion formal checks. We make the dependency explicit. In rank at least two the identification of the arithmetic product with the analytic leading coefficient remains a separate problem.
+\clearpage
+
+\snum{Which height expressions are periods?}\label{sec:start}
+Fix an elliptic curve \(E/\Q\). Integrate a nonzero invariant differential \(\omega\) over \(\Q\) along the positive real cycle to obtain the least positive real period \(\Omega\). Let \(P_1,\ldots,P_r\in E(\Q)\), \(r\ge1\), be independent modulo torsion. Use the canonical height \(\htc\) for the origin divisor. Write
+\[
+  Y=(y_{ij})_{1\le i,j\le r},\qquad
+  y_{ij}=\tfrac12\bigl(\htc(P_i+P_j)-\htc(P_i)-\htc(P_j)\bigr).
+\]
+Thus \(y_{ii}=\htc(P_i)\). The determinant of \(Y\) is the regulator of this list. Replacing a basis of a lattice by a basis of a sublattice of index \(m\) multiplies the regulator by \(m^2\).
+
+Let \(k=\K\subset\C\) and \(\tau=2\pi\ii\). Write \(\Per\) for the ring of ordinary Kontsevich--Zagier periods [1]. The real and imaginary parts are absolutely convergent integrals of rational functions on semialgebraic sets with real algebraic data. This is equivalent to using rational data. We also use
+\[
+ \Loc=\Per[1/\tau],\qquad \Fper=\Frac(\Per),\qquad
+ L=k(\tau,\Omega,y_{ij}:1\le i\le j\le r).
+\]
+For \(x\ne0\) real, \(\Wan x\) is the least \(m\ge1\) for which \(|x|\) is the volume of a real algebraic-coefficient semialgebraic set in \(\R^m\). Use \(+\infty\) if there is none, zero for \(x=0\), and the maximum for the real and imaginary parts of a complex number. This is Wan's degree [3], with the sign convention of [5]. Multiplication by a nonzero real algebraic number preserves it by scaling one coordinate.
+
+\hdr{The known determinant}
+Kontsevich and Zagier [1, \S3.5, (15)--(19)], building on work discussed in Scholl [2, \S V], express the product \(\Omega\det Y\) as one enlarged determinant of periods. The proof explains why denominators in individual matrix entries do not multiply all the way up to \(\Omega^r\). We use their construction, including the terms at the finite places. Our questions concern the converse, the least dimension and the effect of replacing the determinant by a general polynomial.
+
+\thm{Theorem A (the regulator).}
+Unconditionally \(\Omega\det Y\) is an ordinary period of volume degree at most \(r+2\). Write CM for complex multiplication. Assume the period orbit bound \assO{} in \S\ref{sec:orbit}. Then
+\begin{equation}
+ \det Y\notin\Per,\qquad
+ \Wan(\Omega\det Y)=r+2,\qquad
+ \det Y\in\Loc\ \Longleftrightarrow\ E\ \text{has CM}.
+ \label{eq:reg}
+\end{equation}
+Moreover, any choice of \((\Omega\det Y)^{p/q}\), with \(p,q\) coprime integers and \(q>0\), has degree exactly \(q\) over \(\Fper\).
+
+\clearpage\snum{A polynomial test}\label{sec:rankone}
+Let \(X=(x_{ij})\) be a symmetric matrix of independent indeterminates on and above the diagonal, and let \(z\) be a column of \(r\) further indeterminates. For \(0\ne f\in k[X]\) put
+\[
+             \qdeg(f)=\deg_T f(X+Tzz^\tpose).
+\]
+The indeterminates in \(z\) matter. A particular numerical direction may miss the highest term. A nonconstant polynomial has \(\qdeg(f)\ge1\) since the rank-one matrices span the symmetric matrices. Every positive-size minor has \(\qdeg=1\), by multilinearity and nonconstancy. Products add these degrees.
+
+For two points,
+\[
+ (x_{11}+Tz_1^2)(x_{22}+Tz_2^2)-(x_{12}+Tz_1z_2)^2
+ =\det X+T(x_{11}z_2^2-2x_{12}z_1z_2+x_{22}z_1^2).
+\]
+The product before subtraction has degree two in \(T\). The determinant has degree one. This gives Figure 1 once the following theorem is proved.
+
+\thm{Theorem B (classification).}
+Assume \assO. The generators \(\tau,\Omega,y_{ij}\), \(i\le j\), are algebraically independent over \(k\). Moreover \(L\) is relatively algebraically closed in \(\Fper\), that is,
+\begin{equation}
+                   \Fper\cap L^{\alg}=L,
+ \label{eq:regular}
+\end{equation}
+where the algebraic closure is taken in \(\C\). In the following test write a finite sum
+\begin{equation}
+             \sum_{a,b,j}\tau^a\Omega^b f_{abj}(Y),
+       \qquad a,b\in\Z,\quad j\in\Z_{\ge0},
+ \label{eq:laurent}
+\end{equation}
+with one nonzero homogeneous polynomial of degree \(j\) over \(k\) per occupied triple. Denote by \(d\) the value of \(\qdeg(f_{abj})\) for the term in question. Then \(\Loc\cap L^{\alg}\) and \(\Per\cap L^{\alg}\) consist exactly of such sums subject to the termwise conditions below, allowing the empty sum.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Ring & Without CM & With CM\\
+\midrule
+\(\Loc\) & \(b\ge d\) & no restriction\\
+\(\Per\) & \(a\ge0,\quad b\ge d\) & \(a\ge0,\quad a+b\ge d\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every nonzero ordinary period in the table the exact degree is
+\begin{equation}
+        1+\max_{a,b,j}\bigl(a+\max(b,0)+j\bigr).
+ \label{eq:dimension}
+\end{equation}
+All inclusions from the table into the respective period rings and the upper bound in \eqref{eq:dimension} hold without \assO.
+
+\hdr{Two immediate readings}
+If we omit \(\tau\), both columns give the same answer for ordinary periods. In particular the least \(b\ge0\) with \(\Omega^b f(Y)\in\Per\) is \(\qdeg(f)\), also for inhomogeneous \(f\). The leading coefficients in \(T\) of homogeneous components of different degrees have different degrees in \(X\) when the powers of \(T\) agree. Thus no cancellation across those components lowers the maximum.
+
+In fact, writing \(Y_{I,J}\) for the submatrix with rows \(I\) and columns \(J\), we have under \assO
+\begin{align}
+ \Per\cap k(\Omega,Y)^{\alg}
+    &= k[\,\Omega\det Y_{I,J}: |I|=|J|\,], \label{eq:minoralgebra}\\
+ \Per\cap k(Y)^{\alg}&=k. \label{eq:naked}
+\end{align}
+The empty minor is one. The first equality uses the polynomial lemma in \S\ref{sec:minors}. The second excludes, for example, every nonconstant rational function of the heights alone.
+
+\snum{Inputs and earlier work}\label{sec:prior}
+\hdr{The common method}
+The analytic input comes from arithmetic tensor geometry [24], through the orbit bound [4]. The part used here says that certain polynomial identities among integrals persist when we move their integration cycles by a common group. Three kinds of movement serve different purposes. Translations of paths vary all heights independently. A change of scale detects the dimension of a proposed volume. A degeneration of the real cycle detects the denominator. The equality between an analytic leading coefficient and a regulator product is never an input to these arguments.
+
+\hdr{Heights}
+We use the local pairing conventions in [7, \S4.1]. Bertrand [11, slides 3--4, 8, 15] records Serre's orthogonality question for \(E(\Q)\), expresses the elliptic obstruction by third-kind integrals and points to a period conjecture for a 1-motive. Silverman [16, Supplement 5.7 and Question 5.8] discusses transcendence for canonical heights. The field of definition of the points matters in our answer. See \S\ref{sec:applications}.
+
+Long and Le Blanc [12, Theorem B and Corollary 7.1] use the commutator of the unipotent radical to count independent third-kind integrals. Their coefficient field and their objects differ from the ring questions here. Related recent results concern the category generated by 1-motives [22], elliptic Schanuel statements [21] and modular values away from the critical range [18]. The central derivative of a weight-two form treated below is outside the range \(m\ge2\) of [18] and its reflected derivatives.
+
+\hdr{Periods and their dimensions}
+We use the reduction of ordinary periods to a common comparison problem from [5, \S\S2--3] and [6, Lemma 4.1]. The use of Hodge--Tate indices to bound Wan degree is due here to the method of Goel [5, Lemma 4.1]. His calculation treats pure modular matrices and the Tate period. Stander [13] applies a grading to Gamma values. Questions on the structure of the period field are also studied in [20]. Our matrix has mixed entries coming from both punctures and endpoints. At a zero of \(\Omega\) they give a variable pole of rank one. This produces the test \(\qdeg\).
+
+All comparisons to December 2026 preprints refer to the versions in the bibliography. Several use related hypotheses. We do not count agreement between consequences as independent verification of the common input. The public Lean scope [25] explicitly excludes the general period orbit bound. We use a different formal statement, with its own qualification, only in \S\ref{sec:approx}.
+
+\snum{A common denominator for the matrix}\label{sec:pair}
+Use degree-zero divisors \(A_i,D_i\) defined over \(\Q\), both representing \(P_i\) on \(E=\op{Pic}^0(E)\), with all supports pairwise disjoint. Concretely, use \([P_i+B]-[B]\) and take a new \(B\in E(\Q)\) each time. Only finitely many choices are forbidden. This is possible even in rank one.
+
+Write \(a\) for the primitive conjugation-invariant cycle oriented by \(\int_a\omega=\Omega\). Complete it to an oriented integral basis \(a,b\) of \(H_1(E(\C),\Z)\), with \(\Omega_b=\int_b\omega\). Then \(\Omega_b/\Omega\) is nonreal. A cycle lifted off the \(A_i\) will be denoted by the same letter. For \(a\), average the lift with its conjugate. For \(D_j\), take a rational chain \(\delta_j\) with boundary \(D_j\), avoiding the \(A_i\), and average it in the same way. All these lifts can be made in the complement of the union of the supports of the \(A_i\).
+
+Let \(\eta_i\) be a differential over \(\Q\) with only simple poles and residue divisor \(A_i\). It exists by the residue exact sequence, since the total residue is zero. Define
+\begin{align}
+ q_i&=\int_a\eta_i,\qquad q_{bi}=\int_b\eta_i,\qquad
+ u_j=\int_{\delta_j}\omega,\nonumber\\
+ M_{ij}&=\int_{\delta_j}\eta_i
+                   -\sum_{\ell}\iota_\ell(D_j,A_i)\log\ell .
+ \label{eq:integrals}
+\end{align}
+Here \(\ell\) runs through rational primes. The intersection numbers use vertical corrections on a regular model so one divisor has degree zero on each component of the fibre. They are rational and almost all are zero [7, (4.4)]. The real logarithm is itself an integral of \(dt/t\) from \(1\) to \(\ell\). By our choices \(q_i,u_j,M_{ij}\) are real. No reality is required of \(q_{bi}\).
+
+\thm{Pairing formula.}
+With \(q,u\) columns we have
+\begin{equation}
+                      2Y=M-\Omega^{-1}q u^\tpose.
+ \label{eq:height}
+\end{equation}
+Indeed, \(\eta_i-(q_i/\Omega)\omega\) has purely imaginary periods. Its integral on the positive lift vanishes. An anti-invariant lift of a negative eigenvector for conjugation has purely imaginary integral, as do the residue loops. These cycles span over \(\Q\). By [7, (4.1)--(4.4)] the real contribution is the \emph{positive} real part of the integral of this normalized form along a chain with boundary \(D_j\). Averaging already takes this real part. The global pairing has quadratic form the height for twice the principal polarization over \(\Q\). This proves \eqref{eq:height}. In particular the symmetry of \(Y\) is an identity of numbers to which the orbit bound applies after clearing \(\Omega\). There is no complex conjugation in that identity.
+
+\hdr{A second cycle}
+The bilinear relation gives fixed \(c\in\Q^\times\), \(\lambda_i,\mu_i\in\Q\) with
+\begin{equation}
+             \Omega q_{bi}-\Omega_b q_i
+        =\tau(cu_i+\lambda_i\Omega+\mu_i\Omega_b).
+ \label{eq:bilin}
+\end{equation}
+To see this, cut the torus along a basis and integrate a primitive of \(\omega\) times \(\eta_i\) on the boundary. The changes of the primitive across opposite edges give the two products on the left. The residue theorem gives \(\tau\) times the Abel sum of \(A_i\), up to a common orientation sign. The Abel sums of \(A_i\) and \(D_i\) agree modulo the period lattice. Changing paths or lifts, including the rational averages, changes the resulting expression only by rational periods inside the parentheses. With an integral oriented basis the sign has absolute value one. It is essential that it is the same for all \(i\).
+
+\snum{Bordered determinants}\label{sec:border}
+Call an integral of an algebraic regular one-form on a smooth affine curve over \(k\) along a piecewise smooth path with algebraic endpoints a curve integral. Take finite \(k\)-linear combinations and allow constants. A closed cycle can be based at an algebraic point and deformed off finitely many deleted points. All entries on the right of \eqref{eq:integrals} are of this type. So are \(\Omega,\Omega_b,\tau\). For \(\tau\) use the positive loop on the multiplicative group.
+
+For \(|I|=|J|=s\), elementary elimination in \eqref{eq:height} gives
+\begin{equation}
+  2^s\Omega\det Y_{I,J}
+   =\det\begin{pmatrix}M_{I,J}&q_I\\ u_J^\tpose&\Omega\end{pmatrix}.
+ \label{eq:border}
+\end{equation}
+Thus one factor of \(\Omega\) suffices for \emph{every} minor. Each term on the right is a product of at most \(s+1\) curve integrals, including the empty-minor case. We will count such products explicitly.
+
+\hdr{What complex multiplication changes}
+Suppose \(E\) has complex multiplication (CM). Then \(\rho=\Omega_b/\Omega\) belongs to \(k\). Indeed, a nonreal endomorphism acts on \(\omega\) by a nonreal algebraic scalar, and sends \(a\) to \(m a+n b\) with \(n\ne0\). Division by \(\Omega\) gives the assertion.
+
+Put \(\beta=\tau/\Omega\). Choose a second algebraic de Rham class \(\xi\) completing \(\omega\) to a basis. Cup product and the comparison in degree two give
+\[
+  \Omega\left(\int_b\xi-\rho\int_a\xi\right)=c'\tau,\qquad c'\in k^\times .
+\]
+Here one can represent \(\xi\) on an affine open and lift the cycles there. Consequently \(\beta\) is a curve integral. Equation \eqref{eq:bilin} gives the same conclusion for each \(\beta u_i\), since
+\[
+               c\beta u_i=q_{bi}-\rho q_i-\tau(\lambda_i+\mu_i\rho).
+\]
+We have saved a factor in a product. For \(s\ge1\), expansion of \eqref{eq:border} yields
+\begin{equation}
+  2^s\tau\det Y_{I,J}
+    =\tau\det M_{I,J}-(\beta u_J)^\tpose\adj(M_{I,J})q_I.
+ \label{eq:cmborder}
+\end{equation}
+Every term again uses at most \(s+1\) curve integrals. This accounts for a second way to clear the denominator. The next steps will also show that it is unavailable without CM.
+
+\Needspace{10\baselineskip}\snum{How many minors are needed?}\label{sec:minors}
+\thm{Lemma.}
+For a homogeneous polynomial \(f\ne0\) of degree \(j\) in the entries of a symmetric matrix, \(\qdeg(f)\le d\) if and only if \(f\) is a \(k\)-linear combination of products of at most \(d\) minors, with the sizes in each product summing to \(j\).
+
+\prf The reverse direction follows by the rank-one expansion of each minor. For the forward direction let \(W_{j,d}\) be the space cut out by vanishing of the coefficients above \(T^d\), including the zero polynomial. This is a linear subrepresentation for \(g\in\GL_r(k)\) acting by
+\[
+                        f(X)\longmapsto f(g^\tpose Xg).
+\]
+In characteristic zero, complete reducibility and the existence of a highest weight line in each irreducible summand show that \(W_{j,d}\) is spanned by translates of diagonal weight vectors invariant under the upper unitriangular group. Equivalently, one can take a line fixed projectively by the upper triangular group in each summand. Its unipotent radical acts trivially on the line.
+
+Write \(\Delta_s\) for the leading principal minor of size \(s\) and \(\Delta_0=1\). On the dense open set where every \(\Delta_s\) is nonzero, symmetric elimination gives
+\[
+ X=U^\tpose\diag(\Delta_1/\Delta_0,\ldots,\Delta_r/\Delta_{r-1})U
+\]
+with \(U\) upper unitriangular. An invariant weight vector is determined by its restriction to diagonal matrices. This restriction is a single monomial up to scalar, since the diagonal group scales the individual coordinates by independent squares. Hence the vector is a scalar times a Laurent monomial in \(\Delta_1,\ldots,\Delta_r\).
+
+The \(\Delta_s\) are pairwise nonassociated irreducibles. For a symmetric \(s\)-by-\(s\) matrix the determinant vanishes on the closure of the rank-\((s-1)\) congruence orbit and nowhere else. It has a simple zero at \(\diag(1,\ldots,1,0)\), and adjoining further variables preserves irreducibility. Unique factorization now excludes negative exponents. Write the resulting monomial as \(\prod_s\Delta_s^{m_s}\).
+Evaluation at \(I_r+T e_1 e_1^\tpose\) gives \((1+T)^{\sum_s m_s}\). Thus \(\sum_s m_s\le d\). Under congruence each minor becomes a linear combination of minors of the same size, by two applications of Cauchy--Binet. The assertion follows.\done
+
+\hdr{Counting the terms of a fixed degree}
+This proof also gives the dimension of \(W_{j,d}\). For each partition \(\lambda=(\lambda_1,\ldots,\lambda_r)\) of \(j\), padded by zeros, the weight \(2\lambda\) occurs on a highest weight line exactly once if \(\lambda_1\le d\), and otherwise not at all. Indeed \(m_s=\lambda_s-\lambda_{s+1}\) with \(\lambda_{r+1}=0\). The exhibited monomial spans that line. By the Weyl dimension formula [26, Theorem 4.63],
+\begin{equation}
+ \dim W_{j,d}
+   =\sum_{\substack{\lambda\vdash j,\ \ell(\lambda)\le r\\ \lambda_1\le d}}
+       \prod_{i<h\le r}
+     \frac{2\lambda_i-2\lambda_h+h-i}{h-i}.
+ \label{eq:weyl}
+\end{equation}
+For instance \(\bigoplus_j W_{j,1}\) has dimension \(5\) for two points and \(14\) for three. Formula \eqref{eq:weyl} counts polynomials. Under \assO{} it counts independent values over \(k\) as well.
+
+\snum{Construction of the volumes}\label{sec:upper}
+We first justify the count of curve integrals. A finite \(k\)-linear combination of products of at most \(D\) such integrals has volume degree at most \(D+1\).
+
+Indeed, the paths may be replaced, in their homotopy classes with fixed endpoints, by finitely many compact arcs in algebraic coordinate charts. To make the parameterization explicit, cover each path by small discs on which a regular local coordinate over \(k\) has a single inverse branch, with the discs slightly smaller than the domains of those branches. Use algebraic waypoints in the successive overlaps in the components met by the path. Such points are dense by the coordinate maps and finite algebraic fibres. Connect the waypoints by straight segments in the coordinate discs and lift. The lifts are semialgebraic over the real algebraics, by taking the appropriate branches on small algebraic discs, and their derivatives are bounded on the closed segments. The forms are closed, so the integrals do not change.
+
+Take products over separate variables and pad with unit intervals. Either real component of the result is the integral of a bounded Riemann-integrable semialgebraic function \(g\) on \([0,1]^D\). For a nonzero component choose the sign so the integral is positive. For \(D>0\) put
+\[
+             g_m(x)=m^{-D}
+              \sum_{v\in\{0,\ldots,m-1\}^D}g((v+x)/m).
+\]
+Its integral is unchanged. The upper and lower Darboux sums show uniform convergence to the positive integral, so for some \(m\) the function is everywhere positive. The region between its graph and zero has the required volume. For \(D=0\) an interval suffices. This argument handles signs without raising the dimension for a difference of volumes.
+
+\hdr{Applying the count}
+Fix a term of \eqref{eq:laurent}. Write its polynomial as a linear combination of products of exactly \(d\) minors \(B_\nu\) of total size \(j\), using empty minors if necessary. With \(a\ge0,\ b\ge d\) use
+\[
+                  \tau^a\Omega^{b-d}\prod_{\nu=1}^d(\Omega B_\nu).
+\]
+Equation \eqref{eq:border} gives at most \(a+b+j\) factors per product. With CM and \(0\le b<d\), use \(b\) factors \(\Omega B_\nu\) and \(d-b\) factors \(\tau B_\nu\), leaving \(\tau^{a+b-d}\). This gives the same count by \eqref{eq:cmborder}. With CM and \(b<0,\ a+b\ge d\) use
+\[
+                  \beta^{-b}\tau^{a+b-d}\prod_{\nu=1}^d(\tau B_\nu),
+\]
+of length at most \(a+j\). These are the asserted ordinary upper bounds. For the localized ring, a power of \(\tau\) can always be supplied, and in the CM case \(\Omega^{-1}=\beta/\tau\). Finally \eqref{eq:height} puts \(L\) inside \(\Fper\) unconditionally. This completes the constructive direction.
+
+\snum{The orbit hypothesis}\label{sec:orbit}
+Until the section on approximation we now assume the following input. We state enough of the compatibility conditions to identify where it is used.
+
+\thm{Assumption \assO{} [4, Theorem 7.3, \S\S5.3, 8.1].}
+Take a finite direct sum \(U\) of compatibly presented systems at a number field point. Write \(P_U=c_U^{-1}\) for its de Rham to Betti comparison in algebraic de Rham and rational Betti bases. The identity component of the Zariski closure of the dyadic Galois image, in the Betti marking, descends to a group \(G\) over \(\Q\). For any polynomial \(F\) over \(k\) in the matrix entries,
+\begin{equation}
+      F(P_U)=0\quad\Longrightarrow\quad
+      F(gP_U)=0\quad\text{for all }g\in G(\C).
+ \label{eq:orbit}
+\end{equation}
+The allowed systems start with Tate objects and cohomology of smooth quasi-projective varieties and pairs with a smooth, possibly disconnected, divisor. They include sums, tensor products and subquotients with simultaneous presentations in the rational Betti, filtered algebraic de Rham and arithmetic dyadic realizations, preserving the mixed Hodge data as in [4]. Everything here descends to a common number field after finite extension.
+
+\hdr{The systems we move}
+In addition to \(H^1(E)\) and the Tate object of period \(\tau\), use
+\[
+       H^1(E\sm A,D),\quad H^1(E,D),\quad
+       H^1(E\sm A),\quad H^1(\mathbb G_m,\{1,\ell\}).
+\]
+Here \(A,D\) in the arguments of cohomology denote the respective unions of supports, and we take the finitely many primes in \eqref{eq:integrals}. The classes and chains in \S\ref{sec:pair} are algebraic de Rham and rational Betti data for these pairs. The forms restricted to a finite set of endpoints vanish there as one-forms, and can be used with zero endpoint component. The maps forgetting punctures or boundaries are compatible. We always adjoin the systems of a proposed expression for a period or a fraction of periods. A relation with fractions is first multiplied by the denominators. On an orbit we use the quotient only where defined, or as a rational function.
+
+For cohomology columns, let \(g=h^{-\tpose}\) with \(h\) the corresponding matrix on homology. Then
+\[
+              \delta^\tpose gP_U\eta
+                  =(h^{-1}\delta)^\tpose P_U\eta.
+\]
+We henceforth compose the transformations on chains, with the rightmost one applied first. The matrices \(h^{-1}\) form a group, with order of multiplication reversed from \(g\). This convention will distinguish the two uses of a translation at the ends of the same family.
+
+Projection of the joint connected group onto the connected group of a sublist is surjective. Indeed an algebraic group image is closed, the original projected Galois image is dense in its closure, and the image of the identity component has finite index in that closure. The same argument shows why finite extensions do not change the connected group. These facts apply each time we enlarge the list.
+
+\snum{Putting a competing volume on the orbit}\label{sec:volume}
+We give details of the dimension bookkeeping. The reduction in this section follows [5, Propositions 2.1--2.2, Remark 2.3 and Lemma 3.1], including the line bundle construction of [6, Lemma 4.1].
+
+\thm{Volume lemma.}
+A number of volume degree at most \(m\ge1\) is a \(k\)-linear combination of entries of compatible comparison matrices with Hodge--Tate indices in \([0,m-1]\). We use index \(+1\) on \(\Q_2(-1)\). Every ordinary period has such a presentation for some \(m\).
+
+\hdr{From a volume to a pair}
+Take real and imaginary parts separately. Project a semialgebraic set of finite volume in \(\R^m\) onto its first \(n=m-1\) coordinates. On cells the lengths of its one-dimensional fibres are sums of lengths of intervals with semialgebraic endpoints. Fibres of infinite length lie over a null set by Tonelli and may there be assigned length zero. This yields an integrable semialgebraic function of \(n\) variables. Constant contributions for \(n=0\) are algebraic. For a general ordinary period one may instead start with its defining absolutely convergent integrals.
+
+Here are the steps that preserve \(n\). Split the graph of the integrand into smooth semialgebraic pieces. Off a set of null projection each relevant piece lies on a smooth algebraic open of dimension \(n\), with étale projection on the piece. Indeed semialgebraic dimension equals the dimension of the Zariski closure, and one may remove the singular and ramified loci after separating the dominant components. The form on the graph is \(y\,dx_1\wedge\cdots\wedge dx_n\), where \(y\) is the last coordinate. Give the graph the orientation of its projection.
+
+Resolve a projective closure together with the complement of the chosen open, the zeros and poles of the sign functions cutting out the pieces and the divisor of the nonzero top form. Use strict normal crossings over the real algebraics. Off the resulting divisor the integral is unchanged up to sets of measure zero. Locally at a real point the incident pieces are unions of orthants and the pulled back form is a nonvanishing unit times a monomial times the coordinate volume form. An exponent at most \(-1\) at any incident face would make the absolute integral diverge on a whole orthant. The compact closure of the chain therefore misses the polar divisors. Delete them. With \(X\) the resulting smooth variety and \(D\) the remaining normal crossings boundary, semialgebraic triangulation gives a relative chain in \((X,D)\). Integration gives an entry, up to linear combination, on \(H^n(X,D)\). The regular top form has zero pullback to all positive-codimension boundary strata.
+
+\hdr{From normal crossings to smooth varieties}
+Write \(D=\bigcup_{i=1}^c D_i\) with smooth components. Let \(s_i\) be the canonical section of \(\OO_X(D_i)\). Over \(X\) impose
+\[
+             u_i v_i=s_i,\quad u_i\in\A^1,\quad
+                       v_i\in\OO_X(D_i)
+\]
+to obtain \(Z\) with projection \(p\). This quasi-projective variety is smooth. At a simultaneous zero of \(u_i,v_i\), the corresponding differentials of \(s_i\) are independent. The other equations have separate nonzero fibre derivatives.
+Let \(\epsilon=\prod_i(1-r_i^*)\), where \(r_i\) resets the \(i\)-th pair to \((1,s_i)\). The retractions commute. Put \(Z_D=p^{-1}(D)\) and let \(Z^\circ\) be the open where all \(u_i\ne0\). Then
+\begin{equation}
+ \epsilon H^{n+c}(Z)
+   \longleftarrow \epsilon H^{n+c}(Z,Z_D)
+   \longrightarrow \epsilon H^{n+c}(Z^\circ,Z^\circ\cap Z_D)
+   \simeq H^n(X,D)(-c)
+ \label{eq:susp}
+\end{equation}
+consists of isomorphisms. Over an intersection of the inverse images of boundary components, at least one pair has \(u_i v_i=0\). Scaling both coordinates to zero and then moving to \((1,0)\) homotopes \(r_i\) to the identity there. The closed-cover sequence kills the projected cohomology of \(Z_D\). For the second arrow compare the two relative direct images on \(X\). Off \(D\) they agree. In a sufficiently small polydisc at \(D\), trivialize and scale each vanishing base coordinate by \(t^2\), from \(t=1\) to \(0\). On the full space scale the corresponding \(u_i,v_i\) by \(t\). On the open space keep \(u_i\) fixed and solve for \(v_i\). For the nonvanishing sections keep \(u_i\) fixed in both constructions. Both pairs contract into their respective boundaries, giving zero relative stalks. Finally \(Z^\circ=X\times\mathbb G_m^c\) and \(\epsilon\) selects \(H^1\) in each torus factor. The arrows are algebraic and the last map uses exterior products. Comparison therefore gives a simultaneous presentation by a summand and a twist. No wider orbit hypothesis for arbitrary singular pairs is needed.
+
+\hdr{The indices on the original pair}
+At a dyadic place the representation is de Rham by the comparison theorem [10, Theorem 3.6] on smooth varieties and \eqref{eq:susp}. Count the indices on the original pair. The relative closed-cover spectral sequence places every constituent of \(H^n(X,D)\) in some \(H^{n-i}(D_I)\), with \(D_I\) an intersection of \(i\) components and \(D_\varnothing=X\). In a smooth projective compactification with normal crossings boundary the Gysin sequence, iterated or in spectral sequence form, places such constituents in
+\[
+                        H^{n-i-q}(B)(-q),\qquad q\ge0,
+\]
+with \(B\) smooth projective. This follows by successively taking residues along \(q\) further components, each with a Tate twist. Smooth projective Hodge--Tate indices before twisting lie in \([0,n-i-q]\). After twisting they lie in \([q,n-i]\). Additivity on exact sequences gives the asserted interval \([0,n]\). The extra \(c\) in \eqref{eq:susp} costs no dimension.\done
+
+\snum{Two choices of scale}\label{sec:scale}
+Take the joint group for the data in \S\ref{sec:orbit} and any proposed representation of our number. We explain why the same scale can be used for every summand. In the following, upper bounds on powers of a parameter refer to integral exponents on the comparison entries, including any fixed left and right translates of the family.
+
+At a fixed dyadic place the Hodge--Tate grading defines a cocharacter of the joint group over \(\C_2\). Indeed, by Chevalley's theorem one can realize the connected algebraic group as the stabilizer of a line in a representation built by tensor operations and duals. After finite extension the local Galois group preserves the line. The Hodge--Tate grading is functorial and compatible with tensor operations on these de Rham representations, so it preserves the line as well. This gives the claimed factorization.
+
+A cocharacter with the same weights on every summand exists over \(k\). For the finite list, write its matrix as \(\sum t^i D_i\). Impose pairwise orthogonal idempotents summing to the identity, with the given traces on the blocks, and the defining equations of the rational group as Laurent identities. These are finitely many polynomial conditions over \(k\) with a solution over \(\C_2\) after choosing an embedding of \(k\). Apply the Nullstellensatz. In chain notation this gives a family \(H(t)\) with exponents \(0,1\) on the curve systems in \S\ref{sec:orbit} and exponent \(1\) on the residue loops. It fixes the quotient of boundary divisors. A volume presentation of degree \(m\) uses only powers from \(0\) to \(m-1\). Fixed translations on either side take constant linear combinations of the entries and preserve these bounds.
+
+\hdr{The projection on the elliptic curve}
+Let \(V=H_1(E(\C),\Q)\) and let \(\ell:V_\C\to\C\) be integration of \(\omega\). Its kernel \(V_-\) is a complex line. The intersection form pairs \(V\) with itself into the loop line, so the loop scale is the determinant on \(V\).
+
+Without CM the connected projection on \(V\) is \(\GL_2\) by Serre's open image theorem [27]. Choose a complementary line \(V_+\) so that \(a\) has nonzero projections \(a_+,a_-\) onto both lines. By conjugating the joint cocharacter by lifts from \(\GL_2\) one can put the index-one line on either of them, with the other line of index zero.
+
+With CM the group on \(V\) commutes with the endomorphism field after a finite extension. Its two eigenlines are complex conjugate in Betti coordinates and one is \(V_-\), since \(\ell\) is an eigenfunctional. Take the other as \(V_+\). A nonzero rational \(a\) has both components nonzero. The cocharacter has weights \(1,0\) on the two lines. Coefficientwise complex conjugation of the cocharacter in rational Betti coordinates interchanges the lines while preserving the joint group and the weight multiplicities on all rational systems. In particular we have both orientations here as well. This step conjugates a group homomorphism, never an identity on numerical periods.
+
+In both cases we have families \(H_+(t),H_-(t)\) whose projections in this order of lines are
+\[
+                          \diag(t,1),\qquad \diag(1,t).
+\]
+In either family \(\tau\) becomes \(t\tau\). For the first \(\Omega\) becomes \(t\Omega\), for the second it is fixed. Products of the two families allow arbitrary nonzero starting values for both variables.
+
+\snum{Moving the paths}\label{sec:paths}
+Take the kernel of projection on \(V\) in the joint connected group, in chain notation. This kernel fixes the loop scale as well. In relative homology \(H_1(E\sm A,D)\) we have three successive pieces, starting with the subspace of small loops,
+\[
+  \Q(1)^{|A|-1},\qquad V,\qquad
+  \Div_D^0\otimes\Q.
+\]
+Here \(\Div_D^0\) denotes degree-zero divisors supported on \(D\). All endpoints and punctures are defined over the chosen number field. The first and last pieces are fixed by the kernel. For \(w\in V\) use the linear lift \(\widetilde w\) from \(a,b\).
+
+\thm{Translation lemma.}
+For each \(x=(x_1,\ldots,x_r)\in V_\C^r\) there is a joint transformation \(U_x\) fixing \(V\) with
+\begin{align}
+ U_x\delta_j&=\delta_j+\widetilde x_j\pmod{\text{loops}},\nonumber\\
+ \int_{U_x\widetilde w}\eta_i
+   &=\int_{\widetilde w}\eta_i+\tau c\,e(x_i,w),
+       \qquad e(a,b)=1, \label{eq:firststep}
+\end{align}
+where \(e\) is alternating and \(c\) is the common constant in \eqref{eq:bilin}. For every symmetric complex matrix \(Z\) there is a joint transformation \(C_Z\) fixing \(\Omega,\tau,q,u\), the logarithms in \eqref{eq:integrals} and all closed cycles on the punctured curve, with
+\begin{equation}
+                          M\longmapsto M+\tau Z.
+ \label{eq:translate}
+\end{equation}
+It changes a path only by loops on the displayed system. The \(C_Z\) can be chosen polynomially in \(Z\), with \(C_0=1\).
+
+\hdr{The path coordinates}
+The Kummer map of the tuple \((P_i)\) on the subgroup fixing the dyadic Tate module has image spanning \((V_2E)^r\). Here is the precise use of [8, \S6.1 and Theorem 6.2]. The cyclic subgroup generated by the tuple is Zariski dense in \(E^r\). Otherwise the identity component of its closure, defined over \(\Q\), admits a nonzero annihilating homomorphism \(E^r\to E\) over \(\Q\) by Poincaré reducibility. This homomorphism sends the tuple to torsion. Since \(\End_{\Q}(E)=\Z\), this contradicts independence. The argument includes CM. Density is geometric and persists over a common field of definition. For the 1-motive \([\Z\to E^r]\) defined by the tuple, the group \(P(M)\) in [8] is therefore \(E^r\). The open image assertion of that theorem suffices at \(2\). We need no equality of integral lattices.
+
+For clarity, Poincaré duality identifies \(H_1(E,D)\) in the dyadic realization with \(H^1(E\sm D,\Q_2(1))\) [23, Theorem 14.7 and Example 14.8]. By [9, (10.3.3)--(10.3.7)] this realizes \([\Div_D^0\to E]\). A lift of \(D_j\) uses points \(R_n\) with \(R_0=P_j\) and \(2R_{n+1}=R_n\). Its difference under \(\sigma\) in the kernel is the compatible sequence \((\sigma R_n-R_n)_n\), up to a common sign. This is precisely the Kummer map, unaffected by changing the lift. The chosen dyadic subgroup thus gives all path coordinates in the linear span. Passing to the connected algebraic group does not change the span, since finite-index restriction preserves openness. On the fixed graded pieces the first off-diagonal coordinates add under composition, so their joint algebraic image is the full vector group. Projection from the larger joint group is surjective, and so is the map on Lie algebras in characteristic zero.
+
+\hdr{Why the other first step has the same coordinates}
+We use \eqref{eq:bilin} to avoid a choice of sign in duality. The kernel and its Lie algebra have rational Betti equations by \assO. Take a real element \(B\) of this Lie algebra. Write the variation of \(\delta_i\) modulo loops as \(x_i^a a+x_i^b b\), and that of the integral of \(\eta_i\) over \(\widetilde w\) as \(\tau\rho_i(w)\). On real cycles the \(x\)-coordinates and \(\rho_i(w)\) are real. Indeed the changed lift of a closed cycle lies in the loop space, and the residues are integers. Differentiating \eqref{eq:bilin} on the orbit gives
+\[
+           \Omega\rho_i(b)-\Omega_b\rho_i(a)
+                    =c(\Omega x_i^a+\Omega_b x_i^b).
+\]
+Since \(\Omega,\Omega_b\) are independent over \(\R\), this says
+\(\rho_i(b)=c x_i^a,\ \rho_i(a)=-c x_i^b\). Extend complex linearly. On the curve systems the image of the kernel is upper unitriangular in the three steps, so exponentiation carries these first off-diagonal entries unchanged. Lifting a desired unipotent image in the joint group is legitimate. In particular one may take the unipotent Jordan part of any lift when the prescribed image is unipotent. This proves \eqref{eq:firststep}.
+
+\hdr{The second step}
+On the three pieces the commutator of two such actions changes only the corner from boundary to loops. Its residue coordinate on entry \(ij\), up to a common commutator sign, is
+\begin{equation}
+              c\bigl(e(x_i,y_j)+e(x_j,y_i)\bigr).
+ \label{eq:comm}
+\end{equation}
+This follows by multiplying the triangular blocks, since
+\(e(x_i,y_j)-e(y_i,x_j)=e(x_i,y_j)+e(x_j,y_i)\).
+The unspecified corner entries of the factors cancel. On the logarithm systems the actions with fixed loop scale are translations of one step and commute. For \(i\ne j\), put \(a\) at position \(i\) of \(x\) and \(b\) at position \(j\) of \(y\), with all other components zero. This supplies one symmetric off-diagonal pair. Taking the same position supplies a diagonal element with factor \(2\). The corner actions therefore span the symmetric matrices.
+
+For each of these basis shifts take a joint unipotent lift of its action on the target systems, including the logarithms. Its logarithm and exponential are finite matrix polynomials. The family obtained by multiplying the logarithm by a parameter before exponentiating stays in the joint group. Indeed it does so on all integral powers, hence identically. On the target it multiplies the shift by the parameter. Take the product in any fixed order. Only the target shifts need commute. This proves \eqref{eq:translate} and the polynomial choice of \(C_Z\).\done
+
+\hdr{Order of operations}
+Suppose \(B\) is any chain transformation in the joint group, multiplying the loop line by \(s\). In \(C_Z B\) the transformed paths still have boundary \(D_j\), so the additional term in \(M\) is \(\tau Z\). In \(B C_Z\) the added loops are subsequently scaled by \(s\), so the term is \(s\tau Z\). Both orders leave the values of \(q,u,\Omega,\tau\) produced by \(B\) unchanged. This distinction will control the constant and the leading coefficients separately.
+
+\snum{No further algebraic elements in the fraction field}\label{sec:field}
+Apply the chain transformation
+\[
+                        C_Z H_+(v) H_-(w),
+   \qquad v,w\in\C^\times,\quad Z\in\Sym_r(\C).
+\]
+Using primes for transformed quantities, we get
+\begin{equation}
+      \tau'=vw\tau,\qquad
+      \Omega'=v\Omega,\qquad
+      Y'=B(v,w)+\tfrac12\tau Z ,
+ \label{eq:section}
+\end{equation}
+where \(B(v,w)\) is a symmetric matrix of Laurent polynomials over \(\C\) by \eqref{eq:height}. In particular this change of coordinates on
+\(\mathbb G_m^2\times\Sym_r\) has a Laurent-polynomial inverse. Every polynomial relation over \(k\) among the original quantities persists on this family by \eqref{eq:orbit}, after clearing denominators. The image is the full product, which proves algebraic independence.
+
+Now let \(x\in\Fper\) be algebraic over \(L\). Include an expression for \(x\) in the joint data from the start. In \eqref{eq:section} it becomes a rational function of the parameters, regular at \((1,1,0)\), since the chosen denominator is nonzero there. In the new coordinates it is a rational function \(R(\tau',\Omega',Y')\) over \(\C\), algebraic over the rational function field in those variables over \(k\). If \(x\in\Loc\) it is a polynomial in the \(Y'\) entries and a Laurent polynomial in the two scalar variables. Indeed both \(v,w\) and their inverses are allowed, and the only additional denominator in the proposed localized expression is a power of \(\tau'\).
+
+For the descent of coefficients, write a reduced fraction in the new variables, normalizing a chosen leading coefficient of its denominator to one. The coefficientwise \(\op{Aut}(\C/k)\)-orbit of the fraction is finite, as it consists of roots of the same polynomial. By uniqueness of the normalized fraction each coefficient has finite orbit. A transcendental coefficient could be included in a transcendence basis and sent to infinitely many distinct translates over \(k\). Hence every coefficient belongs to \(k\). In the Laurent case one may also multiply by a monomial before using this argument.
+
+The rational function is regular at the original numerical tuple by the invertible change in \eqref{eq:section}. In any case the reduced denominator over \(k\) cannot vanish there by algebraic independence. Specializing proves \eqref{eq:regular} and the required Laurent form for the localized and ordinary rings. We next decide which terms of that form can occur.
+
+\snum{A pole with freely variable residue}\label{sec:pole}
+Fix an expression \eqref{eq:laurent} and a proposed ordinary or localized period equal to it. Move both on the same orbit. We shall use two families in which \(\Omega'\) goes to zero. Write \(\tau_0,\Omega_0\) for independent nonzero complex constants.
+
+\hdr{First family, at the boundary}
+Use \(H_+(t)\) followed by a fixed diagonal scaling on \(V_+,V_-\), lifted to the joint group. We may choose
+\[
+             \Omega'=t\Omega_0,\qquad \tau'=t\tau_0 .
+\]
+The transformed cycle \(a\) projects at \(t=0\) to a nonzero \(w\in V_-\), since \(a_-\ne0\). Every ordinary presentation is regular at zero by the volume lemma. On the curve systems the matrices are affine in \(t\). We may still apply fixed left translations \(C_Z U_x\) on chains.
+
+\hdr{Second family, inside the group without CM}
+Now suppose \(E\) has no CM. In \(\GL(V_\C)\) send \(a\) to \(w+t v\), with \(0\ne w\in V_-\) and \(\ell(v)=\Omega_0\). Send \(b\) to a fixed multiple of \(v\) giving determinant \(\tau_0/\tau\). This defines an invertible matrix even at zero. Lift it locally to a holomorphic arc in the joint group, using smoothness of the surjective projection of complex algebraic groups. Then
+\[
+             \Omega'=t\Omega_0,\qquad \tau'=\tau_0 .
+\]
+Even a localized presentation is regular at \(t=0\) on this arc. Again left translations by \(C_Z U_x\) are available.
+
+\hdr{Residue and constant term in either family}
+Before \(C_Z\), the limiting vectors \(u',q'\) after applying \(U_x\) are
+\[
+        u_*+z,\qquad q_*+c_0 z,\qquad z_i=\ell(x_i),\quad c_0\ne0 .
+\]
+In fact the boundary of each path is fixed. For the lifted cycle, \eqref{eq:firststep} adds \(\tau c\,e(x_i,w)\) at zero, with the original \(\tau\). The nonzero functionals \(e(-,w)\) and \(\ell\) have the same kernel and are proportional. Each \(z_i\) is arbitrary.
+
+Symmetry forces \((q_*+c_0 z)(u_*+z)^\tpose\) to be symmetric for every \(z\). If \(r\ge2\), subtracting \(c_0(u_*+z)(u_*+z)^\tpose\) gives \(q_*=c_0u_*\), since the difference vector would otherwise have to be proportional to every vector. For \(r=1\) the product is a nonconstant quadratic and takes every complex value. Thus
+\begin{equation}
+                      Y'=t^{-1}R+X_0+O(t)
+ \label{eq:pole}
+\end{equation}
+has arbitrary symmetric \(R\) of rank at most one. Indeed its residue is minus that product divided by \(2\Omega_0\), and every complex symmetric rank-one matrix is a scalar times \(zz^\tpose\). After fixing \(R\), left translation by \(C_Z\) makes the symmetric constant term \(X_0\) arbitrary by adding \(\tau Z/2\).
+
+\hdr{Why different terms cannot hide the pole}
+Let \(\epsilon=1\) for the first family and \(0\) for the second. For \(f=f_{abj}\) and \(d=\qdeg(f)\), the lowest possible exponent of \(t\) in its term is \(\epsilon a+b-d\). Its coefficient there is
+\begin{equation}
+          \tau_0^a\Omega_0^b [T^d] f(X_0+TR).
+ \label{eq:lowest}
+\end{equation}
+Indeed, substitute the entire regular part \(X_0+O(t)\) in the defining polynomial for \(\qdeg\). All powers above \(d\) vanish identically, even with this substitution. The coefficient in \eqref{eq:lowest} is nonzero for some \(X_0,R\).
+
+Take the minimum exponent in the finite sum. Among terms attaining it, distinct \((a,b)\) are separated by the two independent Laurent variables \(\tau_0,\Omega_0\). For fixed \((a,b)\) the minimizing terms have the same \(d\) and distinct degrees \(j-d\) in \(X_0\). Since \(R,X_0\) can be kept fixed while varying the two scalars, the sum of those coefficients cannot vanish identically. Thus ordinary membership requires \(a+b\ge d\) in every term, and without CM even localized membership requires \(b\ge d\).
+
+\snum{The two ends of the scaling families}\label{sec:degree}
+To finish the test at zero take \(H_-(t)\) followed by a fixed diagonal scaling. Now
+\[
+                        \Omega'=\Omega_0,\qquad \tau'=t\tau_0.
+\]
+At zero \(Y'\) is regular by \eqref{eq:height}, and left translation by \(C_Z\) makes its value there arbitrary. Among terms of least \(a\), the distinct powers of \(\Omega_0\) separate the indices \(b\), and homogeneous degrees separate the indices \(j\). Hence an ordinary presentation must have \(a\ge0\). Combined with \S\ref{sec:pole} and the constructions of \S\ref{sec:upper}, this proves the ring assertions of Theorem B.
+
+\hdr{The leading matrix at infinity}
+Use separately \(H_+(t)\) and \(H_-(t)\), each followed by fixed diagonal scales. On the curve systems \(M',q',u'\) are affine in \(t\), including the contributions of the logarithms. For \(H_+(t)\), division by \(t\Omega_0\) in \eqref{eq:height} shows \(Y'=O(t)\) at infinity.
+
+For \(H_-(t)\) the denominator is constant. In this case \(u'\) is constant too. Indeed in \(H_1(E,D)\) the component of a path with exponent one projects to zero on the fixed boundary quotient. It lies in the exponent-one subspace of \(V_\C\), which is \(V_-=\ker\ell\). The subsequent diagonal scaling preserves this line. Thus again \(Y'=O(t)\).
+
+In either case the limit \(B=\lim_{t\to\infty}t^{-1}Y'\) exists. Right translation by \(C_Z\) on chains adds \(\tau_0Z/2\) to \(B\), so we can prescribe it arbitrarily with \(\Omega_0,\tau_0\) fixed. Write \(\delta=1\) for the plus family and \(\delta=0\) for the minus family. The highest possible exponent for the term in \eqref{eq:laurent} and its coefficient at that exponent are
+\[
+              a+\delta b+j,\qquad
+                   \tau_0^a\Omega_0^b f_{abj}(B).
+\]
+Distinct pairs \((a,b)\) are separated by varying the independent scales. At the maximum a fixed pair determines \(j\). Thus the largest exponent is attained for some choice of constants.
+
+If a nonzero expression has volume degree \(m\), every entry of its volume presentation has degree at most \(m-1\) on each of these translated families. By \eqref{eq:orbit} the two maxima are both at most \(m-1\), and this gives the lower bound in \eqref{eq:dimension}. This proves Theorem B.\done
+
+\hdr{The regulator and its roots}
+Apply Theorem B with \(f=\det X\), \(j=r\), \(d=1\). This gives \eqref{eq:reg}. For the degree assertion put \(A=\Omega\det Y\). In the rational field \(L\) the prime \(\Omega\) has valuation one on \(A\). Thus \(T^q-A\) is irreducible by Eisenstein. It remains irreducible over \(\Fper\), because the coefficients of any monic factor there are algebraic over \(L\) and must belong to \(L\) by \eqref{eq:regular}. If \(\alpha^q=A^p\), choose integers \(u,v\) with \(pu+qv=1\). Then \(\beta'=\alpha^u A^v\) has \((\beta')^q=A\) and \((\beta')^p=\alpha\). This proves Theorem A.\done
+
+\snum{Consequences for heights and central values}\label{sec:applications}
+We distinguish implications of \assO{} from the input needed about the \(L\)-function.
+
+\hdr{Orthogonality over the rationals}
+Assuming \assO, two rational points of infinite order cannot have zero height pairing. For independent points this is algebraic independence. For dependent points the pairing is a nonzero rational multiple of a positive height. This answers Serre's question as recorded by Bertrand [11] under \assO. In particular two rational points have equal height exactly when they agree up to sign and torsion, by applying the result to their sum and difference.
+
+For every nonconstant \(f\in k[X]\), \(f(Y)\) is transcendental and \(\exp(f(Y))\) is transcendental as well. If the latter were algebraic, \(f(Y)\) would be a logarithm of a nonzero algebraic number, hence a curve integral, contradicting \eqref{eq:naked}. This includes the single-height question in [16, Supplement 5.7] for the present elliptic data. We draw no conclusion of joint algebraic independence for the exponentials.
+
+\hdr{Why rational points are specified}
+On \(E:y^2=x^3-25x\), take \(P=(-4,6)\) and \(Q=[\ii]P=(4,6\ii)\). The point \(P\) is nontorsion since \(x(2P)=1681/144\) is nonintegral, by the Nagell--Lutz theorem. A nonzero \(m+n\ii\) acts by an isogeny, so \(P,Q\) are independent modulo torsion over \(\Q(\ii)\). Yet their heights are equal and their pairing is zero, since the automorphism preserves the origin and squares to negation. This is an unconditional counterexample to the formulation with mere \(\Z\)-independence in [16, Question 5.8], already for one curve. It applies also to the list of exponentials. No general statement for algebraic points follows by base change in Theorem B.
+
+\hdr{Analytic rank one}
+Let \(L(E,s)\) have a simple zero at one. By modularity [15, Theorem A] and Gross--Zagier [14, Chapter I, (7.3), p.~231, and Chapter V, \S2],
+\begin{equation}
+          L'(E,1)=c_E\Omega\,\htc(P)
+           \quad\text{for some }P\in E(\Q),\quad c_E\in\Q^\times.
+ \label{eq:gz}
+\end{equation}
+The nonzero derivative forces \(P\) to be nontorsion. Choices of rational differential and the standard factors of two in period and height change \(c_E\) by rational factors only. Theorem A now gives unconditionally a volume of dimension at most three. Under \assO{} the dimension is exactly three. Every reduced rational power with denominator \(q>0\) has degree \(q\) over \(\Fper\), and the quotient \(L'(E,1)/\Omega\) is outside \(\Per\). The rank-one conclusion uses no conjectural formula for the order of the Tate--Shafarevich group.
+
+\hdr{Higher rank}
+Take a basis modulo torsion of \(E(\Q)\), of rank \(r\ge1\). If \(\Sha(E/\Q)\) is finite, the arithmetic side of the refined Birch--Swinnerton-Dyer formula is
+\begin{equation}
+    \frac{\#\Sha(E/\Q)\prod_\ell c_\ell}{\#E(\Q)_{\rm tors}^{\,2}}\,
+                \Omega_{\mathrm N}\Reg(E/\Q)
+         \ \in\ \Q^\times\Omega\det Y .
+ \label{eq:bsd}
+\end{equation}
+Here we use the BSD normalization \(\Reg(E/\Q)=\det(2Y)=2^r\det Y\) for this basis, corresponding to twice the origin divisor. The \(c_\ell\) are the local Tamagawa numbers and the Néron integral over all real components includes the component factor. Theorem A applies equally to this product. If the full conjecture holds, the same exact dimension \(r+2\) under \assO{} follows for \(L^{(r)}(E,1)/r!\). Thus any construction in smaller volume dimension would be incompatible with these two hypotheses together. The dimension test alone cannot establish the conjecture. Multiplication by any nonzero rational scalar preserves the test and can change the proposed leading coefficient.
+
+\snum{Two small checks on actual curves}\label{sec:examples}
+\hdr{A derivative of volume degree three under \assO}
+Consider \(37\mathrm a1\) in Cremona notation [28],
+\[
+                         y^2+y=x^3-x.
+\]
+We give a short check of the simple zero used in \eqref{eq:gz}. The discriminant is \(37\), \(c_4=48,\ c_6=-216\). Reduction at \(37\) is multiplicative and nonsplit since \(216\) is a nonsquare modulo \(37\). Thus the conductor is \(37\) and the global sign is \(-1\). Point counting gives \(a_2=-2\).
+
+Let \(a_n\) be the Fourier coefficients of the associated normalized newform, \(t_0=2\pi/\sqrt{37}\) and \(B(q)=\sum_{n\ge1}a_nq^n/n\). The Hecke recurrences and Hasse bound give \(|a_n|\le d(n)\sqrt n\le2n\), with \(d(n)\) the divisor count. Since \(t_0>1\), we have \(e^{-t_0}<3/8\), and for \(0<q\le e^{-t_0}\)
+\[
+                     B(q)/q\ \ge\ 1-q-2q^2/(1-q)>0 .
+\]
+Indeed the right side is at least \(7/40\). Put \(\Lambda(s)=t_0^{-s}\Gamma(s)L(E,s)\). Splitting the Mellin integral at \(1\) and using the Fricke equation gives
+\[
+       \Lambda(s)=\int_1^\infty
+        \left(\sum_{n\ge1}a_ne^{-nt_0 x}\right)(x^{s-1}-x^{1-s})\,dx .
+\]
+The folded integral is entire by exponential decay. It vanishes at \(1\), and integration by parts gives
+\[
+         \Lambda'(1)=\frac{2}{t_0}
+           \int_1^\infty B(e^{-t_0 x})\,\frac{dx}{x}>0.
+\]
+Thus this particular derivative satisfies the conclusion of \S\ref{sec:applications}.
+
+\hdr{Two points on a second curve}
+For \(2724\mathrm a1\), used in [19, \S\S17--20], take
+\[
+    y^2=x^3-x^2-149x+753,\qquad P=(-13,18),\qquad Q=(7,-2).
+\]
+Here is a separate small test of independence. The discriminant is \(-2^8 3^2 227\). There are \(13\) points modulo \(7\), excluding rational \(5\)-torsion. Direct reduction gives
+\begin{center}
+\begin{tabular}{crccc}
+\toprule
+\(p\) & \(N_p=\#E(\F_p)\) & \(U=[N_p/5]P\) & \(V=[N_p/5]Q\) & \(V\) in terms of \(U\)\\
+\midrule
+11&15&\((5,8)\)&\((5,3)\)&\(4U\)\\
+13&20&\((3,5)\)&\((7,2)\)&\(2U\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both \(U\)'s have order five. Any integral relation modulo torsion would have both coefficients divisible by five. One could divide it by five and repeat, which proves independence. The two-point regulator thus gives the lower row of Figure 1. This conclusion needs no upper bound for the rank. Even when the rank is known, the calculation here does not identify this number with an analytic second derivative.
+
+\snum{A separate input for rational approximation}\label{sec:approx}
+This section alone also uses the curve-period subspace statement \textup{(S)} below. It is not needed for Theorems A and B.
+
+The curve-period field of [25] is generated over \(k\) by iterated integrals of regular algebraic one-forms on smooth affine curves along piecewise \(C^1\) paths with algebraic endpoints. Already the length-one integrals place all the generators of \(L\) in this field by \eqref{eq:integrals} and \eqref{eq:height}. In the formal definition a form is a finite sum of \(f\,dg\), which suffices by the definition of the module of differentials of the affine coordinate ring. The small paths of \S\ref{sec:upper} satisfy the stated continuity, differentiability and endpoint conditions, and finite sums are allowed in the field.
+
+\thm{Input \textup{(S)} [25, \texttt{integer\_subspace}].}
+For \(n\ge2\) take \(n\) independent linear forms at infinity with coefficients in this field, and at each of finitely many primes \(p\in S\) take \(n\) independent forms with \(p\)-adic coefficients algebraic over \(\Q\). For every \(\varepsilon>0\), the nonzero \(x\in\Z^n\) with
+\[
+  \prod_{i=1}^n |L_{i,\infty}(x)|
+  \prod_{p\in S}\prod_{i=1}^n |L_{i,p}(x)|_p
+             \ \le\ \|x\|_\infty^{-\varepsilon}
+\]
+lie in a finite union of proper rational linear subspaces. We use \(|p|_p=p^{-1}\). The challenge statement is distinct from its solution. The linked MIT check [29] records successful checks for this target. It does not certify our identification of constants or the deductions below.
+
+\hdr{Application to the matrix}
+Take real \(\xi_1,\ldots,\xi_n\in L\) such that \(1,\xi_1,\ldots,\xi_n\) are linearly independent over \(\Q\), with \(n\ge1\). Under \assO{} we may take, for instance, any distinct nonconstant monomials in \(\pi,\Omega,y_{ij}\), \(i\le j\). Write \(\|u\|_{\Z}\) for distance to the nearest integer. By \textup{(S)}, given any finite set \(S\) of primes, for every \(\varepsilon>0\) and all sufficiently large integers \(q\),
+\begin{equation}
+  q\prod_{p\in S}|q|_p\prod_{i=1}^n\|q\xi_i\|_{\Z}
+                              > q^{-\varepsilon}.
+ \label{eq:approx}
+\end{equation}
+In fact apply \textup{(S)} to \((q,m_1,\ldots,m_n)\) with nearest integers \(m_i\), the forms \(q,q\xi_i-m_i\) at infinity, and the coordinate forms at the finite places. Their finite product is at most \(\prod_{p\in S}|q|_p\). The sup norm is comparable with \(q\), so use \(\varepsilon/2\) in \textup{(S)}. An infinite exceptional sequence in one proper rational subspace gives a rational relation on \((1,\xi_1,\ldots,\xi_n)\) by division by \(q\) and passage to the limit. This proves \eqref{eq:approx}.
+
+With \(S\) empty, Dirichlet's simultaneous approximation theorem and \eqref{eq:approx} give
+\[
+       \min_{1\le q\le H}\max_i\|q\xi_i\|_{\Z}
+                           =H^{-1/n+o(1)}.
+\]
+Fixed small denominators have positive error. For a single irrational this gives irrationality exponent two, in particular for \(\det Y\), \(\Omega\det Y\) and the simple central derivative in \eqref{eq:gz} under our hypotheses. If \(q\) is a power of an integer \(B\ge2\) and \(S\) contains its prime factors, the factor before the product of distances in \eqref{eq:approx} is one. See also [17] for finite-prime applications of \textup{(S)}. None of these asymptotic statements provides a numerical starting threshold.
+
+\snum{Reproducible calculations}\label{sec:checks}
+Unpack \texttt{Height\_checks.zip}. Run \texttt{python -B Replay.py core}, or use \texttt{all} with Lean 4.36.0 and \texttt{leanchecker} available. Both check hashes first.
+
+\hdr{The polynomial test}
+\texttt{Degree.py} accepts a sum of Laurent monomials with rational coefficients. It sorts each pair of indices and groups the terms by \((a,b,j)\). Expanding the change \(x_{ih}\mapsto x_{ih}+Tz_i z_h\), it keeps separate keys for the multiset of remaining entries and the multiset of indices on the \(z\)'s. The latter multiset has size twice the exponent of \(T\). After cancellation, the largest remaining exponent gives \(d\). For the second row in Figure 1 run
+\[
+             \texttt{python -B Degree.py Example.json}.
+\]
+The only occupied row is \((a,b,j,d)=(0,1,2,1)\). Changing the minus to a plus gives \((0,1,2,2)\). The tests cover determinants up to size six and \(1{,}056\) instances of the allocation of factors in \S\ref{sec:upper}, counting both CM cases.
+
+\hdr{Dimensions without representation theory}
+\texttt{RankOne.py} constructs the coefficient matrix of the vanishing conditions above \(T^d\), separately for each multiset of row and column indices taken together. Sparse exact elimination gives the nullity. For \(r=1,\ldots,5\) we use all \(j\) from zero through \(8,8,7,6,4\), respectively, and \(0\le d\le j\). All \(169\) dimensions agree with \eqref{eq:weyl}. In \(73\) of those cases the program also expands all products of minors of total size \(j\) and computes the dimensions of their spans. For example, at \(r=3,j=4\), in order of increasing \(d\) one gets \(0,0,21,81,126\).
+
+\hdr{Curves and elementary identities}
+\texttt{Curves.py} reproduces the finite calculations for the three examples in \S\S\ref{sec:applications}--\ref{sec:examples}. It checks the bordered determinant and adjugate formulas on \(224\) rational inputs including singular blocks. In the empty case the correction term is zero. \texttt{Height.lean} proves six elementary statements, covering the two-by-two update and border, a commutator identity, the intercept calculation, allocation of exponents and the dimension maximum. These checks do not formalize \assO, \textup{(S)}, the geometric argument or the application to a central derivative.
+
+\hdr{An open question}
+Can a modular form of analytic rank two attached to an elliptic curve over \(\Q\) yield a four-dimensional volume for its leading coefficient directly? The construction here concerns the arithmetic product.
+
+\snum{References}
+\begingroup\small\raggedright\rightskip=0pt plus 1fil
+\setlength{\parskip}{3.75pt}
+\report{[1]}{M. Kontsevich and D. Zagier. \href{https://www.ihes.fr/~maxim/TEXTS/Periods.pdf}{Periods}. Mathematics Unlimited---2001 and Beyond (2001), 771--808, \S3.5, (15)--(19).}
+\report{[2]}{A. J. Scholl. \href{https://www.dpmms.cam.ac.uk/~ajs1005/preprints/remarks.pdf}{Remarks on special values of \(L\)-functions}. \S V, pp.~10--11.}
+\report{[3]}{J. Wan. \href{https://arxiv.org/abs/1102.2273v3}{Degrees of periods}. arXiv:\allowbreak{}1102.2273v3 (2011), Definition 3.1.}
+\report{[4]}{OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{Monodromy and algebraic relations among periods}. 9 December 2026, \S\S5.3, 8.1, Theorem 7.3, p.~41. \texttt{openai/math}, \texttt{0a7d702ba75d}.}
+\report{[5]}{D. Goel. \href{https://hexagonmath.org/2612.01765v1}{Non-periods}. Hexagon \href{https://hexagonmath.org/2612.01765v1}{2612.01765v1} (2026), \S\S2--3, Lemma 4.1.}
+\report{[6]}{C. D. Long and A.-A. Le Blanc. \href{https://hexagonmath.org/2612.01663v1}{A relative Grothendieck--André period theorem for arbitrary mixed Nori motives}. Hexagon \href{https://hexagonmath.org/2612.01663v1}{2612.01663v1} (2026), Lemma 4.1.}
+\report{[7]}{S. Bloch, R. de Jong and E. Can Sertöz. \href{https://doi.org/10.1112/jlms.12747}{Heights on curves and limits of Hodge structures}. J. London Math. Soc., \href{https://arxiv.org/abs/2206.01220}{arXiv:\allowbreak{}2206.01220}, \S4.1, (4.1)--(4.4).}
+\report{[8]}{P. Jossen. \href{https://arxiv.org/abs/1107.5259v2}{On the Mumford--Tate conjecture for 1-motives}. arXiv:\allowbreak{}1107.5259v2 (2012), \S6.1 and Theorem 6.2.}
+\report{[9]}{P. Deligne. \href{https://www.numdam.org/item/PMIHES_1974__44__5_0/}{Théorie de Hodge III}. Publ. Math. IHÉS 44 (1974), 5--77, (10.3.3)--(10.3.7).}
+\report{[10]}{A. Beilinson. \href{https://arxiv.org/abs/1102.1294v5}{\(p\)-adic periods and derived de Rham cohomology}. arXiv:\allowbreak{}1102.1294v5 (2012), Theorem 3.6.}
+\report{[11]}{D. Bertrand. \href{https://webusers.imj-prg.fr/~daniel.bertrand/Recherche/rpdf/DB_Fieldspost.pdf}{Transcendence problems related to heights}. Fields Institute (2017), slides 3--4, 8, 15.}
+\report{[12]}{C. D. Long and A.-A. Le Blanc. \href{https://hexagonmath.org/2612.01652v1}{The Grothendieck--André period conjecture for arbitrary 1-motives}. Hexagon \href{https://hexagonmath.org/2612.01652v1}{2612.01652v1} (2026), Theorem B and Corollary 7.1.}
+\report{[13]}{M. Stander. \href{https://hexagonmath.org/2612.01784v1}{Gamma values and the ring of ordinary periods}. Hexagon \href{https://hexagonmath.org/2612.01784v1}{2612.01784v1} (2026).}
+\report{[14]}{B. H. Gross and D. B. Zagier. \href{https://wiki.epfl.ch/waldspurger/documents/gross-zagier.pdf}{Heegner points and derivatives of \(L\)-series}. Invent. Math. 84 (1986), 225--320, I (7.3), V \S2.}
+\report{[15]}{C. Breuil, B. Conrad, F. Diamond and R. Taylor. \href{https://math.stanford.edu/~conrad/papers/tswfinal.pdf}{On the modularity of elliptic curves over \(\Q\). Wild 3-adic exercises}. J. Amer. Math. Soc. 14 (2001), 843--939, Theorem A.}
+\report{[16]}{J. H. Silverman. \href{https://swc-math.github.io/aws/2024/2024SilvermanNotes.pdf}{Canonical heights on abelian varieties}. Arizona Winter School (2024), Supplementary Material 5.7 and Question 5.8, p.~30.}
+\report{[17]}{M. Darling. \href{https://hexagonmath.org/2612.02173v1}{From curve periods to two-sided finite-prime digit bounds}. Hexagon \href{https://hexagonmath.org/2612.02173v1}{2612.02173v1} (2026).}
+\report{[18]}{D. Goel. \href{https://hexagonmath.org/2612.01963v1}{All non-critical modular \(L\)-values are algebraically independent over pure geometric and mixed Tate periods}. Hexagon \href{https://hexagonmath.org/2612.01963v1}{2612.01963v1} (2026).}
+\report{[19]}{L. Geiger. \href{https://doi.org/10.5281/zenodo.25245178}{Selmer groups from unit-valued Kurihara numbers of one degree}. Preprint 0.1 (2026), \href{https://doi.org/10.5281/zenodo.25245178}{doi:10.5281/zenodo.25245178}.}
+\report{[20]}{D. Goel. \href{https://hexagonmath.org/2612.01990v1}{Kontsevich--Zagier's (2001) period field is purely transcendental and pinpoints where Hilbert's tenth problem breaks}. Hexagon \href{https://hexagonmath.org/2612.01990v1}{2612.01990v1} (2026).}
+\report{[21]}{D. Goel. \href{https://hexagonmath.org/2612.01656v1}{The elliptic Schanuel conjecture holds, completing all seven Bertolin--Waldschmidt conjectures}. Hexagon \href{https://hexagonmath.org/2612.01656v1}{2612.01656v1} (2026).}
+\report{[22]}{Y. Zhang and Y. Yang. \href{https://hexagonmath.org/2612.01738v1}{The generalized period conjecture for the category generated by 1-motives}. Hexagon \href{https://hexagonmath.org/2612.01738v1}{2612.01738v1} (2026).}
+\report{[23]}{J. S. Milne. \href{https://www.jmilne.org/math/CourseNotes/LEC.pdf}{Lectures on étale cohomology}. Version 2.21 (2013), Theorem 14.7 and Example 14.8.}
+\report{[24]}{OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}. 9 December 2026. \texttt{openai/math}, \texttt{0a7d702ba75d}.}
+\report{[25]}{OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md}{Formal scope of project 382} and \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/CurvePeriodSubspace.lean}{CurvePeriodSubspace.lean}, lines 84--94. \texttt{openai/math}, \texttt{0a7d702ba75d} (2026).}
+\report{[26]}{P. Etingof, O. Golberg, S. Hensel, T. Liu, A. Schwendner, D. Vaintrob and E. Yudovina. \href{https://math.mit.edu/~etingof/replect.pdf}{Introduction to representation theory}. MIT notes (2011), Theorem 4.63.}
+\report{[27]}{J.-P. Serre. \href{https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf}{Propriétés galoisiennes des points d'ordre fini des courbes elliptiques}. Invent. Math. 15 (1972), 259--331.}
+\report{[28]}{LMFDB. \href{https://www.lmfdb.org/EllipticCurve/Q/37/a/1}{\(37.\mathrm a1\) (Cremona \(37\mathrm a1\))}. Model and local data.}
+\report{[29]}{A. V. Sutherland. \href{https://math.mit.edu/~drew/leopoldt/\#CurvePeriodSubspace}{Independent verification of CurvePeriodSubspace}. MIT, project 382, 15 December 2026.}
+\endgroup
+
+\hdr{AI disclosure}
+AI systems contributed to the design, source research, mathematical arguments, counterexamples, computations, writing, translation and typesetting. Separate model instances examined the arguments for errors. Scripts, results and checksums document the calculations. This is a first preprint. Independent scholarly review is pending.
+\end{document}
