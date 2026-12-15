@@ -1,0 +1,846 @@
+\documentclass[12pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=26mm,headheight=25pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{xcolor,booktabs,enumitem,ragged2e,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{xurl,hyperref,bookmark}
+\definecolor{ink}{HTML}{192C41}
+\definecolor{accent}{HTML}{006459}
+\definecolor{quiet}{HTML}{3E5869}
+\definecolor{earth}{HTML}{9E421E}
+\definecolor{hair}{HTML}{99B9B0}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,bookmarksopen=true,
+pdfauthor={Lukas Geiger},
+pdftitle={Kurihara-Zahlen an zufälligen Indizes},
+pdfsubject={Endliche Selmergruppen und die Suche nach der ersten Einheit},
+pdfkeywords={Selmergruppen, Kurihara-Zahlen, Markow-Prozesse, alternierende Matrizen, Tschebotarjow, elliptische Kurven},
+pdflang={de},pdfdisplaydoctitle=true}
+\linespread{1.055}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{accent}SELMERGRUPPEN\quad{\normalfont\sffamily\color{quiet}Zufällige Indizes}}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}15. Dezember 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Lukas Geiger\quad\textperiodcentered\quad Preprint 0.1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus .8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16.9}{20}\selectfont\RaggedRight}{\color{accent}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\newcommand{\lead}[1]{\par\noindent\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\hdr}[1]{\par\smallskip\textcolor{accent}{\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\snum}[1]{\needspace{7\baselineskip}\section{#1}}
+\newcommand{\thm}[1]{\needspace{5\baselineskip}\lead{#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Fitt}{\operatorname{Fitt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\ch}{\mathbf{1}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\pfend}{\tag*{\(\square\)}}
+\titleformat{\subsection}{\sffamily\bfseries\color{accent}\fontsize{13.4}{15.8}\selectfont\RaggedRight}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\brak}[1]{\left\langle #1\right\rangle}
+\newcommand{\prf}{\textit{Beweis.}\enspace}
+\newcommand{\refpg}[1]{S.~\pageref{#1}}
+\newcommand{\report}[2]{\par\smallskip\noindent\hangindent=1.45em\hangafter=1\textcolor{accent}{\textsf{\textbf{#1}}}\enspace #2\par}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\op}{\operatorname}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\val}{\operatorname{v}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\dsm}{\displaystyle}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\blue}[1]{\textcolor{accent}{#1}}
+\newcommand{\ccol}[1]{\textcolor{earth}{#1}}
+\newcommand{\tmini}[1]{\textsf{\footnotesize #1}}
+\newcommand{\spset}[1]{\{#1\}}
+\newcommand{\Pfsgn}{(-1)^{k(k-1)/2}}
+\newcommand{\anch}{b_0}
+\newcommand{\ordp}{\operatorname{ord}_p}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+
+\pdfbookmark[1]{Ergebnisse}{opening}
+{\sffamily\bfseries\fontsize{22.5}{25.5}\selectfont\RaggedRight
+Kurihara-Zahlen an zufälligen Indizes\par}
+{\sffamily\color{accent}\normalsize Endliche Selmergruppen und die Suche nach der ersten Einheit\par}
+\smallskip
+\textbf{Lukas Geiger}\quad Bernau, Deutschland\quad
+\href{https://orcid.org/0009-0005-7296-1534}{\small ORCID 0009-0005-7296-1534}
+\par\smallskip
+\lead{Zusammenfassung.}
+Wir fixieren eine elliptische Kurve über \(\Q\) und eine gute gewöhnliche Primzahl \(p\ge5\) mit großem Galoisbild und lokalen Voraussetzungen. Wir wählen \(k\) verschiedene Hilfsprimzahlen bis \(X\) gleichverteilt. Unter der erweiterten Riemannschen Vermutung für Dedekind-Zetafunktionen bestimmen wir für wachsendes \(k\) die Grenzverteilung der modifizierten \(p^j\)-Selmergruppe. Auch die Genauigkeit darf wachsen. Es genügt \(p^{3j} k\log^2 X=o(\sqrt X)\). Bei passender Parität strebt der Einheitenanteil unter den Kurihara-Zahlen gegen \(\prod_{i\ge1}(1-p^{1-2i})\).
+
+Im zweiten Versuch fügen wir bis zur ersten Einheit je eine Primzahl hinzu. Unter derselben Hypothese benötigen wir mit expliziten Gewichten und Schranken im Mittel weniger als \(n+0{,}65\) Primzahlen, wobei \(n\) die unbekannte \(p\)-Selmerdimension ist. Für das ideale Modell bestimmen wir das Erneuerungsgesetz. Die Suche und die Rekonstruktion benötigen unter derselben Nullstellenhypothese zusammen im Mittel \(O((n+1)^2)\) Abfragen. Dabei zählt eine ganze Modulsymbolsumme als eine Abfrage.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=2pt},
+ob/.style={draw=hair,rounded corners=3pt,fill=accent!3,minimum height=1.02cm,minimum width=3.10cm},
+fd/.style={-Stealth,thick,draw=accent}]
+\node[ob,fill=accent!8] (base) at (1.75,0) {\(\Z/25\oplus\Z/25\)};
+\node[font=\small\sffamily\bfseries,text=accent] at (1.75,.95) {\(2724\mathrm a1\)};
+\node[font=\footnotesize\sffamily,text=quiet] at (7.2,2.38) {neue Primzahl};
+\node[font=\footnotesize\sffamily,text=quiet] at (12.18,2.38) {modifizierte Gruppe};
+\node[ob] (t1) at (12.18,1.52) {\(\Z/25\)};
+\node[ob] (t2) at (12.18,0) {\(\Z/25\oplus(\Z/5)^2\)};
+\node[ob] (t3) at (12.18,-1.52) {\((\Z/25)^3\)};
+\draw[fd] (base.east) -- (4.72,1.52) -- node[midway,fill=white,text=earth]{\(251\)} (t1.west);
+\draw[fd] (base.east) -- (4.72,0) -- node[midway,fill=white,text=earth]{\(1801\)} (t2.west);
+\draw[fd] (base.east) -- (4.72,-1.52) -- node[midway,fill=white,text=earth]{\(16\,932\,701\)} (t3.west);
+\end{tikzpicture}
+\end{center}
+{\small\color{quiet}\textbf{Abbildung 1.} Drei verschiedene Gruppen liefern denselben Messwert. Wir ändern die lokale Bedingung allein an der jeweils angegebenen Primzahl. In jedem Fall verschwindet die Kurihara-Zahl modulo 25. Die Koordinaten zweier Punkte unterscheiden alle drei Gruppen. Siehe \S\ref{sec:curve}.\par}
+\medskip
+\hdr{Was variiert}
+Die Kurve bleibt während des ganzen Versuchs fest. Das Grenzgesetz bezieht sich auf Wechsel an Hilfsstellen. Über die Verteilung der Ränge elliptischer Kurven trifft es keine Aussage.
+\clearpage
+
+\snum{Zwei Stichprobenverfahren}\label{sec:setup}
+Sei \(E/\Q\) eine elliptische Kurve mit Führer \(N\). Für die Primzahl \(p\ge5\) gelte durchgehend
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \(E\) hat gute gewöhnliche Reduktion bei \(p\),
+ \item die Galoiswirkung auf \(E[p]\) hat Bild \(\GL_2(\F_p)\),
+ \item \(p\nmid \#E(\F_p)\prod_{v\mid N}c_v(E)\) mit den Tamagawa-Faktoren \(c_v\).
+\end{enumerate}
+Wir schreiben \(R_a=\Z/p^a\Z\) und \(T_a=E[p^a]\) für \(a\ge1\). Auf Stufe \(j\ge1\) verwenden wir die Primzahlmenge
+\begin{equation}
+ \PP_j=\{q\nmid pN: q\equiv1\bmod p^j,\ E(\F_q)[p^j]\simeq R_j\}.
+ \label{eq:aux}
+\end{equation}
+Für eine endliche Teilmenge \(S\) von \(\PP_j\) sei \(m_S=\prod_{q\in S} q\). Wir fixieren für jede Primzahl eine Primitivwurzel \(g_q\). Mit der normierten Neuform \(f_E\) und der positiven reellen Néron-Periode \(\Omega_E^+\) setzen wir
+\begin{align}
+ \mu(t)&=\frac{1}{\Omega_E^+}\Re\!\left(2\pi\ii
+              \int_{\ii\infty}^{t} f_E(z)\dd z\right),\notag\\
+ \Delta_j(S)&=\sum_{a\in(\Z/m_S)^\times}\mu(a/m_S)
+                         \prod_{q\in S}\log_{g_q}(a)\quad\text{in }R_j.
+ \label{eq:delta}
+\end{align}
+Die diskreten Logarithmen werden modulo \(p^j\) reduziert. Zum leeren Index gehört \(\mu(0)\). Wir verwenden die Konventionen aus [1, \S1] und [2, \S\S1, 3]. Die Symbole sind hier nach [2, S.~1892] rational und \(p\)-ganz. Die Bewertungen hängen nicht von den Primitivwurzeln ab. Wir nennen \(|S|\) den Grad.
+
+Für \(1\le a\le j\) sei \(S_a(S)\) die \(p^a\)-Selmergruppe mit transversaler Bedingung an \(q\in S\) und klassischen lokalen Kummer-Bedingungen sonst. An diesen guten Stellen ist die transversale Gerade der Kern der Einschränkung auf die lokale Erweiterung aus dem maximalen \(p\)-Teilkörper von \(\Q(\mu_q)\). Wir schreiben
+\[
+      S_a=S_a(\varnothing),\qquad n=\dim_{\F_p} S_1 .
+\]
+Ein \emph{Kernindex} \(S\) erfüllt \(S_1(S)=0\). Gleichwertig ist \(\Delta_j(S)\) eine Einheit. Der kleinste Grad eines solchen Index ist unabhängig von der Stufe gleich \(n\) [1, \S\S5, 7, 8].
+
+Man kann den Grad vorgeben und nach der typischen Gruppe fragen. Man kann auch ohne Kenntnis von \(n\) beim ersten Kernindex anhalten. Im ersten Fall ziehen wir gleichverteilt ohne Zurücklegen. Im zweiten verwenden wir Gewichte, um in jedem Schritt explizite Größenschranken anzugeben. Mit ERH bezeichnen wir die Aussage über die kritische Gerade im offenen Streifen für Dedekind-Zetafunktionen. Die Primzahlschranken und die quantitativen arithmetischen Vergleiche verwenden ERH.
+
+\snum{Verteilungen bei vorgegebenem Grad}\label{sec:main}
+Der \emph{Typ} eines endlichen \(R_j\)-Moduls ist die absteigend geordnete Liste seiner positiven zyklischen Längen \(\lambda_i\). Jeder Summand \(R_a\) liefert einen Eintrag \(a\). Der Rang modulo \(p\) ist die Listenlänge. Der Totalvariationsabstand \(\tv\) ist das Supremum der Wahrscheinlichkeitsdifferenzen über alle Ereignisse. Wir setzen
+\begin{equation}
+ C_p=\prod_{i\ge1}(1-p^{1-2i}),\qquad
+ \pi_e(r)=\ch_{r\equiv e\ (2)}
+       \frac{C_p\,p^{-r(r-1)/2}}{\prod_{i=1}^{r}(1-p^{-i})}
+          \quad(r\ge0).
+ \label{eq:pi}
+\end{equation}
+Paritätsindizes lesen wir modulo 2. Für \(\mu_{e,j}\) ziehen wir \(r\) nach \(\pi_e\) und nehmen den Typ des Kerns von \(pD\) auf \(R_j^r\). Dabei ist \(D\) alternierend mit unabhängigen gleichverteilten Einträgen oberhalb der Diagonalen. Bei \(r=0\) ist der Typ leer.
+
+\thm{Satz A (eine Zufallsmenge).}
+Es gelte ERH. Wir fixieren \(E,p\) wie in \S\ref{sec:setup}. Für die ganzen Zahlen \(j=j(X)\ge1\) und \(k=k(X)\) gelte
+\begin{equation}
+     k\longrightarrow\infty,\qquad
+     d_j\, k\log^2 X=o(\sqrt X),\qquad
+     d_j=(p^2-1)(p-1)p^{3(j-1)} .
+ \label{eq:range}
+\end{equation}
+Wir ziehen \(S\) gleichverteilt unter den \(k\)-Teilmengen von \(\PP_j(X)=\PP_j\cap[1,X]\). Dann gilt
+\begin{equation}
+ \tv\big(\calL(\op{Typ} S_j(S)),\mu_{n+k,j}\big)=o(1).
+ \label{eq:type}
+\end{equation}
+Sei \(\nu_j(c)=\max\{a\in\Z:0\le a\le j,\ c\in p^aR_j\}\). Für ungerades \(n+k\) verschwindet \(\Delta_j(S)\) stets. Für gerades \(n+k\) hat die Verteilung von \(\nu_j(\Delta_j(S))\) in Totalvariation Abstand \(o(1)\) von der Verteilung der Größe
+\begin{equation}
+     \min\Big(j,\,2\sum_{i\ge1}G_i\Big),\qquad
+     \Prb(G_i\ge h)=p^{-(2i-1)h}\quad (h=0,1,\ldots),
+ \label{eq:geom}
+\end{equation}
+mit unabhängigen nichtnegativen ganzzahligen Zufallsgrößen \(G_i\). Die Wahrscheinlichkeit einer Einheit beträgt bei dieser Parität also \(C_p+o(1)\).
+
+\thm{Satz B (viele Mengen aus einem Vorrat).}
+Es gelten alle Voraussetzungen von Satz A. Aus \(\PP_j(X)\) ziehen wir eine gleichverteilte \(m\)-Teilmenge mit \(k\le m\le|\PP_j(X)|\) und \(m-k\to\infty\). Unter allen ihren \(k\)-Teilmengen hat die empirische Typverteilung den Totalvariationsabstand \(o_{\Prb}(1)\) von \(\mu_{n+k,j}\). Für die Bewertungen gelten die Aussagen im gleichen Sinn.
+
+Beispielsweise darf \(m=2k\) sein. Im entstehenden Histogramm überschneiden sich die Mengen stark. Für den Beweis verwenden wir die Primzahlen, die zwei Stichproben nach Entfernung ihres Schnittes jeweils behalten.
+
+\snum{Ergebnisse für aufeinanderfolgende Ziehungen}\label{sec:walk}
+Der ideale Prozess beginnt mit dem tatsächlichen Typ von \(S_j\). In jedem Schritt erweitern wir eine alternierende Darstellung um eine unabhängige gleichverteilte Spalte und die negativ transponierte Zeile. Der neue Zustand ist der Kerntyp. Nach \S\ref{sec:step} hängt die Übergangsregel nur vom aktuellen Typ ab. Der Rang modulo \(p\) geht von \(r\) mit Wahrscheinlichkeit \(p^{-r}\) nach \(r+1\), sonst nach \(r-1\). Dies ist die Lagrange-Kette von Klagsbrun, Mazur und Rubin [4].
+
+\thm{Satz C (Pfade).}
+Es gelte ERH bei festen \(E,p\). Für \(k\) gleichverteilte Ziehungen ohne Zurücklegen wie in Satz A hat die ganze Folge der Typen einschließlich des Anfangstyps in Totalvariation Abstand \(o(1)\) von der idealen Folge, falls für ein festes \(c>0\)
+\begin{equation}
+                    d_j k^2\log^2 X/\sqrt X\le X^{-c}.
+ \label{eq:pathrange}
+\end{equation}
+Hier darf \(k\ge1\) auch beschränkt bleiben. In einem getrennten Versuch bei festem \(j\) erreicht man mit berechenbaren wachsenden Schranken und gewichteten Ziehungen sogar auf dem unendlichen Pfadraum einen Abstand von höchstens \(\delta\) für jedes vorgegebene rationale \(\delta\in(0,1/64]\). Die Häufigkeit von Einheiten auf diesem gewichteten Pfad beträgt fast sicher \(C_p/2\).
+
+\thm{Satz D (Suche).}
+Es gelte ERH bei festen \(E,p,j\). Wir prüfen die leere Menge und fügen bis zur ersten Einheit je eine neue Primzahl mit den Gewichten und den kleineren Schranken aus \S\ref{sec:first} hinzu. \(T\) zähle diese Primzahlen. Vorwissen über den Rang ist nicht nötig. Für \(\delta=1/256\) gilt
+\begin{align}
+ n\le T,\qquad T&\equiv n\bmod 2,\qquad \Ex T<n+0{,}65,\label{eq:time}\\
+ \Prb(T>n+2s)&<0{,}58\cdot 0{,}68^s\qquad (s=0,1,\ldots).\label{eq:tail}
+\end{align}
+Für jedes zulässige \(\delta\) hat die Verteilung von \(T\) in Totalvariation höchstens Abstand \(\delta\) von der Verteilung der ersten Treffzeit \(T^*\) von Rang null in der idealen Kette. Insbesondere gilt
+\[
+             \Big|\Prb(T=n)-\prod_{a=1}^n(1-p^{-a})\Big|\le\delta .
+\]
+
+Einschließlich der Suche kann man \(n\) und \(S_j\) mit im Mittel \(O((n+1)^2)\) Abfragen bestimmen. Jede Abfrage liefert den Einheitswert aus \eqref{eq:delta} oder meldet eine Nichteinheit. Der Grad ist höchstens \(\max(T,n+2)\). Das Verfahren liefert fast sicher eine korrekte Antwort. Es kann viele Primzahlkandidaten prüfen und schon eine einzelne Summe kann groß sein. Die Abfrageschranke begrenzt daher nicht die Laufzeit.
+
+Abschnitt~\ref{sec:renewal} bestimmt die Verteilung von \(T^*\) und das scharfe exponentielle Abklingen der Restwahrscheinlichkeit im Supremum über die Anfangsränge.
+
+\snum{Vorarbeiten und Reichweite}\label{sec:related}
+\hdr{Arithmetische Grundlage}
+Kurihara [13] verknüpft Selmergruppen mit Modulsymbolen und Hilfsprimzahlen. Sakamoto [2] behandelt das Kolyvagin-System vom Rang null und die Beschreibung modulo \(p\). Kim [14] gewinnt Strukturaussagen aus Bewertungsdaten. Wir verwenden die Fassung für endliche Stufen aus [1]. Insbesondere geht die ganzzahlige Hauptvermutung über [3] ein, wie in [1, \S5] ausgeführt. Unsere Suche setzt vor Kenntnis eines Kernindex an. Nach dem ersten Treffer verwenden wir die Rekonstruktion aus einem einzigen Grad nach [1, \S\S10--14].
+
+\hdr{Zwei bekannte Zufallsmodelle}
+Der Rangübergang, seine beiden Paritätsgesetze und das Zählen von Lokalisierungen über Galoiserweiterungen finden sich bereits in [4, Definition 2.1, Lemma 2.3, Propositionen 7.1 und 9.4, Satz 9.5]. Dort geht es um Daten von Twists. Hier setzen wir an jeder ausgewählten Stelle die transversale Bedingung. Die Primzahlen stammen aus einer gemeinsamen Menge auf der gewünschten Stufe.
+
+Auch das Modell zufälliger alternierender Matrizen hat eine längere Geschichte. Bhargava, Kane, Lenstra, Poonen und Rains [6, \S3] untersuchen alternierende Darstellungen von Gruppen. Shen und Van Peski [5, Satz 1.2] bestimmen die gemeinsame Verteilung der Singulärzahlen aller führenden Hauptblöcke einer Haar-verteilten alternierenden Matrix über dem Ganzheitsring eines lokalen Körpers. Sie zählen jeden gepaarten Exponenten einmal. Hier treten beide Kopien auf und die Längen werden bei \(j\) abgeschnitten. Siehe auch Xu und Zhu [9, \S4.4] zu den Spektren der Rangketten im Zweischritt sowie Lvov [15] zum schrittweisen Erweitern allgemeiner rechteckiger Matrizen.
+
+\hdr{Vom Modell zu Primzahlen}
+Wir benötigen eine gleichmäßige Abschätzung für ganze Modultypen. Schon die Dimension des umgebenden Raums kann größer sein als die Zahl der Koordinaten, die man sinnvoll vorgeben kann. Wir ordnen die zyklischen Summanden nach ihrer Länge. Laufende Minima behalten dann sämtliche für den nächsten Typ nötigen Bildgrößen. Die Partitionsfunktion beschränkt die Zahl der Folgen kleinen Gewichts. Beim Endpunkt allein lässt sich das Aufsummieren der Fehler aus dem langen Anfang des Pfades vermeiden. Daraus ergeben sich die verschiedenen Bereiche in \eqref{eq:range} und \eqref{eq:pathrange}.
+
+\hdr{Externe Nullstellenaussagen}
+Wir verwenden die Primidealschranken von Grenié und Molteni [7, 8] mit ihrer Voraussetzung an Dedekind-Zetafunktionen. Diese Nullstellenbedingung ist Gegenstand formaler Beweisziele im Projekt Alpöge--Anonymous--Claude [12] und in OpenAIs Familie 384 [11]. Den Vergleich der Fortsetzungen enthält [1, \S9]. Wir geben die Abhängigkeit von ERH jeweils an. Die Übergangsformel und die Prüfung einer einzelnen Selmermatrix kommen ohne Nullstellenschranke aus.
+
+\snum{Eine alternierende Darstellung}\label{sec:graph}
+Wir sammeln die verwendeten Ergebnisse aus [1, \S\S3--8]. An \(q\in\PP_j\) wählen wir endliche und singuläre Koordinaten \(x_q,y_q\). Die endliche Bedingung ist \(y_q=0\), die transversale \(x_q=0\). Die Paarung zweier Vektoren lautet \(xy'+yx'\). Zu jeder vorgegebenen endlichen Liste wählen wir einen dazu disjunkten Kernindex \(I\). Nach [1, \S\S7--8] genügt dafür eine Basis residualer Lokalisierungen außerhalb der Liste.
+
+An \(I\) tauschen wir die Koordinaten. Die neuen, sonst unveränderten Koordinaten heißen \(x'_q,y'_q\). Lässt man die lokalen Bedingungen auf einer endlichen Menge \(J\supset I\) frei, so geben die \(y'\)-Koordinaten auf \(J\) einen Isomorphismus nach \(R_j^J\). Sein Kern und das duale Hindernis in der Vergleichssequenz von Poitou und Tate verschwinden wegen der Eigenschaft von \(I\). Sei \(L_i\) die Hochhebung des \(i\)-ten Basisvektors. Diese Klassen bleiben bei Vergrößerung von \(J\) erhalten. Wir setzen \(M_{hi}=x'_h(L_i)\). Nach Reziprozität ist \(M\) alternierend. Für jede endliche Menge \(U\) gilt mit der symmetrischen Differenz \(\sym\)
+\begin{equation}
+ S_j(I\sym U)\simeq\ker M_U,\qquad
+           M_U=(M_{hi})_{h,i\in U}.
+ \label{eq:graph}
+\end{equation}
+Denn nur auf \(U\) dürfen die Koeffizienten von null abweichen und \(x'_U\) muss verschwinden. Für \(S=I\sym U\) und \(q\notin I\cup S\) ist die neue Zeile \(M_{q,U}\) auf diesem Kern die endliche Lokalisierung bei \(q\). Auf jeder kleineren Stufe \(a\) identifiziert die Inklusion \(S_a(S)\) mit \(S_j(S)[p^a]\). Dies folgt aus den Kummer-Bedingungen, der Injektivität in der globalen Kohomologie und den lokalen Koinvariantengeraden an transversalen Stellen [1, \S3].
+
+\hdr{Eine lokale Präzisierung an schlechten Stellen}
+Die Tamagawa-Bedingung in (iii) betrifft rationale Komponenten. Wir geben das lokale Argument zu [2, Lemma 2.6, Bemerkung 2.7 und Proposition 2.9, S.~1898--1899] an, da die dort verwendete stärkere Teilbarkeit über dem maximal unverzweigten Körper scheitern kann.
+
+Sei \(\ell\ne p\), sei \(K/\Q_\ell\) endlich unverzweigt vom Grad \(d\) und sei \(L=\Q_\ell^{\rm ur}\). Wir schreiben \(\Phi=E(L)/E^0(L)\) für die geometrische Komponentengruppe und \(F\) für den arithmetischen Frobenius über \(\Q_\ell\). In \(H^1(K,E[p^m])\) seien \(C_m\) das Kummerbild und \(U_m\) die unverzweigte Untergruppe. Für \(m\ge1\) gilt
+\[
+ \frac{C_m}{C_m\cap U_m}\ \simeq
+ \frac{\Phi^{F^d}}{\Phi^{F^d}\cap p^m\Phi},
+ \qquad |C_m|=|U_m|=|E(K)[p^m]|.
+\]
+Nach dem Satz von Lang für die zusammenhängende Komponente der speziellen Faser und glatter Hebung ist \(E(K)\to\Phi^{F^d}\) surjektiv. Die Gruppe \(E^0(L)\) ist wegen \(\ell\ne p\) nach Surjektivität auf der geometrischen Zusammenhangskomponente und Henselscher Hebung \(p\)-teilbar. Ein Punkt wird also über \(L\) genau dann durch \(p^m\) teilbar, wenn seine Komponente es wird. Wir schränken nun die Kummerklassen auf \(L\) ein. Die Ordnungen folgen aus der offenen Pro-\(\ell\)-Untergruppe von \(E(K)\) beziehungsweise aus der Gleichheit der Größen von Frobenius-Invarianten und Koinvarianten des endlichen Moduls \(E[p^m]^{\operatorname{Gal}(\overline{\Q}_\ell/L)}\).
+
+Für eine \(p\)-Potenz \(d\) ergibt (iii) zunächst \(\Phi[p]^F=0\). Wegen \(F^d-1=(F-1)^d\) auf \(\Phi[p]\) folgt \(\Phi[p]^{F^d}=0\), also \(C_m=U_m\). Der inverse Limes ergibt \(H^1(K,T_pE)=\varprojlim C_m\), vollständig unverzweigt und mit surjektiver Abbildung auf jedes \(U_m\). Die Gruppen in Grad null der Koeffizientensysteme über \(K,L\) sind auf jeder Stufe endlich, ihre ersten abgeleiteten Limiten verschwinden also. Die weiteren Kummerterme \(H^1(K,E)[p^m]\) haben Übergang \(p\) in einer nach lokaler Dualität endlichen \(p\)-Primärgruppe. Für die kartesische Aussage unter dem Shapiro-Isomorphismus ziehen wir die Kummerbedingung über \(K\) von \(m\) auf 1 über das gemeinsame Ziel \(H^1(K,E)\) zurück. Dann ziehen wir die unverzweigte Bedingung über die identische Trägheitsgruppe auf \(\Q_\ell\) zurück. Das beweist die benötigten Aussagen im unverzweigten \(p\)-Turm.
+
+\hdr{Warum der Grad zählt}
+Wir betrachten Cremona \(46\mathrm a2\), LMFDB \(46.\mathrm a1\) [18], mit \(p=5\),
+\[
+            y^2+xy=x^3-x^2-170x-812 .
+\]
+Es gilt \(\Delta_E=2^5 23^2\), \(c_4=8169\) ist teilerfremd zu \(\Delta_E\), und der Tangentialkegel am Knoten modulo 2 lautet \(y^2+xy+x^2\). Somit haben wir nichtgespaltenen Typ \(\mathrm I_5\) bei 2 und Typ \(\mathrm I_2\) bei 23 mit Tamagawa-Zahlen 1 und 2. Zur Komponentenbeschreibung siehe [16, 17]. Die Punktzahlen bei \(3,5,11\) sind \(4,2,10\) (\texttt{Local46.py}). Also ist \(a_5=4\), der Frobenius bei 3 wirkt modulo 5 irreduzibel und der bei 11 als nichttriviale Transvektion. Mit dem Argument über elementare Untergruppen aus \S\ref{sec:curve} folgen (i)--(iii).
+
+Bei 2 ist \(\Phi=\Z/5\) mit \(F=-1\). Daher ist \(E(L)/5E(L)\ne0\), und sogar \(E(L)[5^\infty]\) bildet sich auf ganz \(\Phi\) ab, denn jede Hebung lässt sich durch \(E^0(L)\) so ändern, dass ihre Ordnung 5 teilt. Für \(d=2\) hat \(E^0(K)\) keine 5-Torsion, da der reduzierte Torus Ordnung 3 hat. Somit gilt \(|C_1|=|U_1|=5\), jedoch \(C_1\cap U_1=0\). Auch für beliebiges \(d\) liegt das Bild der Kohomologie des Tate-Moduls nach lokaler Dualität in \(C_1\). Ihr unverzweigter Teil bildet sich hier also auf null ab. Das Beispiel verdeutlicht die Einschränkung. Die Voraussetzungen der vorliegenden Ergebnisse bleiben unverändert.
+
+\hdr{Die gemessene Bewertung}
+Nach [1, \S5] und [2, Sätze 2.20 und 3.17, Proposition 3.19] gilt für den Pontrjagin-Dual
+\[
+  \big(\Delta_j(S)\big)=\Fitt_{0,R_j}\big(S_j(S)^\vee\big).
+\]
+Das nullte Fittingideal einer Summe zyklischer Moduln ist das Produkt der zugehörigen zyklischen Ideale. Folglich gilt
+\begin{equation}
+     \nu_j(\Delta_j(S))=\min\{j,\log_p|S_j(S)|\}.
+ \label{eq:read}
+\end{equation}
+Bei einer alternierenden Matrix über \(R_j\) spaltet simultane Zeilen- und Spaltenelimination Blöcke \(p^b J_2\) sowie einen Nullblock ab, wobei \(0\le b<j\) und \(J_{2,12}=1\) gilt. Dazu normiert man einen Eintrag kleinster Bewertung zu \(p^b\) und räumt seine beiden Zeilen durch Teilbarkeit aus. Jede positive Länge unter \(j\) kommt daher mit gerader Vielfachheit vor. Bei ungeradem Rang modulo \(p\) gibt es mindestens einen Summanden der Länge \(j\).
+
+\snum{Die Wirkung einer Primzahl}\label{sec:step}
+Sei \(H=S_j(S)\) vom Typ \(\lambda=(\lambda_1,\ldots,\lambda_r)\) und \(q\) eine neue Primzahl. Die endliche Lokalisierung dort sei \(v:H\to R_j\). Für \(0\le a\le j\) setzen wir
+\[
+  \ell_a=\log_p |H[p^a]|,\qquad s_a=\log_p|v(H[p^a])|.
+\]
+Die entsprechende Länge nach Hinzunahme von \(q\) bezeichnen wir mit \(\ell'_a\).
+
+\thm{Übergangslemma.}
+Auf allen Stufen zugleich gilt
+\begin{equation}
+ \ell'_a=\ell_a+a-2s_a,\qquad
+ s_a=\max\big(\{0\}\cup\{\min(a,\lambda_i)-V_i:1\le i\le r\}\big).
+ \label{eq:update}
+\end{equation}
+Dabei sind \(e_i\) zyklische Erzeuger einer direkten Summenzerlegung,
+\(v(e_i)=p^{j-\lambda_i}a_i\) mit \(a_i\in R_{\lambda_i}\) und \(V_i=\nu_{\lambda_i}(a_i)\). Die Differenzen \(\ell'_a-\ell'_{a-1}\) zählen die Längen ab \(a\). Der Übergang bestimmt deshalb den neuen Typ.
+
+\prf Die Formel für \(s_a\) folgt durch Auswertung von \(v\) auf \(p^{\max(\lambda_i-a,0)}e_i\).
+Wir nehmen einen Kernindex außerhalb von \(S\) und \(q\). In \eqref{eq:graph} reduzieren wir die alte Matrix modulo \(p^a\) und erhalten \(D\) mit Kern \(K\). Multiplikation mit \(p^{j-a}\) identifiziert \(K\) mit \(H[p^a]\). Es genügt \(a\ge1\). Die neue Matrix hat die Form
+\[
+                  \begin{pmatrix}D&u\\-u^{\mathsf t}&0\end{pmatrix},
+      \qquad |u^{\mathsf t}K|=p^{s_a}.
+\]
+Die letzte Koordinate \(t\in R_a\) eines Kernvektors muss \(u^{\mathsf t}K\) annullieren. Das genügt. Denn \(\im D\) ist nach Inklusion und Gleichheit der Ordnungen der Annullator von \(K\) bezüglich des Skalarprodukts. Somit ist \(Dx=-tu\) lösbar. Für die zusätzliche Gleichung \(u^{\mathsf t}x=0\) verwenden wir die alternierende Blockzerlegung. Auf einem Nullblock oder bei verschwindender Spalte im Block nehmen wir dort \(x=0\). Auf einem Block \(p^b J_2\) schreiben wir die Spalte als \(p^c w\) mit einer Einheitskoordinate in \(w\). Die Lösbarkeit ergibt \(tp^c=p^b z\). Dann löst \(x=zJ_2 w\) beide Gleichungen auf diesem Block, denn \(J_2^2=-1\) und \(w^{\mathsf t}J_2 w=0\).
+
+Es gibt \(p^{a-s_a}\) zulässige Werte von \(t\). Über jedem bilden die Lösungen eine Nebenklasse von \(\ker(u^{\mathsf t}|_K)\) mit \(p^{\ell_a-s_a}\) Elementen. Multiplikation liefert \eqref{eq:update}.\done
+
+\hdr{Der ideale Übergang}
+Eine gleichverteilte neue Zeile auf dem umgebenden freien Modul schränkt sich gleichverteilt auf den Dual des Kerns ein. Die Einschränkung ist surjektiv, wie die Smith-Reduktion in zyklischen Koordinaten zeigt. Im idealen Übergang sind die \(V_i\) also unabhängig mit
+\begin{equation}
+                 \Prb(V_i\ge b)=p^{-b}\quad(0\le b\le\lambda_i).
+ \label{eq:digits}
+\end{equation}
+Bei \(a=1\) steigt der Rang genau dann, wenn alle \(V_i\) positiv sind. Für tatsächliche Primzahlen gilt dasselbe Kriterium. Zu vergleichen bleibt die Verteilung der \(V_i\).
+
+\snum{Mischung unabhängig von der Genauigkeit}\label{sec:mix}
+Der ideale Rangübergang vertauscht die Gesetze \(\pi_0,\pi_1\) aus \eqref{eq:pi}. Wir lassen zunächst \(C_p\) offen. Die angegebenen Gewichte sind summierbar und erfüllen für Nachbarn die detaillierte Bilanz
+\[
+  \frac{\pi_{e+1}(r+1)}{\pi_e(r)}
+      =\frac{p^{-r}}{1-p^{-r-1}}\quad(r\equiv e\bmod 2).
+\]
+Die beiden Paritätssummen stimmen überein, da jeder Übergang die Parität wechselt. Wir wählen die Konstante so, dass jede Summe eins ergibt, und bestimmen sie unten. Dies entspricht der Normierung in [4, \S2].
+
+\hdr{Hochhebung der beiden Rangverteilungen}
+Wir nehmen eine gleichverteilte alternierende Matrix über \(R_j\) und geben ihre gesamte Reduktion modulo \(p\) mit Kerndimension \(r\) vor. Ein Basiswechsel über dem Restklassenkörper trennt einen invertierbaren Block und einen Nullblock. Wir heben den Basiswechsel hoch. Die Kongruenztransformation erhält als invertierbare lineare Abbildung auf alternierenden Matrizen die Gleichverteilung der höheren Stellen. Im neuen System ist der untere Block gleichverteilt in \(p\Alt_r(R_j)\), selbst bei Vorgabe der beiden übrigen Blöcke. Die Elimination des invertierbaren Blocks subtrahiert eine feste durch \(p\) teilbare alternierende Matrix vom unteren Block. Das Schur-Komplement hat dieselbe Gleichverteilung.
+
+Das Kerngesetz hängt damit nur von \(r\) ab. Für einen Start mit diesem bedingten Gesetz genügt Größe \(r\) mit verschwindender Reduktion. Wir fügen einen gleichverteilten Rand hinzu. Auch bei Vorgabe der ganzen neuen Reduktion bleiben die höheren Stellen der vergrößerten Matrix gleichverteilt. Bedingt auf den neuen Rang modulo \(p\) besitzt der Kerntyp daher das zugehörige hochgehobene Gesetz. Der ideale Übergang vertauscht also \(\mu_{0,j},\mu_{1,j}\).
+
+\hdr{Kopplung über den Nullzustand}
+Sei \(T_m^*\) die Treffzeit von null ab Rang \(m\). Die folgende Schranke gilt auch für die spätere gewichtete Suche. Bis zum Treffer weiche die bedingte Aufstiegswahrscheinlichkeit im Schritt \(h\) um höchstens \(\e_h\) von \(p^{-r}\) ab, mit \(\sum_h\e_h\le1/64\). Bei positivem Rang sei sie höchstens \(0{,}21\). Nach dem Treffer setzen wir die Aufstiegsindikatoren gleich null. In den ersten \(m\) Versuchen sind die bedingten Wahrscheinlichkeiten durch \(p^{-(m-h+1)}+\e_h\) beschränkt, mit Summe \(<0{,}27\). Wer nach \(m+2s\) noch nicht bei null war, muss mindestens \(s+1\) Aufstiege haben. Die Markow-Ungleichung für drei hoch der Zahl der Aufstiege liefert
+\begin{equation}
+ \Prb(T>m+2s)\le
+ \frac{\exp(0{,}54)(1{,}42)^{2s}}{3^{s+1}}
+       <0{,}58\cdot0{,}68^s.
+ \label{eq:dom}
+\end{equation}
+Bei einem Indikator mit bedingtem Mittel \(b\) ist der zugehörige bedingte Faktor \(1+2b\). Unabhängigkeit ist nicht nötig.
+
+Wir koppeln zwei ideale Ketten. Eine beginnt bei einem beliebigen Typ vom Rang \(m\), die andere mit Gesetz \(\mu_{m,j}\). Für die Rangschritte verwenden wir dieselbe gleichverteilte Zufallsvariable, ziehen die Typen anschließend bedingt und halten gleiche Zustände zusammen. Ränge derselben Parität können einander nicht überholen. Sobald der größere null erreicht, stimmen die Typen überein. Nach \(m+s\) Schritten ist der Abstand zu \(\mu_{2m+s,j}\) also höchstens
+\begin{equation}
+      \pi_m\{r>\floor{s/2}\}+0{,}58\cdot0{,}68^{\floor{s/4}} .
+ \label{eq:mix}
+\end{equation}
+Für einen zweiten Anfangsrang bis \(m+\floor{s/2}\) folgt dies aus \eqref{eq:dom}. Die angegebene Ausnahmewahrscheinlichkeit ist großzügiger. Bei \(m-s\ge0\) beträgt der Abstand zum zugehörigen Paritätsgesetz mindestens \(1-\pi_{2m-s}\{r\ge s\}\), denn der Rang ist noch mindestens \(s\). Beide Schranken gelten gleichmäßig in \(j\).
+
+\hdr{Gerade Größen und Pfaffsche Determinanten}
+Die ideale Kette beginne mit dem leeren Typ. Nach \(2m\) Schritten können wir eine modulo \(p^j\) reduzierte, Haar-verteilte alternierende Matrix über \(\Z_p\) nehmen. Oberhalb der Diagonalen sind die Einträge unabhängig Haar-verteilt. In der ersten Zeile hat die kleinste Bewertung ihrer \(2m-1\) unabhängigen Einträge das Gesetz von \(G_m\) in \eqref{eq:geom}. Ein invertierbarer Wechsel auf den übrigen Koordinaten, der nur von der ersten Zeile abhängt, bringt deren Teil außerhalb der Diagonalen auf einen Erzeuger ihres Ideals gefolgt von Nullen. Die alternierende Matrix auf den übrigen Koordinaten bleibt Haar-verteilt. Die Entwicklung der Pfaffschen Determinante nach der ersten Zeile lässt einen Haar-verteilten Block der Größe \(2m-2\) übrig. Iteration ergibt
+\begin{equation}
+ \ordp\det D_{2m}\ \overset{\mathrm{Vert.}}{=}\ 2\sum_{i=1}^m G_i .
+ \label{eq:finite}
+\end{equation}
+Die Determinante steht hier vor der Reduktion. Sie ist mit Wahrscheinlichkeit \(\prod_{i=1}^m(1-p^{1-2i})\) eine Einheit. Nach \eqref{eq:mix} bei \(j=1\) bestimmt dies die Normierung in \eqref{eq:pi}. Auf jeder festen Stufe \(j\) ist die bei \(j\) abgeschnittene Determinantenbewertung nach Smith-Reduktion gleich der ebenso abgeschnittenen Kernlänge. Die unendliche Summe in \eqref{eq:geom} ist wegen der Summierbarkeit der Wahrscheinlichkeiten \(\Prb(G_i>0)\) fast sicher endlich. Der Grenzübergang liefert unter \(\mu_{0,j}\) genau \eqref{eq:geom}, eine Identität für jedes \(j\).
+
+\hdr{Gleichmäßige Konzentration auf wenigen Typen}
+Zu jedem \(\epsilon>0\) gibt es für jedes \(e,j\) eine Liste mit höchstens \(B_\epsilon\) Typen und \(\mu_{e,j}\)-Masse mindestens \(1-\epsilon\). Die Listen selbst dürfen von \(j\) abhängen, die Schranke für ihre Größe bleibt fest. Zunächst beschränken wir \(r\) mit \eqref{eq:pi}. Für jede verbleibende Größe verwenden wir eine einzige \(p\)-adische alternierende Matrix für alle Reduktionen von \(pD\). Sie hat fast sicher maximalen Rang nach \eqref{eq:finite} auf ihrem größten geraden führenden Hauptblock. Außerhalb eines Ereignisses beliebig kleiner Wahrscheinlichkeit sind sämtliche endlichen Elementarteilerexponenten beschränkt, da nur endlich viele Größen vorkommen. Die Reduktion schneidet die Exponenten bei \(j\) ab und gibt einem Nulleintrag der Smith-Diagonalen die Länge \(j\). Das ergibt die behauptete Schranke.
+
+\snum{Lokalisierung an einer zufälligen Primzahl}\label{sec:prime}
+Wir verwenden den folgenden Vergleich bedingt auf alle früheren Ziehungen. Sei \(A\) ein Vielfaches von \(\rad(pN)\), das alle verbotenen Primzahlen enthält. Sei \(\HH\subset H^1(\Q,T_j)\) eine endliche Untergruppe der Ordnung höchstens \(p^b\), unverzweigt außerhalb von \(A\). Wir setzen
+\[
+             g_j=|\GL_2(R_j)|,\qquad g_0\ge g_j p^{2b}.
+\]
+Wir brauchen Ereignisse, bei denen die Lokalisierung auf vorgegebenen Untergruppen verschwindet. Als Vergleich wählen wir ein gleichverteiltes Element von \(\Hom(\HH,R_j)\). Alle Tests bleiben bei Multiplikation mit einer gemeinsamen Einheit im Ziel unverändert.
+
+\hdr{Der Zählkörper}
+Wir verwenden [1, \S\S8--10]. Das Bild auf \(T_j\) ist voll. Sei \(K=\Q(T_j)\), sei \(U\) die obere unitrianguläre Untergruppe und \(F=K^U\), also \([F:\Q]=d_j\). Die durch Torsionswirkung und Kozyklen für zyklische Erzeuger von \(\HH\) bestimmte Erweiterung \(D/\Q\) hat Grad \(g_j|\HH|^2\) und ist außerhalb von \(A\) unverzweigt. Über \(F\) gibt es eine Surjektion
+\begin{equation}
+ \Gal(D/F)\longrightarrow \F_p\oplus\Hom(\HH,R_j),\qquad
+                   \sigma\longmapsto(\gamma,\beta).
+ \label{eq:quot}
+\end{equation}
+Die erste Koordinate ist der obere Eintrag modulo \(p\). Für einen Erzeuger \(c_i\) der Ordnung \(p^{b_i}\) verwenden wir sein nach globalem Rückzug eindeutiges Urbild in \(H^1(\Q,T_{b_i})\). Seine zweite Translationskoordinate ergibt nach Multiplikation mit \(p^{j-b_i}\) in \(R_j\) den Wert \(\beta(c_i)\).
+
+Zur Begründung der vollen Translationsuntergruppe bleiben die Klassen \(p^{b_i-1}c_i\) der Ordnung \(p\) bei Einschränkung auf \(K\) unabhängig. Dies folgt durch Inflation und Restriktion, da das zentrale Element \(-1\) mit entgegengesetzten Vorzeichen wirkt und die relevante erste Kohomologie verschwindet. Ein echtes residuales Translationsbild läge im Kern einer von null verschiedenen äquivarianten Abbildung aus einer Summe von Kopien des einfachen Moduls \(T_1\) nach \(T_1\). Ihre skalaren Koeffizienten ergäben eine Abhängigkeit. Hochheben nach Nakayama gibt das volle Bild und damit \eqref{eq:quot}. Die obere unitrianguläre Wirkung fixiert die zweiten Translationskoordinaten.
+
+\hdr{Übergang zu rationalen Primzahlen}
+An einem Primideal ersten Grades von \(F\) über \(q\nmid A\) ergibt \(\gamma\ne0\) die Zugehörigkeit \(q\in\PP_j\). Projektion auf die Frobenius-Koinvarianten zeigt dann, dass \(\beta\) bis auf eine Einheit die endliche Lokalisierung ist. Umgekehrt ist für \(q\in\PP_j\) der Frobenius zum Element von \(U\) mit oberem Eintrag 1 konjugiert. Sein Fixmodul enthält einen primitiven Vektor, seine Determinante ist 1 in \(R_j\), und eine Nichteinheit als oberer Eintrag ergäbe zu viele Fixvektoren. Alle Einheiten als obere Einträge sind zueinander konjugiert.
+
+Die Zahl der festen Nebenklassen in \(\GL_2(R_j)/U\) für diesen Frobenius beträgt
+\[
+  \frac{p^j\varphi(p^j)\cdot\varphi(p^j)}{|U|}=\varphi(p^j)^2 .
+\]
+Die beiden Faktoren im Zähler sind die Zentralisatorordnung und die Größe des Schnitts der Klasse mit \(U\). Jede solche Nebenklasse gibt ein Primideal ersten Grades mit \(\gamma\ne0\). Die Vielfachheit ist konstant. Daher ergibt die Bedingung \(\gamma\ne0\) bei der Primidealzählung für beide Gewichtungen genau das gewünschte Gesetz auf rationalen Primzahlen. Die Hilfsgruppe \(\HH\) spielt in der Ziehvorschrift keine Rolle.
+
+\snum{Zwei Schranken für ein Untergruppenereignis}\label{sec:counts}
+Für eine additive Untergruppe des Ziels von \eqref{eq:quot} sei \(M\) der Fixkörper ihres Urbilds. Wir schreiben \(d=d_j\), \(h=[M:\Q]\). Ein Primideal ersten Grades in \(F\) außerhalb von \(A\) gehört genau dann zum Ereignis, wenn es in \(M/F\) vollständig zerfällt. Die unbedingte Wahrscheinlichkeit bei Gleichverteilung beträgt \(1/[M:F]\). Nach [1, \S9] gilt
+\begin{equation}
+                      \log|\Disc M|\le h\log(A g_0).
+ \label{eq:disc}
+\end{equation}
+Denn zu jeder verzweigten rationalen Primzahl ist der lokale Exponent der Differenten höchstens \(e-1+e\,\op{ord}_q(e)\), wobei der Verzweigungsindex \(e\) den Grad \([D:\Q]\) teilt. Im Logarithmus verwendet man zunächst diesen Grad und dann seine obere Schranke \(g_0\).
+
+\hdr{Gleiche Gewichte}
+Es gelte ERH. Jedes Primideal ersten Grades von \(F\) mit Norm höchstens \(X\) außerhalb von \(A\) erhalte das Gewicht \(1/\Li(X)\), wobei \(\Li(X)=\int_2^X\dd t/\log t\). Die Masse eines Untergruppenereignisses weicht von der unbedingten Gleichverteilung um höchstens
+\begin{equation}
+     e_X\ll d\,(\log(A g_0)+\log X)\log X/\sqrt X
+       \qquad(X\ge100)
+ \label{eq:plain}
+\end{equation}
+ab. Nach Korollar 1.2 von [7] gilt für die Tschebyschow-Funktion auf Primidealen
+\[
+ |\psi_M(x)-x|\ll\sqrt x\log x
+             \big(\log|\Disc M|+h\log x\big).
+\]
+Das Entfernen höherer Potenzen und Restklassengrade kostet durch Gruppierung über rationalen Primzahlpotenzen wie in [1, \S9] höchstens \(O(h\sqrt x)\). Für die Primideale über \(A\) kommen höchstens \(h\log A\) hinzu. Partielle Summation liefert für die Anzahl der zulässigen Primideale ersten Grades in \(M\)
+\[
+             \Li(X)+O\big(h\sqrt X\,(\log(A g_0)+\log X)\big).
+\]
+Das beschränkte Anfangsintervall trägt \(O(h)\) bei. Wir dividieren durch \([M:F]\Li(X)\) und verwenden \(h/[M:F]=d\). Alle Konstanten sind absolut.
+
+\hdr{Geglättete Gewichte}
+Wieder gelte ERH und es sei \(X\ge3\). Für die explizite Suche verwenden wir bei Norm \(q<X\) das Gewicht \((X-q)\log q\) und normieren vor der Bedingung durch \(X^2/2\). Die zugehörige Fehlerschranke ist
+\begin{equation}
+             e_X=8d\{\log(A g_0)+2\}/\sqrt X .
+ \label{eq:smooth}
+\end{equation}
+Die Abschätzung aus [1, \S10] nach [8, Satz 1.1] verwendet nur die Diskriminantenschranke und vollständige Zerlegung. Daher gilt sie für alle hier auftretenden Untergruppen, auch bei mehreren gleichzeitigen Nullbedingungen.
+
+\hdr{Bedingte Wahrscheinlichkeiten}
+Für \(\gamma\ne0\) ziehen wir vom Ereignis in den \(\beta\)-Koordinaten die Untergruppe mit \(\gamma=0\) ab. Zähler und Nenner haben vor der Division jeweils Fehler höchstens \(2e_X\). Für \(1-1/p>2e_X\) ist der bedingte Fehler somit höchstens
+\begin{equation}
+                    \frac{4e_X}{1-1/p-2e_X}.
+ \label{eq:error}
+\end{equation}
+Die Abschätzungen gelten bei jeder festen Vorgeschichte, die zum angegebenen \(A\) führt.
+
+\snum{Die letzten Ziehungen}\label{sec:last}
+\subsection{Eine Menge}
+\prf Wir beweisen Satz A. Die Primzahlen werden in gleichverteilter zufälliger Reihenfolge aufgedeckt. Die folgenden Abschätzungen erlauben auch zusätzliche gesperrte Primzahlen aus einer zweiten Stichprobe. In jedem Schritt gilt
+\[
+  \log A\le \log(pN)+2k\log X,\qquad \log g_j=O(\log X).
+\]
+Für jedes feste \(b\) gehen nach \eqref{eq:range} die Schranken \eqref{eq:plain} und \eqref{eq:error} mit \(g_0=g_jp^{2b}\) gleichmäßig gegen null. Insbesondere bleiben nach solchen Ausschlüssen zulässige Primzahlen übrig. Die aktuellen modifizierten Klassen sind außerhalb von \(A\) unverzweigt.
+
+Sei \(r_t\) der Rang modulo \(p\) nach \(t\) Ziehungen. Bei positivem Rang erfordert ein Aufstieg insbesondere das Verschwinden auf einer beliebig vorab bestimmten Klasse der Ordnung \(p\). Mit \(b=1\) ist die bedingte Aufstiegswahrscheinlichkeit für große \(X\) höchstens \(1/p+o(1)\le0{,}21\). Bei null ist der nächste Rang eins. Daher gilt
+\begin{equation}
+ \Ex(2^{r_{t+1}}\mid\text{Vorgeschichte})\le0{,}815\cdot 2^{r_t}+2,\qquad
+                     \Ex 2^{r_t}\le 2^n+12 .
+ \label{eq:tight}
+\end{equation}
+Der Faktor ist \(2\cdot0{,}21+0{,}79/2\).
+
+Bei beschränktem Rang \(r\) hat die tatsächliche Verteilung des nächsten Typs gleichmäßig in der Vorgeschichte Abstand \(o(1)\) vom idealen Übergang. Dazu fixieren wir eine ganze Zahl \(a_0\ge1\) und kappen jedes \(V_i\) vorübergehend bei \(a_0\). Eine gemeinsame Bedingung \(V_i\ge w_i\) mit \(0\le w_i\le\min(a_0,\lambda_i)\) verlangt das Verschwinden auf der von \(p^{\lambda_i-w_i}e_i\) erzeugten Untergruppe. Ihre Ordnung ist \(p^{\sum_i w_i}\). Also genügt \(b=ra_0\) für alle gemeinsamen Tests. Inklusion und Exklusion vergleichen die beschränkt vielen Zellen des gekappten Vektors. Unter beiden Gesetzen ist die Wahrscheinlichkeit, dass eine Koordinate der Länge mindestens \(a_0\) die Kappung erreicht, nach der Vereinigungsabschätzung höchstens \(r(p^{-a_0}+o(1))\). Lassen wir erst \(X\) und dann \(a_0\) wachsen, folgt die Behauptung aus \eqref{eq:update}.
+
+Wir wählen \(R\) so groß, dass \((2^n+12)2^{-R}\) klein ist. Nun fixieren wir \(L>R\) und betrachten nur die letzten \(L\) Übergänge. Bis auf die angegebene Ausnahme ist der Anfangsrang höchstens \(R\), jeder Rang im Fenster also höchstens \(R+L\). Bedingt auf diese Vorgeschichte können wir über das Fenster mit Fehler \(o(1)\) an die ideale Kette koppeln. Nach \eqref{eq:mix} wird der verbleibende Abstand beliebig klein, wenn wir nach \(R\) zuerst \(L\) und dann \(X\) groß wählen. Damit ist \eqref{eq:type} bewiesen. Wir wenden \eqref{eq:read} und die Rechnungen zur Parität und zur Pfaffschen Determinante aus \S\S\ref{sec:graph} und \ref{sec:mix} an.\done
+
+\subsection{Ein Histogramm aus einem Vorrat}
+\prf Für Satz B gelten weiterhin \(k\to\infty\) und die Höhenbedingung in \eqref{eq:range}. Bei gegebenem zufälligem Vorrat ziehen wir zwei unabhängige gleichverteilte \(k\)-Teilmengen. Wir mitteln über den Vorrat. Bedingt auf die Schnittgröße bilden der gemeinsame und die beiden eigenen Teile nun ein gleichverteiltes Tripel disjunkter Mengen der vorgegebenen Größen. Die Größe \(w\) jedes eigenen Teils ist hypergeometrisch verteilt mit
+\[
+            \Ex w=\frac{k(m-k)}m,\qquad
+            \op{Var}(w)\le\Ex w .
+\]
+Also gilt \(w\to\infty\) in Wahrscheinlichkeit.
+
+Wir decken den gemeinsamen Teil auf, dann den ersten eigenen Teil und danach den zweiten, jeweils in zufälliger Reihenfolge. Die beiden Pfade beginnen ihren eigenen Abschnitt bei derselben Gruppe. Der erste eigene Teil vergrößert für die zweite Ziehungsfolge nur die Sperrliste. Bei der Verzweigung ist der Rang bis auf Wahrscheinlichkeit \((2^n+12)2^{-R_0}\) höchstens ein festes \(R_0\). Für jeden solchen Anfangsrang gilt \eqref{eq:tight} entlang jedes eigenen Abschnitts mit \(2^{R_0}+12\), im zweiten selbst bedingt auf den ersten eigenen Teil. Das Argument für die letzten \(L\) Schritte gilt ab \(w\ge L\) und erlaubt bereits die längere Sperrliste. Durch sukzessives Bedingen erhalten wir für beide Endpunkte gemeinsam Abstand \(o(1)\) von \(\mu_{n+k,j}^{\otimes 2}\).
+
+Für einen Typ \(\lambda\) sind die ersten beiden Momente seiner Histogrammmasse die Wahrscheinlichkeit eines Treffers in einer Stichprobe und die Wahrscheinlichkeit zweier Treffer in zwei Stichproben. Also geht die Varianz gleichmäßig in der Zelle gegen null. Auf den beschränkten Listen aus \S\ref{sec:mix} können wir die Fehler in Wahrscheinlichkeit summieren. Die erwartete Masse außerhalb einer solchen Liste beträgt nach Satz A höchstens \(\epsilon+o(1)\). Die Markow-Ungleichung und anschließend \(\epsilon\downarrow0\) liefern die Aussage zur Totalvariation. Der Übergang zu Bewertungen kann diesen Abstand nicht vergrößern.\done
+
+\snum{Vergleich ganzer Pfade}\label{sec:path}
+Für Satz C brauchen wir in jedem Schritt einen kleinen Fehler ohne Rangbeschränkung. Wir ordnen die Längen weiter absteigend und nehmen die natürlichen Bewertungen \(V_i\) aus \eqref{eq:digits} bis \(\lambda_i\), ohne zusätzliche Kappung. Wir setzen
+\[
+           m_i=\min_{1\le l\le i}V_l .
+\]
+Ersetzen wir \(V_i\) in \eqref{eq:update} durch \(m_i\), bleibt jedes \(s_a\) unverändert. Ein früherer Index, der \(m_i\) annimmt, hat mindestens dieselbe Länge und liefert bereits einen mindestens ebenso großen Term.
+
+Der positive Teil \(m_1,\ldots,m_u\) der Liste ist eine Partition von \(w=\sum_i m_i\). Für den gegebenen Typ bestimmt sie genau ein, möglicherweise leeres, Ereignis. Wir fordern \(V_i\ge m_i\) für \(i\le u\), mit Gleichheit beim ersten positiven Eintrag und bei jedem strikten Abfall unter positiven Einträgen. Falls \(u<r\), verlangen wir außerdem \(V_{u+1}=0\). Die leere Liste ist zulässig. Unter dem idealen Gesetz beträgt die Wahrscheinlichkeit dieses Ereignisses höchstens \(p^{-w}\).
+
+Die verschiedenen positiven Rekordwerte haben Summe höchstens \(w\), ihre Anzahl ist also höchstens \(\floor{\sqrt{2w}}\). Jede Gleichheit entwickeln wir durch Abzug des Ereignisses mit um eins erhöhter Schwelle. Wir benötigen höchstens \(2^{1+\floor{\sqrt{2w}}}\) Untergruppenereignisse mit Exponentenschranke
+\[
+                     b\le w+1+\floor{\sqrt{2w}} .
+\]
+Dies folgt aus den gemeinsamen Tests in \S\ref{sec:last}. Schwellen oberhalb der Länge liefern leere Ereignisse.
+
+\hdr{Anzahl der Vergleiche}
+Für \(w\ge1\) ist die Partitionszahl höchstens \(\exp(3\sqrt w)\). Für \(z=1/\sqrt w\) hat \(\prod_{h\ge1}(1-\ee^{-zh})^{-1}\) nämlich den Logarithmus \(\sum_{l\ge1}1/(l(\ee^{zl}-1))\le2/z\), und das Herauslesen eines Koeffizienten kostet höchstens den Faktor \(\ee^{zw}\).
+
+Bei \(0<\tau\le1/8\) wählen wir die kleinste ganze Zahl \(B\ge16\) mit \(4\cdot5^{-B/2}\le\tau\) und setzen
+\begin{equation}
+ L_B=2(B+1)2^{5\ceil{\sqrt B}+\floor{\sqrt{2B}}},\qquad
+ b_B=B+1+\floor{\sqrt{2B}} .
+ \label{eq:budget}
+\end{equation}
+Die ideale Masse oberhalb von \(B\) beträgt höchstens \(\sum_{w>B}5^{-w/2}\le\tau/2\), denn dort gilt \(3\sqrt w\le w(\log 5)/2\). Bis \(B\) gibt es mit Vielfachheiten höchstens \(L_B\) Untergruppenvergleiche, alle mit \(b\le b_B\). Beträgt jeder bedingte Fehler höchstens \(\tau/(2L_B)\), so hat der nächste Typ Abstand höchstens \(\tau\) vom idealen Gesetz. Die Totalvariation ist nämlich die Summe der positiven Fehlbeträge gegenüber den idealen Massen. Wir rechnen die ideale Restmasse vollständig an und beschränken die übrigen Fehlbeträge durch die Summe der Vergleichsfehler.
+
+\hdr{Gleichverteilte Ziehungen}
+Unter \eqref{eq:pathrange} setzen wir für große \(X\) den Wert \(\tau=1/(k\log X)\). Dann sind \(b_B=O(\log X)\), \(L_B=X^{o(1)}\) und \(\log(g_jp^{2b_B})=O(\log X)\). Gleichung~\eqref{eq:error} mit \eqref{eq:plain} liefert \(O(d_j k\log^2 X/\sqrt X)=O(X^{-c}/k)\), gleichmäßig klein genug für jede Vorgeschichte. Die schrittweise Kopplung bis zur ersten Abweichung kostet höchstens \(k\tau=1/\log X\). Damit ist die erste Aussage von Satz C bewiesen.
+
+\snum{Eine Folge mit expliziten Schranken}\label{sec:cut}
+Für ganze \(A_0,g_0,D_0,H\ge1\) setzen wir
+\begin{align}
+ R_0&=\floor{\log_2(A_0g_0)}+3,\qquad
+ C=2D_0(R_0+2H),\qquad l=\ceil{\log_2 C},\notag\\
+ X&=\XX(A_0,g_0,D_0,H)=\big[D_0(R_0+4Hl)\big]^2 .
+ \label{eq:cut}
+\end{align}
+Hier enthält \(A_0\) alle Primteiler von \(pN\). Sei \(A\) das Produkt von \(A_0\) mit höchstens \(H\) zuvor ausgeschlossenen Primzahlen unter \(X\). Dann gilt
+\[
+  \sqrt X\le Cl\le C^2,\quad
+  \log X\le4\log C\le4l,\quad
+  \log(Ag_0)+2\le R_0+H\log X\le\sqrt X/D_0.
+\]
+Somit ergibt \eqref{eq:smooth} die Schranke \(e_X\le8d_j/D_0\).
+
+Wir ziehen \(q\in\PP_j\), \(q\nmid A\), \(q<X\) mit Gewicht \((X-q)\log q\). Die folgenden Schranken sichern durch \eqref{eq:error} und die dortige Nennerabschätzung positives Gesamtgewicht. Die Regel benötigt nur Tests an \(E\) über endlichen Körpern und berechenbare reelle Gewichte. Mit gleichverteilten unabhängigen Zufallsbits und immer feineren Schranken für die Intervallgrenzen wählen wir fast sicher ein Intervall der kumulierten Gewichte aus. Die Auswahl der Primzahl benötigt weder Lokalisierungen noch Modulsymbole.
+
+\hdr{Der unendliche Pfad in Satz C}
+Wir fixieren \(j\) und das vorgegebene \(\delta\). Im Schritt \(h\ge1\) setzen wir
+\begin{equation}
+ f_h=h(1+\ceil{\log_2 h})^2,\qquad
+          \tau_h=\delta/(2f_h).
+ \label{eq:steps}
+\end{equation}
+Gruppieren nach \(\ceil{\log_2 h}\) ergibt \(\sum 1/f_h\le\sum_{v\ge1}1/v^2<2\). Wir verwenden \(B\) aus \eqref{eq:budget} für \(\tau_h\) und wählen \eqref{eq:cut} mit
+\[
+ A_0=\rad(pN),\qquad g_0=g_jp^{2b_B},\qquad
+ D_0=\ceil{256d_j L_B/\tau_h},\qquad H=h .
+\]
+Die Schranken sind monoton wachsend. Wir dürfen daher alle früheren Ziehungen ausschließen. Nun ist \(e_X\le\tau_h/(32L_B)\), und \eqref{eq:error} bleibt unter \(\tau_h/(2L_B)\). Nach \S\ref{sec:path} können wir in diesem Schritt mit Fehler höchstens \(\tau_h\) koppeln. Die Wahrscheinlichkeit irgendeiner Abweichung auf dem unendlichen Pfad ist durch die Summe dieser Fehler beschränkt, also durch \(\delta\).
+
+\hdr{Schließliche Übereinstimmung}
+Die Schranke mit festem \(\delta\) allein liefert noch keine fast sichere Häufigkeit. Wir nehmen eine zweite ideale Kette mit Anfangsgesetz \(\mu_{n,j}\), stationär unter der Verschiebung um zwei Schritte. In jedem Schritt erzeugen wir einen idealen Übergang vom aktuellen tatsächlichen Typ und einen weiteren von dieser zweiten Kette aus. Wir koppeln ihre Ränge durch eine gemeinsame frische gleichverteilte Zufallsvariable und halten gleiche Typen wie in \S\ref{sec:mix} zusammen. Den tatsächlichen Übergang ziehen wir nun durch maximale Kopplung mit dem ersten idealen Übergang, bedingt auf dessen erzeugten Wert. Die Primzahl ziehen wir bedingt auf den tatsächlichen Übergang. Dieses Verfahren erhält alle benötigten Verteilungen. Wegen der Summierbarkeit weichen fast sicher nur endlich viele tatsächliche Übergänge von ihren idealen Vorschlägen ab.
+
+Für jede feste Anfangszeit und jeden Anfangsrang erreicht die anschließende ideale Rangrekursion mit diesen Zufallsvariablen nach \eqref{eq:dom} fast sicher null. Dies gilt gleichzeitig für alle abzählbar vielen Startmöglichkeiten. Nach der letzten Abweichung erreicht also der größere Rang irgendwann null. Dann sind beide Typen leer und stimmen von dort an überein.
+
+Für die zweite Kette sind die aufeinanderfolgenden Ausflüge vom leeren Typ unabhängig und identisch verteilt. Ihre mittlere Länge ist endlich nach \eqref{eq:dom}, angewandt nach dem ersten Schritt zum Rang eins. Nach dem starken Gesetz ist die Einheitshäufigkeit daher fast sicher konstant, auch nach einer anfänglichen Wartezeit. Die Erwartungswerte der Indikatoren wechseln zwischen \(C_p\) und null. Beschränkte Konvergenz für die empirischen Mittel identifiziert den Grenzwert mit dem Grenzwert der erwarteten Mittel. Die Häufigkeit ist \(C_p/2\) und überträgt sich durch die schließliche Übereinstimmung auf den tatsächlichen Prozess. Das beendet den Beweis von Satz C.\done
+
+\snum{Stopp bei der ersten Einheit}\label{sec:first}
+Wir verwenden \eqref{eq:steps}, prüfen die leere Menge und stoppen sofort bei einer Einheit. Vor Schritt \(h\) einer laufenden Suche sei \(K_h\) die kleinste ganze Zahl mit \(p^{K_h}\ge4 f_h/\delta\). Für die nächste gewichtete Ziehung verwenden wir \eqref{eq:cut} mit
+\begin{equation}
+ A_0=\rad(pN),\quad g_0=g_jp^{2K_h},\quad
+ D_0=\ceil{256d_j f_h/\delta},\quad H=h .
+ \label{eq:small}
+\end{equation}
+Wir fügen die Primzahl hinzu und prüfen die vergrößerte Menge. Die Schranken erfassen wieder alle früheren Ziehungen. Weder der aktuelle Rang noch \(n\) geht in die Regel ein.
+
+\hdr{Vergleich bis zur Absorption}
+Bei positivem Rang \(r\le K_h\) wenden wir \eqref{eq:error} mit \(b=r\) auf das Verschwinden der Lokalisierung auf der gesamten Gruppe \(S_1(S)\) an. Wegen \(e_X\le\delta/(32f_h)\) weicht die Aufstiegswahrscheinlichkeit von \(p^{-r}\) um höchstens \(\delta/(4f_h)\) ab. Für \(r>K_h\) prüfen wir das Verschwinden auf einem Unterraum der Dimension \(K_h\). Beide Aufstiegswahrscheinlichkeiten liegen dann in
+\[
+           [0,p^{-K_h}+\delta/(4f_h)]\subset[0,\tau_h].
+\]
+Die Abweichung ist stets höchstens \(\tau_h\). Diese Tests dienen nur der Abschätzung.
+
+Die Kopplung der beiden Rangpfade bis zur ersten Abweichung beweist die Abstandsschranke für die Stoppzeiten in Satz D. Der frühestmögliche Treffer liegt bei \(n\) mit ausschließlich absteigenden Schritten. Dies liefert das angegebene Produkt für den idealen Prozess. Die Parität ist erzwungen. Wegen \(1/p+\tau_h\le0{,}21\) beweist \eqref{eq:dom} die Schranke \eqref{eq:tail} und den fast sicheren Abbruch für jedes zulässige \(\delta\).
+
+\hdr{Der Erwartungswert}
+Für \(r\ge1\) setzen wir
+\begin{equation}
+ d'_r=1+2\sum_{k\ge r}\prod_{a=r}^k\frac1{p^a-1},\qquad
+                 V(r)=\sum_{i=1}^r d'_i,\quad V(0)=0 .
+ \label{eq:potential}
+\end{equation}
+Es gilt \((1-p^{-r})d'_r-p^{-r}d'_{r+1}=1\). Jeder Faktor nach dem ersten im Produkt ist höchstens \(1/24\), also
+\[
+ d'_r-1\le\frac{48}{23(p^r-1)},\qquad
+ 0\le V(n)-n\le\frac{48}{23}\left(\frac14+
+                   \frac{25}{24}\sum_{r\ge2}5^{-r}\right)<0{,}631 .
+\]
+Insbesondere ist \(d'_r+d'_{r+1}<4\). In jedem aktiven Schritt weicht die bedingte mittlere Abnahme von \(V\) um höchstens \(4\tau_h\) von eins ab. Wir summieren bis zu einer beschränkten Zeit und halten die Kette bei null an. Das verbleibende erwartete Potential geht nach \eqref{eq:tail} und der Rangschranke \(n+h\) gegen null. Folglich gilt
+\begin{equation}
+ \Ex T^*=V(n),\qquad |\Ex T-V(n)|\le4\delta .
+ \label{eq:mean}
+\end{equation}
+Für \(\delta=1/256\) folgt \eqref{eq:time}. Das Verfahren verwendet bis hierher genau \(T+1\) Tests, einschließlich des Tests der leeren Menge bei \(n=0\).
+
+\snum{Das genaue Wartegesetz im idealen Modell}\label{sec:renewal}
+In diesem Abschnitt schreiben wir \(u=1/p\), \(a_s=\prod_{i=1}^s(1-u^{2i-1})\) und
+\begin{equation}
+ U_n(z)=\sum_{s\ge0}a_s\prod_{i=1}^n(1-u^{2s+i})\,z^s .
+ \label{eq:visits}
+\end{equation}
+Wir starten die ideale Rangkette bei \(n\) und setzen \(Y_n=(T^*-n)/2\). Dann gilt als Identität formaler Potenzreihen
+\begin{equation}
+                 \Ex z^{Y_n}=U_n(z)/U_0(z).
+ \label{eq:renew}
+\end{equation}
+
+\prf Wir beginnen mit der alternierenden Nullmatrix der Größe \(n\) über \(\F_p\). Ihre Nullität hat bei gleichverteilter Randerweiterung den verlangten Übergang. Nach \(n+2s\) Erweiterungen muss der rechte obere Block der Größe \(n\) mal \(n+2s\) vollen Zeilenrang haben, damit die ganze Matrix invertierbar sein kann. Die Wahrscheinlichkeit ist bei sukzessiver Wahl unabhängiger Zeilen das Produkt über \(i\) in \eqref{eq:visits}. Bei vollem Rang wechseln wir die Basis der neuen Koordinaten so, dass dieser Block \([1_n\ 0]\) wird, mit Einheitsmatrix \(1_n\). Der Block auf den neuen Koordinaten bleibt gleichverteilt alternierend. Die ganze Matrix ist nun genau dann invertierbar, wenn ihr letzter \(2s\)-Hauptblock invertierbar ist. Dies sieht man durch Lösen der ersten und dann der nächsten \(n\) Gleichungen. Die Wahrscheinlichkeit dafür ist nach \eqref{eq:finite} gleich \(a_s\). Somit erfasst \eqref{eq:visits} alle Besuche bei null. Erneuerung beim ersten Besuch liefert \eqref{eq:renew}, auch für \(n=0\).\done
+
+\hdr{Grenzverteilung der Zusatzschritte}
+Nach der starken Markow-Eigenschaft hat \(Y_n\) die Verteilung einer Summe unabhängiger nichtnegativer ganzer Zufallsgrößen, je einer für den Übergang von \(i\) nach \(i-1\), \(1\le i\le n\). Jede Größe ist die halbe Durchgangszeit minus ein Halb. Auf einem gemeinsamen Raum wachsen diese Summen gegen eine nach \eqref{eq:mean} fast sicher endliche Größe \(Y\). Insbesondere gilt
+\[
+  \sup_n\Prb(Y_n\ge s)=\Prb(Y\ge s),\qquad
+             2\Ex Y=\sum_{r\ge1}(d'_r-1).
+\]
+Wir schreiben \((a;b)_m=\prod_{i=0}^{m-1}(1-ab^i)\), durch Grenzübergang auch für \(m=\infty\). Für \(|z|<1\) und \(0<b<1\) gilt
+\[
+          \frac1{(z;b)_\infty}=\sum_{k\ge0}\frac{z^k}{(b;b)_k}.
+\]
+Multiplikation mit \(1-z\) liefert die Koeffizientenrekursion beim konstanten Term eins. Wegen \(a_s\prod_{i>2s}(1-u^i)=(u;u)_\infty/(u^2;u^2)_s\) und \(a_s=C_p/(u^{2s+1};u^2)_\infty\) erhalten wir
+\begin{align}
+ U_\infty(z)&=\lim_{n\to\infty}U_n(z)
+              =\frac{(u;u)_\infty}{(z;u^2)_\infty},\notag\\
+ U_0(z)&=C_p\sum_{k\ge0}
+       \frac{u^k}{(u^2;u^2)_k(1-zu^{2k})} .
+ \label{eq:mero}
+\end{align}
+Grenzübergang und Vertauschung der Summen folgen hier aus absoluter Konvergenz. Der Quotient \(U_\infty/U_0\) ist nahe null die erzeugende Funktion von \(Y\).
+
+\hdr{Scharfes Abklingen}
+Beide Ausdrücke in \eqref{eq:mero} setzen sich meromorph mit einfachen Polen bei \(p^{2k}\), \(k\ge0\), fort, da sie abseits der Pole lokal gleichmäßig konvergieren. Für nichtreelles \(z\) hat der Imaginärteil von \(U_0\) dasselbe Vorzeichen wie der von \(z\). Auf der reellen Achse ist die Funktion unterhalb von eins positiv, ihre Ableitung ist abseits der Pole positiv. Zwischen aufeinanderfolgenden Polen läuft sie von \(-\infty\) nach \(+\infty\). In jeder Lücke liegt also genau eine einfache Nullstelle, weitere gibt es nicht. Die erste sei \(\rho\in(1,p^2)\).
+
+Die gemeinsamen Pole sind im Quotienten hebbar. Für \(R=(\rho+p^2)/2\) ergibt die Cauchy-Abschätzung auf \(|z|=R\) nach Abzug des ersten Hauptteils
+\begin{align}
+ \Prb(Y=s)&=-\frac{U_\infty(\rho)}{\rho U'_0(\rho)}
+                    \rho^{-s}+O_p(R^{-s}),\notag\\
+ \sup_n\Prb(Y_n\ge s)&=-\frac{U_\infty(\rho)}{(\rho-1) U'_0(\rho)}
+                    \rho^{-s}+O_p(R^{-s}).
+ \label{eq:sharp}
+\end{align}
+Beide führenden Konstanten sind positiv, denn \(U_\infty(\rho)<0\). Diese scharfe Asymptotik gilt für den idealen Prozess. Der arithmetische Vergleich bei festem \(\delta\) ist additiv und muss so kleine Wahrscheinlichkeiten nicht auflösen.
+
+\nopagebreak[4]\section{Zählung aller Abfragen}\label{sec:recover}
+Wir schließen den Beweis von Satz D ab. Eine Abfrage liefert einen Einheitswert von \(\Delta_j\) oder meldet eine Nichteinheit. Fehlversuche zählen mit. Bei erneut verwendeten Primzahlen bleiben die Primitivwurzeln fest.
+
+\hdr{Verkleinerung des ersten Kernindexes}
+An einem aktuellen Kernindex \(I\) versuchen wir jeweils zwei Indizes \(i,l\) zu streichen. Ergibt sich wieder ein Kernindex, behalten wir die Streichung bei und beginnen von vorn. Wir stoppen, wenn kein Paar mehr funktioniert. Nach \eqref{eq:graph} am aktuellen Kernindex gelingt die Streichung genau für einen Einheitseintrag \(M_{il}\). Am Ende ist also \(M_I\equiv0\bmod p\) und die Nullität ergibt \(n=|I|\). Das gilt in jeder Reihenfolge. Zum abschließenden Nachweis gehören die negativen Tests.
+
+Es gibt \(J=(T-n)/2\) Streichungen. Die Kosten sind höchstens \((J+1)T^2\) und haben Erwartungswert \(O((n+1)^2)\), denn \(T=n+2J\) und \eqref{eq:tail} beschränkt die ersten drei Momente von \(J\) durch absolute Konstanten. Bei \(n\le1\) verschwindet der alternierende Block sogar über \(R_j\), also ist \(S_j=R_j^n\).
+
+\needspace{9\baselineskip}\hdr{Daten an einem minimalen Kernindex}
+Sei \(n\ge2\). Wir schreiben \(B=M_I\), \(m_{ix}=M_{ix}\), \(H_{xy}=M_{xy}\) für \(i\in I\), \(x,y\notin I\). Zwei neue Primzahlen \(x,y\) überdecken \(i,l\), wenn jeder der vier Einzelwechsel von einem der Indizes \(i,l\) zu einem der Indizes \(x,y\) sowie der Doppelwechsel Einheiten liefern. Nach [1, \S\S10--11] sind dann und nur dann die vier Einträge und ihre Zweierdeterminante Einheiten. Seien \(U_{ix},U_{il,xy}\) die Werte der Einzel- und Doppelwechsel geteilt durch \(\Delta_j(I)\). Dann gilt
+\begin{align}
+ A'&=\frac{U_{iy}U_{lx}}{U_{ix}U_{ly}}=\tau^2,&
+ F'&=\frac{U_{il,xy}}{U_{ix}U_{ly}}=(1-\tau-\eta)^2,\notag\\
+ \tau&=\frac{m_{iy}m_{lx}}{m_{ix}m_{ly}},&
+ \eta&=\frac{B_{il}H_{xy}}{m_{ix}m_{ly}}\in pR_j .
+ \label{eq:sign}
+\end{align}
+Die Identität für Einheitsreste benutzt über die Bewertungsaussage \eqref{eq:read} hinaus die Determinantenformel aus [1, \S6]. Die Kongruenz \(\tau\equiv(1+A'-F')/2\bmod p\) bestimmt die eindeutige Hebung der ersten Quadratwurzel. Die zweite Quadratwurzel heben wir ausgehend von \(1-\tau\bmod p\). Das ergibt \(\eta\). Der Zusatztest an \(I\cup\{x,y\}\) ist genau dann positiv, wenn \(H_{xy}\) eine Einheit ist. Unter dieser Bedingung gilt \(\nu_j(\eta)=\nu_j(B_{il})\).
+
+\hdr{Zwei Durchgänge}
+Sei \(K=\binom n2\) und \(L\) die kleinste ganze Zahl mit \(4K(39/40)^L\le1\). Wir verwenden \eqref{eq:cut} und die bisherigen Gewichte, nun mit
+\[
+ A_0=\rad(pN m_I),\qquad g_0=g_jp^{10},\qquad
+                   D_0=32768d_j,\qquad H=4L.
+\]
+Über beide beibehaltenen Durchgänge hinweg verwenden wir lauter verschiedene Primzahlen. Die Überdeckungsabschätzung aus [1, \S10] gilt unverändert, denn \eqref{eq:smooth} liefert \(e_X\le1/4096\). Für ein oder zwei Zielpaare, auch mit gemeinsamem Index, überdeckt jeder Versuch mit zwei aufeinanderfolgenden Primzahlen die Ziele und besteht den Zusatztest mit bedingter Wahrscheinlichkeit mindestens \(1/40\). Dies gilt gleichmäßig in der Vorgeschichte vor dem Versuch. Die Ziehverteilung ist unabhängig von den Zielen.
+
+Im ersten Durchgang mit höchstens \(L\) Versuchen prüfen wir nur noch offene Ziele und fordern den Zusatztest. Mit einem Erfolg pro Ziel kennen wir alle Bewertungen von \(B\). Ist ihr Minimum \(j\), sind wir fertig. Sonst wählen wir ein Pivotpaar \(a,b_*\), das das Minimum \(s\) annimmt. Vor dem zweiten Durchgang markieren wir wieder alle \(K\) Ziele als offen, einschließlich Pivot und aller Einträge der Bewertung \(j\). Für jede Anfrage behalten wir einen Zeugen, der Ziel und Pivot gemeinsam überdeckt und den Zusatztest besteht.
+
+Jeder Durchgang scheitert nach der Vereinigungsabschätzung mit Wahrscheinlichkeit höchstens \(K(39/40)^L\le1/4\). Bei Misserfolg verwerfen wir nur diesen Durchgang und wiederholen ihn mit frischem Zufall und der ursprünglichen Sperrliste. Primzahlen verworfener Durchgänge dürfen wiederkehren. Pro Ziel ist die erwartete Zahl aktiver Versuche in einem Anlauf höchstens \(\sum_{t\ge0}(39/40)^t=40\), jeder kostet höchstens elf Abfragen. Durch Bedingen bei jedem Start sind die erwarteten Kosten einschließlich Wiederholungen \(O(K)\) pro Durchgang. \(L\) begrenzt die Versuchszahl eines Anlaufs und wird nicht jedem Ziel als Kosten zugerechnet.
+
+\hdr{Verbindung der erfolgreichen Versuche}
+Der Vollständigkeit halber normieren wir \(m_{ax}=1\) auf den als Zeugen verwendeten Spalten des beibehaltenen zweiten Durchgangs. Für \(i\ne a\) liefert der Zeuge für \(a,i\) zwei Referenzen \(h,h'\) mit unterschiedlichen Einheitsresten modulo \(p\) in Zeile \(i\). Wir normieren \(m_{ih}=1\) durch gleichzeitige Skalierung von Zeile und Spalte \(i\). Dann gilt \(\tau_{ai,xh}=m_{ix}/m_{ih}\) bei Überdeckung. Zunächst lesen wir \(m_{ih'}\), dann vergleichen wir jede weitere Einheit mit einer Referenz mit anderem Rest und versuchen nötigenfalls beide. Höchstens \(2nL\) Einzel- und \(4nL\) Doppelabfragen einschließlich Fehlversuchen genügen.
+
+Bei einem gemeinsamen Zeugen multiplizieren wir die beiden \(\eta\) aus \eqref{eq:sign} mit ihren jeweiligen Nennern. Wir erhalten \(B_{il}H_{xy}\) und \(B_{a b_*}H_{xy}=p^s v\). Wir teilen den ersten Wert durch irgendeine Einheit \(v\), die die zweite Gleichung löst. Die Unbestimmtheit der Hebung aus der Restklasse modulo \(p^{j-s}\) verschwindet wegen \(B_{il}\in p^sR_j\). Schreiben wir \(B_{a b_*}=p^s c\) mit einer festen Einheit \(c\), ist das Ergebnis stets \(B_{il}/c\). Somit erhalten wir wie in [1, \S12] den Kern und damit \(S_j\) bis auf Isomorphie.
+
+Wegen \(nL=O(n^2)\) erhalten wir zusammen mit den ersten \(T+1\) Tests und den Streichungen die erwartete Schranke. Nach den Streichungen ist \(n+2\) der einzige Grad über \(n\). Jedes akzeptierte Ergebnis folgt aus exakten Identitäten. ERH diente den Garantien für die Stichprobe.\done
+
+\snum{Was eine endliche Rechnung entscheidet}\label{sec:scope}
+Sei \(S_\infty=\Sel_{p^\infty}(E/\Q)\) die volle klassische Selmergruppe und \(c\) ihr \(\Z_p\)-Korang. Mit \(m_j\) bezeichnen wir hier die Anzahl der Längen gleich \(j\) in \(S_j\). Für jede nichtnegative ganze Zahl \(b\) gilt
+\begin{equation}
+ c\le b\quad\Longleftrightarrow\quad
+                 m_j\le b\ \text{für ein } j\ge1 .
+ \label{eq:corank}
+\end{equation}
+
+\prf Durch Rückzug gilt \(S_j=S_\infty[p^j]\). Dazu kann man den direkten Limes der Einbettungen aus \S\ref{sec:graph} bei klassischen Bedingungen nehmen. Die Kummerfolgen identifizieren diesen Limes mit der vollen Gruppe, denn die Punktterme gehen in \(E(\Q)\otimes\Q_p/\Z_p\) über und die Quotiententerme schöpfen \(\Sha(E/\Q)[p^\infty]\) aus. Das kompakte Pro-\(p\)-Dual ist über \(\Z_p\) endlich erzeugt, da seine Reduktion Dimension \(n\) hat. Hebungen einer Basis erzeugen nämlich einen abgeschlossenen Untermodul, dessen Quotient mit seinem eigenen \(p\)-Vielfachen übereinstimmt. Jeder endliche \(p\)-Gruppenquotient dieses Quotienten verschwindet daher. Nach dem Struktursatz gilt
+\[
+ S_\infty\simeq(\Q_p/\Z_p)^c\oplus\bigoplus_i R_{a_i},
+ \qquad m_j=c+\#\{i:a_i\ge j\}
+\]
+mit endlich vielen \(a_i\). Das beweist \eqref{eq:corank}. Alle Längen unterhalb von \(j\) haben gerade Vielfachheit, also gilt \(m_j\equiv n\bmod 2\) und \(c\equiv n\bmod 2\).\done
+
+\hdr{Niedriger Korang}
+Wir führen Satz D bei \(j=1,2,4,8,\ldots\) aus und stoppen bei \(m_j\le1\). Unter ERH endet das Verfahren fast sicher genau im Fall \(c\le1\), und dann gilt nach Parität \(c=m_j\). Sei \(a=\max(\{0\}\cup\{a_i\})\). Im Fall des Abbruchs genügen höchstens \(1+\ceil{\log_2(a+1)}\) Stufen, die erwartete Abfragezahl beträgt also
+\[
+              O\big((n+1)^2(1+\log(a+1))\big).
+\]
+Eine endliche negative Entscheidung durch dieses Verfahren wird nicht behauptet.
+
+Unter Verwendung des externen Satzes [10, Theorem 1.1] ergibt ein erfolgreicher Stopp algebraischen und analytischen Rang \(c\), endliche \(\Sha(E/\Q)\) und die exakte Birch--Swinnerton-Dyer-Formel in der Normierung aus [10]. Das endliche Zertifikat weist die Korangvoraussetzung dieses Satzes nach. Sein Korangbereich bleibt unverändert.
+
+\hdr{Bekannte Punkte}
+In beliebigem Rang beweisen \(b\) unabhängige rationale Punkte und \(m_j\le b\) den Rang \(b\) und die Endlichkeit von \(\Sha(E/\Q)[p^\infty]\). Ein Rang \(r\ge b\) liefert nach Kummerfolge und Selbstinjektivität von \(R_j\) einen direkten Summanden \(R_j^r\). Also ist \(r=b=m_j\). Wir streichen diese Summanden und erhalten \(\Sha[p^j]\). Ein Element der Ordnung \(p^j\) bleibt nicht übrig, daher liegt die volle \(p\)-primäre Gruppe vor. Dieses Argument liefert im höheren Rang keinen führenden Koeffizienten.
+
+\snum{Eine Kurve mit zwei unabhängigen Punkten}\label{sec:curve}
+Wir betrachten \(2724\mathrm a1\) in der Notation von Cremona mit \(p=5\),
+\[
+ E:\ y^2=x^3-x^2-149x+753,\qquad P=(-13,18),\quad Q=(7,-2).
+\]
+Wir verwenden die Ausgangsrechnungen aus [1, \S\S17--20], wo die Kurve wegen des geringen Rechenaufwands gewählt wurde. Die Diskriminante ist \(-2^8 3^2 227\). Bei \(2,3,227\) sind die Reduktionstypen \(\mathrm{IV}^*,\mathrm I_2,\mathrm I_1\), die Tamagawa-Faktoren \(3,2,1\). Die Spur bei 5 ist \(-2\). Bei 7 ist die Spur \(-5\), die Frobeniusdiskriminante ist kein Quadrat modulo 5. Bei \(251\) liegt modulo 5 eine nichttriviale Transvektion vor, denn die Gruppe hat Ordnung 250 und zyklischen 5-Primärteil. Nach dem Test bei 7 ist die Wirkung irreduzibel. Es gibt also eine konjugierte Transvektion mit anderer Fixgerade. Ihre Potenzen liefern in der Basis dieser Geraden beide elementaren Untergruppen. Mit der surjektiven zyklotomischen Determinante folgt das volle Bild.
+
+Bei \(251,601\) sind die Punktzeilen modulo 5 in den Koordinaten von [1] gleich \((0,2),(3,0)\). Der Paarwert dort ist bis auf eine Einheit \(18\) modulo 25. Die unabhängigen Punktklassen ergeben \(n\ge2\), der Kernindex ergibt \(n\le2\). Insbesondere ist der Rang zwei und \(\Sha[5^\infty]=0\). Für alle \(j\) ist die klassische Gruppe \(R_j^2\) mit Basis \(P,Q\), denn ihre Punktklassen erzeugen modulo 5.
+
+\hdr{Eine Primzahl}
+Für \(q\in\PP_j\) sei \(u_q=\#E(\F_q)\). Multiplikation mit \(u_q/5^j\) identifiziert \(E(\F_q)/5^j E(\F_q)\) mit der zyklischen Untergruppe der Ordnung \(5^j\). Sie tötet den zu 5 teilerfremden Teil und liefert auf dem zyklischen 5-Teil den angegebenen Isomorphismus. Die beiden multiplizierten Reduktionen liefern daher bis auf eine gemeinsame Einheit die Lokalisierungszeile \(v_q\). Ist \(d\) die kleinere der beiden abgeschnittenen Bewertungen, gilt \(s_a=\max(a-d,0)\). Formel~\eqref{eq:update} ergibt den Typ
+\[
+                        (j,d,d)
+\]
+unter Weglassen der Nulllängen. Für \(j=2\) finden wir
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(q\)&\(u_q\)&\(v_q\)&\(\op{Typ} S_2(\{q\})\)\\
+\midrule
+\(251\)&\(250\)&\((15,1)\)&\((2)\)\\
+\(1\,801\)&\(1\,800\)&\((5,15)\)&\((2,1,1)\)\\
+\(16\,932\,701\)&\(16\,933\,400\)&\((0,0)\)&\((2,2,2)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Alle drei Einzelwerte von \(\Delta_2\) sind null. Die Einträge sind bis auf gemeinsame Skalierung mit einer Einheit innerhalb der jeweiligen Zeile bestimmt. Andere Erzeuger in [1] ändern daher nichts.
+
+\hdr{Eine quadratische Matrix aus Lokalisierungszeilen}
+Allgemeiner gelte \(S_j\simeq R_j^n\) und \(S\) bestehe aus \(n\) Primzahlen aus \(\PP_j\). Sei \(D_S\) die Matrix der endlichen Lokalisierungen in einer Basis. Für jede solche Menge gilt
+\begin{equation}
+           \nu_j(\Delta_j(S))=\min\{j,2\nu_j(\det D_S)\}.
+ \label{eq:rows}
+\end{equation}
+Wir wählen einen zu \(S\) disjunkten minimalen Kernindex \(I\). Nach \eqref{eq:graph} hat der Kern von \(M_I\) Ordnung \(p^{jn}\), also ist \(M_I=0\). Die Hebungen \(L_i\), \(i\in I\), bilden eine Basis von \(S_j\). In dieser Basis und den gewählten lokalen Koordinaten hat der durch \(I\cup S\) indizierte Block die Form
+\[
+                   \begin{pmatrix}0&-D_S^{\mathsf t}\\ D_S&H\end{pmatrix}.
+\]
+Seine Determinante ist unabhängig von \(H\) gleich \((\det D_S)^2\). Damit folgt \eqref{eq:rows} aus Smith-Reduktion und \eqref{eq:read}. Bei \(n=2\) und mindestens einer primitiven Zeile spaltet sich ein invertierbarer alternierender Block ab. Der Eintrag des verbleibenden Blocks ist bis auf eine Einheit die ursprüngliche Pfaffsche Determinante, also \(\det D_S\). Der Typ ist somit \((e,e)\) mit \(e=\nu_j(\det D_S)\), unter Weglassen der Nullen. Bei zwei nicht primitiven Zeilen ziehen wir diesen Schluss aus der Determinante allein nicht.
+
+\hdr{Vergleich bei festem Grad}
+Bei festem \(j\) in diesem freien Fall konvergiert für \(X\to\infty\) das Bewertungsgesetz für eine gleichverteilte \(n\)-Menge gegen die Verteilung von
+\[
+       \min\Big(j,\,2\sum_{d=1}^n Z_d\Big),\qquad
+       \Prb(Z_d\ge h)=p^{-dh}\quad(h\ge0\text{ ganz})
+\]
+mit unabhängigen \(Z_d\). Hierfür genügt der qualitative Satz von Tschebotarjow. Wir wenden \eqref{eq:quot} auf die feste Gruppe \(S_j\) an. Eine gleichverteilte Primzahl liefert im Grenzwert eine bis auf Einheiten gleichverteilte Zeile, durch Bedingen auf \(\gamma\ne0\) und Projektion wie in \S\ref{sec:prime}. Die Aussage über Einheitenbahnen folgt auch durch Zählung des Verschwindens auf Untergruppen. Der Kern bestimmt eine Abbildung nach \(R_j\) bis auf eine Einheit, denn das Bild ist zyklisch von vorgeschriebener Ordnung. Wir invertieren die endlichen Summen über alle umfassenden Kerne. Für festes \(n\) geht bei unabhängiger Ziehung die Wahrscheinlichkeit wiederholter Primzahlen gegen null. Bei einer quadratischen Haar-Matrix über \(\Z_p\) mit unabhängigen Einträgen hat das Bewertungsminimum der ersten Zeile die Verteilung von \(Z_n\). Ein von dieser Zeile abhängiger Spaltenwechsel erhält das Haar-Gesetz der übrigen Zeilen. Entwicklung der Determinante und Wiederholung ergeben die Summe.
+
+Insbesondere beträgt die Grenzwahrscheinlichkeit einer Einheit für Paare auf dieser Kurve \( (1-1/5)(1-1/25)=0{,}768\). Dieser Versuch mit festem Grad unterscheidet sich vom wachsenden Grad in Satz A.
+
+\snum{Eine Zählung und drei direkte Summen}\label{sec:data}
+\subsection{Welche Primzahlen und Paare wurden gezählt?}
+Bei einer erkundenden Suche nach einer Nullzeile modulo 25 oberhalb von \(17\,401\) war \(16\,932\,701\) der erste Treffer. Bis einschließlich dorthin gibt es \(54\,336\) gute Primzahlen kongruent 1 modulo 25 vor Prüfung der Gruppe. Danach legten wir die Zählgrenze auf \(25\,000\,000\) fest. Die Daten dienen der Veranschaulichung. Weder Schranke noch Kurve wurden zufällig gewählt.
+
+Zwei Programme stimmen für alle \(391\,329\) guten Primzahlen \(q\equiv1\bmod5\) bis zu dieser Grenze byteweise überein. Sie erfassen \(q,u_q\), eine Kennzahl für die Zulässigkeit und die beiden Punktkoordinaten. Es gibt \(3\,233\) nichtzyklische 5-Sylowgruppen. Wir verwenden die höchste zulässige Präzision bis \(j=4\) und reduzieren auf niedrigere Stufen. Erzeugen die beiden multiplizierten Punkte eine Untergruppe der Ordnung \(h>1\), nehmen wir einen Punkt dieser Ordnung, bei Gleichstand \(P\), und geben ihm die Koordinate \(5^j/h\). Den anderen erfassen wir als Vielfaches. Für \(h=1\) tragen wir zwei Nullen ein.
+
+\texttt{Census.cpp} zählt für \(q<3000\) direkt. Für größere Primzahlen findet eine Baby-Step-Giant-Step-Suche einen Punkt, der von genau einer ganzen Zahl im Hasse-Intervall annulliert wird. Diese Zahl ist \(u_q\), denn die Gruppenordnung liegt im Intervall und annulliert den Punkt. Ein Rückgriff auf direkte Zählung war dort nie nötig. Teilt 5 die Ordnung \(u_q\), folgt Zyklizität des 5-Teils aus einem Punkt seiner vollen Ordnung oder aus einem einzigen Faktor 5 in \(u_q\). Zwei Punkte von 5-Potenzordnung mit unvergleichbaren zyklischen Untergruppen widerlegen sie. Das zweite Programm \texttt{CensusPARI.py} verwendet für Primzahlliste, Ordnungen, Gruppenstruktur und Punktarithmetik SageMath und PARI.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+\(j\)&zulässig&Paare&Einheiten&sonstige \(\ne0\)&Nullen\\
+\midrule
+1&\(78\,509\)&\(3\,081\,792\,286\)&\(2\,362\,698\,202\)&0&\(719\,094\,084\)\\
+2&\(3\,126\)&\(4\,884\,375\)&\(3\,724\,416\)&0&\(1\,159\,959\)\\
+3&122&\(7\,381\)&\(5\,445\)&\(1\,549\)&387\\
+4&5&10&9&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{quiet}\textbf{Tabelle 1.} Aus Punktzeilen nach \eqref{eq:rows} abgeleitete Bewertungen. Jede von null verschiedene Nichteinheit hat hier Bewertung zwei. Gezählt sind ungeordnete Paare verschiedener Primzahlen. Eine eigene Summe pro Paar war dafür nicht erforderlich.\par}
+
+\texttt{PrimeStats.py} fasst gleiche Zeilen zusammen. Zwei verschiedene Zeilen erhalten als Gewicht das Produkt ihrer Häufigkeiten. Eine Zeile der Vielfachheit \(a\) trägt auf der Diagonalen \(\binom a2\) Paare bei. Auf Stufe 2 kommen die Zeilentiefen \(0,1,2\) jeweils \(2990,132,4\) Mal vor. Alle 21 Bewertungen aus [1] für die ersten sieben Primzahlen stimmen überein. Auf Stufe 3 gibt es 21 Paare ohne primitive Zeile. Für die anderen \(7360\) sind die Häufigkeiten von \(e=0,1,2,3\) in der Typformel aus \S\ref{sec:curve} gleich \(5445,1549,299,67\).
+
+\subsection{Prüfung der Vorhersage modulo 125}
+Wir halten \(q=251\) mit Zeile \((65,1)\) fest. Zu jeder möglichen vorhergesagten Bewertung \(0,2,3\) wählen wir das kleinste zulässige \(r>251\), das diese liefert. Die Auswahl nach Vorhersage erfolgte vor der Summation. Die kleinste positive Primitivwurzel bei 251 ist 6. Die letzten beiden Spalten geben das skalierte ganzzahlige Moment \(M\) und den Rest \(M/2\bmod125\) an.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+\(r\)&\(v_r\)&\(\det D_{\{q,r\}}\)&\(g_r\)&\(M\)&\(M/2\)\\
+\midrule
+\(192\,251\)&\((1,40)\)&99&2&\(46\,227\,738\)&119\\
+\(1\,212\,251\)&\((35,1)\)&30&2&\(158\,529\,900\)&75\\
+\(1\,449\,001\)&\((75,5)\)&0&13&\(-89\,199\,000\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{quiet}\textbf{Tabelle 2.} Drei direkte Modulsymbolsummen. Die Determinanten sind in den gezeigten Koordinaten modulo 125 reduziert. Die letzten Reste geben die Kurihara-Werte bis auf eine gemeinsame 5-adische Einheit an.\par}
+
+\hdr{Der gemeinsame Faktor}
+Wie in [1, \S19] hat die ganzzahlige Manin-Tabelle 5472 projektive Einträge. Nach Division durch zwei stimmt sie mit eclib und SageMath überein. Die Symmetrie- und Dreiecksrelationen sowie die Hecke-Gleichungen bei 5 und 7 ergeben 27360 über den ganzen Zahlen geprüfte Zeilen. Ihr Rang modulo 1009 beträgt 5471 und liefert diese Untergrenze über den reellen Zahlen. Die nicht verschwindende Kandidatentabelle spannt daher die Lösungsgerade auf. Eine Einheit als Paarsumme für diese Tabelle und die rationale 5-Ganzheit der wahren Summe zeigen, dass der Quotient der wahren Symbole durch die Tabellennormierung rational und 5-ganz ist. Wegen der Existenz von Kernindizes ist irgendein wahrer Wert eine Einheit, und jeder Tabellenwert ist 5-ganz. Also ist der Quotient eine Einheit.
+
+\hdr{Zwei Summationsrichtungen}
+Für jedes Paar gruppiert \texttt{ThreePairs.cpp} die ganzzahligen Symbole nach beiden Logarithmen modulo 125. Jede Zelle enthält \((q-1)(r-1)/125^2\) Terme. Das Moment \(M\) gewichtet die Zellen mit dem Produkt ihrer Indizes von 0 bis 124. Wir fassen \(a\) mit \(-a\) zusammen, da ihre Logarithmen übereinstimmen, und nehmen \(0<a<qr/2\). Einmal rechnen wir mit den Kettenbruchnennern in Vorwärtsrichtung. Für die Gegenrichtung verwenden wir den vorletzten Nenner \(b\) von \(a/(qr)\), mit letztem Teilquotienten mindestens zwei. Dann gilt \(0<b<qr/2\) und \(ab\equiv\pm1\bmod qr\). Inversion permutiert die reduzierten Klassen bis auf Vorzeichen. Der euklidische Abstieg ab \((qr,b)\) durchläuft dieselben Nennerpaare rückwärts. Für die Zuordnung zur Zelle werden beide Logarithmen negiert [1, \S20].
+
+Beide Durchläufe stimmen über den ganzen Zahlen in \(46\,875\) Zellen überein und erfassen vor Zusammenfassung nach Vorzeichen \(713\,375\,000\) reduzierte Argumente. Hinzu kommen 750 ganzzahlige Randprüfungen durch die Hecke-Relation, je eine pro Zeile und Spalte. Der größte Modul beträgt \(363\,699\,251\). Das Fibonacci-Wachstum beschränkt die Zahl der Terme in jeder Kettenbruchsumme auf 51, jeder Tabelleneintrag hat Betrag unter 100. Selbst \(363\,699\,251\cdot51\cdot100\cdot124^2\) passt daher in eine vorzeichenbehaftete 64-Bit-Ganzzahl. Der Code reduziert \(M\) vor Multiplikation mit dem Inversen von zwei. Alle drei Bewertungen stimmen mit den Vorhersagen überein.
+
+\subsection{Prüfungen des abstrakten Prozesses}
+Der Anhang \texttt{Walk\_checks.zip} enthält Programme, Vergleichsausgaben und eine Prüfsummenliste. In \texttt{Types.py} prüft eine unabhängige Smith-Reduktion \eqref{eq:update} für \(64\,425\) Randerweiterungen eines einzelnen alternierenden Zweierblocks bei \(p=5\), \(1\le j\le3\), und für \(5760\) weitere Erweiterungen bis Stufe 8. Eine eigene Aufzählung von \(230\,811\) Bewertungsvektoren prüft die Verwendung laufender Minima. \texttt{WalkStep.lean} prüft die Lösung auf zwei Koordinaten, eine Faserbijektion bei gegebenem Schnitt über den zulässigen letzten Koordinaten und die Erhaltung des Profils bei laufenden Minima mit Anfangsschranke \(a\). Diese Anfangsschranke spielt im positiven Teil von \(\min(a,\lambda_i)-V_i\) keine Rolle. Lean 4.36.0 und \texttt{leanchecker} prüften diese drei Bausteine. Die arithmetischen und probabilistischen Argumente sind im Text bewiesen.
+
+\texttt{Waiting.py} führt 663 rationale Prüfungen der Besuchs-, Erneuerungs- und Restwahrscheinlichkeitsformeln für \(p=5,7,11\), \(0\le n\le16\), \(0\le s\le12\) aus. Für \(p=5\) sind die drei folgenden rechten Einträge strikte Untergrenzen mit Fehler kleiner als \(10^{-12}\).
+\begin{equation}
+ \begin{array}{lr}
+ C_5 &0{,}793335470058\\
+ 2\Ex Y &0{,}625169365764\\
+ \rho &4{,}290041411639
+ \end{array}
+ \label{eq:boxes}
+\end{equation}
+Wir geben die Restschranken bei \(u=1/5\), \(k=32\) an. Bei \(C_5\) kosten die ausgelassenen Faktoren höchstens \(u^{2k+1}/(1-u^2)\). Für \(2\Ex Y\) summieren wir in den ersten \(k\) Zeilen von \eqref{eq:potential} jeweils die ersten \(k\) Produkte mit Faktor zwei ohne die anfänglichen Einsen. Der Fehler ist höchstens
+\[
+            \frac{2k}{4^{k+1}}\frac43+
+            \frac{48}{23}\frac54\frac{u^{k+1}}{1-u}
+\]
+durch die Schranke \(1/4\) für jeden weiteren Faktor und die Zeilenschranke für \(r>k\). Bei \(U_0/C_5\) auf \([4,5]\) ist der Rest hinter \(k\) in \eqref{eq:mero} positiv und höchstens
+\((24/23)(5/4)u^{k+1}/(1-u)\), denn \((u^2;u^2)_i\ge23/24\) und \(1-zu^{2i}\ge4/5\) für \(i\ge1\). Die geprüften entgegengesetzten Vorzeichen schließen \(\rho\) ein.
+
+\hdr{Zwei offene Fragen}
+Lässt sich der ganze Pfad in Satz C im weiteren Bereich von Satz A vergleichen? Lässt sich der erste Kernindex mit ähnlichen Garantien finden und zugleich die Gesamtzahl ausgewerteter einzelner Symbolterme kontrollieren? Der vorliegende Beweis begrenzt die Zahl der Summen und die Größe der neuen Primzahlen getrennt.
+
+\snum{Literatur}
+\begingroup\small\raggedright\rightskip=0pt plus 1fil
+\setlength{\parskip}{2.6pt}\fontsize{10.6}{12.15}\selectfont
+\report{[1]}{L. Geiger. \href{https://doi.org/10.5281/zenodo.25245178}{Selmer groups from unit-valued Kurihara numbers of one degree}. Preprint 0.1 (2026), \href{https://doi.org/10.5281/zenodo.25245178}{doi:10.5281/zenodo.25245178}.}
+\report{[2]}{R. Sakamoto. \href{https://ems.press/content/serial-article-files/29299}{\(p\)-Selmer group and modular symbols}. Documenta Math. 27 (2022), 1891--1922.}
+\report{[3]}{A. Burungale, F. Castella, C. Skinner. \href{https://doi.org/10.1093/imrn/rnaf082}{Base change and Iwasawa main conjectures for \(\mathrm{GL}_2\)}. Int. Math. Res. Not. 2025, rnaf082.}
+\report{[4]}{Z. Klagsbrun, B. Mazur, K. Rubin. \href{https://arxiv.org/abs/1303.6507v1}{A Markov model for Selmer ranks in families of twists}. arXiv:\allowbreak{}1303.6507v1 (2013).}
+\report{[5]}{J. Shen, R. Van Peski. \href{https://arxiv.org/abs/2412.05999v2}{Non-Archimedean GUE corners and Hecke modules}. arXiv:\allowbreak{}2412.05999v2 (2025), Theorem 1.2.}
+\report{[6]}{M. Bhargava, D. M. Kane, H. W. Lenstra Jr., B. Poonen, E. Rains. \href{https://math.mit.edu/~poonen/papers/sha_distribution.pdf}{Modeling the distribution of ranks, Selmer groups, and Shafarevich--Tate groups of elliptic curves}. \S3.}
+\report{[7]}{L. Grenié, G. Molteni. \href{https://doi.org/10.1090/mcom3031}{Explicit versions of the prime ideal theorem for Dedekind zeta functions under GRH}. Math. Comp. 85 (2016), 889--906, Corollary 1.2.}
+\report{[8]}{L. Grenié, G. Molteni. \href{https://arxiv.org/abs/1312.4465v5}{Explicit smoothed prime ideals theorems under GRH}. arXiv:\allowbreak{}1312.4465v5 (2015), Satz 1.1.}
+\report{[9]}{Y. Xu, X. Zhu. \href{https://arxiv.org/abs/2308.02232v2}{Error term in the Cohen--Lenstra heuristic via random matrix approach}. arXiv:\allowbreak{}2308.02232v2 (2025), \S4.4.}
+\report{[10]}{OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}{Exact Birch--Swinnerton-Dyer Formula from Low Selmer Corank}. 7. Oktober 2026, Theorem 1.1, \texttt{openai/math}, \texttt{0a7d702ba75d}.}
+\report{[11]}{A. Sutherland. \href{https://math.mit.edu/~drew/erh/}{Verification of OpenAI's Lean proofs, family 384}. MIT, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean}{\texttt{ExtendedRiemannHypothesis.lean}}.}
+\report{[12]}{A. Sutherland. \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html}{Verification of the Alpöge--Anonymous--Claude Lean proofs, project-zeros}. MIT, \texttt{ExtendedRiemannHypothesisProvedB}, 13. Dezember 2026.}
+\report{[13]}{M. Kurihara. \href{https://arxiv.org/abs/1407.2465v1}{The structure of Selmer groups of elliptic curves and modular symbols}. arXiv:\allowbreak{}1407.2465v1 (2014).}
+\report{[14]}{C.-H. Kim. \href{https://arxiv.org/abs/2203.12159v6}{The structure of Selmer groups and the Iwasawa main conjecture for elliptic curves}. arXiv:\allowbreak{}2203.12159v6 (2025).}
+\report{[15]}{N. Lvov. \href{https://arxiv.org/abs/2610.00134}{Markov chains arising in the study of random matrices over pro-finite rings}. arXiv:\allowbreak{}2610.00134 (2026), Theorem 1.}
+\report{[16]}{E. F. Schaefer. \href{https://arxiv.org/abs/1507.08324v1}{Class groups and Selmer groups}. J. Number Theory 56 (1996), 79--114, Beweis von Satz 3.7.}
+\report{[17]}{J. E. Cremona. \href{https://johncremona.github.io/papers/component.pdf}{Computing in component groups of elliptic curves}. \S\S1, 3.}
+\report{[18]}{LMFDB. \href{https://www.lmfdb.org/EllipticCurve/Q/46/a/1}{\(46.\mathrm a1\) (Cremona \(46\mathrm a2\))}. Modell und lokale Daten.}
+\endgroup
+
+\small\hdr{KI-Offenlegung}
+KI-Systeme wirkten an Konzeption, Quellenrecherche, mathematischen Argumenten, Gegenbeispielen, Rechnungen, Text, Übersetzung und Satz mit. Getrennte Modellinstanzen prüften die Argumente auf Fehler. Skripte, Ergebnisse und Prüfsummen dokumentieren die Rechnungen. Dies ist eine erste Preprint-Fassung. Eine unabhängige fachliche Begutachtung steht aus.
+\end{document}

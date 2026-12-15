@@ -5,6 +5,7 @@ All notable changes to the Functional Stability Theory (FST) repository will be 
 ## [Unreleased]
 
 ### Added
+- [Kurihara numbers at random indices](fst-mathematics/bsd/selmer-walk/), [Preprint 0.1](https://doi.org/10.5281/zenodo.25250497). This paper studies finite Selmer types at random auxiliary primes of a fixed curve. The supplement includes two independent prime censuses, three direct sums modulo 125, a local counterexample and reproducible probability checks.
 - [Selmer groups from unit-valued Kurihara numbers of one degree](fst-mathematics/bsd/one-degree/), [Preprint 0.1](https://doi.org/10.5281/zenodo.25245178). The bilingual paper, sources and calculation archive include two examples modulo 25. A separate test checks both signs for every usable quartet.
 - [Integral Hodge lattices of products of CM elliptic curves](fst-mathematics/hodge/cm-lattices/), [Preprint 0.1](https://doi.org/10.5281/zenodo.25227105). English and German sources and PDFs accompany six replayable calculations, reference data and integrity checks. The results concern products of CM elliptic curves with possibly different conductors.
 - Bilingual [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) community standards based on Contributor Covenant v2.1 with confidential reporting channels (conduct@ellmos.ai and lukas.geiger@outlook.com / support@lukasgeiger.com).

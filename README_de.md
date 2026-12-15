@@ -118,6 +118,7 @@ Klassifiziert durch die SGE-Taxonomie des Zeta Zoo. Diese instanziieren Muster A
 |--------|---------|--------|-----------------|-------------|
 | [**BSD**](fst-mathematics/bsd/README.md) | v1.4 | Wartungs-Release; Rang ≤ 1 verifiziert; kein neuer Beweisanspruch | Höhere Gross–Zagier (Rang ≥ 2) | [10.5281/zenodo.19087443](https://doi.org/10.5281/zenodo.19087443) |
 | [**Selmergruppen**](fst-mathematics/bsd/one-degree/) | v0.1 | Rekonstruktion aus beschrifteten Einheitenwerten eines Grades unter den Voraussetzungen in §1 | Allgemeine BSD-Vermutung | [10.5281/zenodo.25245177](https://doi.org/10.5281/zenodo.25245177) |
+| [**Selmerstatistik**](fst-mathematics/bsd/selmer-walk/) | v0.1 | Gruppentypen an zufälligen Primzahlen und gewichtete Suche unter ERH für Dedekind-Zetafunktionen | Allgemeine BSD-Vermutung | [10.5281/zenodo.25250496](https://doi.org/10.5281/zenodo.25250496) |
 | [**Hodge**](fst-mathematics/hodge/) | v1.3 lokal · [Archiv v1.6](https://doi.org/10.5281/zenodo.24487363) | Einfache Richtung + AP=AbsHodge | Schwere Richtung jenseits Deligne | [10.5281/zenodo.19087439](https://doi.org/10.5281/zenodo.19087439) |
 | [**Hodge-Gitter mit CM**](fst-mathematics/hodge/cm-lattices/) | v0.1 | Ganzzahlige Erzeugung durch Divisoren und Smith-Faktoren für Produkte elliptischer Kurven mit CM | Allgemeine Hodge-Vermutung | [10.5281/zenodo.25227104](https://doi.org/10.5281/zenodo.25227104) |
 | [**P vs NP**](fst-mathematics/p-vs-np/) | v1.5 | Reformulierung | Uniformitäts-Brücke | [10.5281/zenodo.19056809](https://doi.org/10.5281/zenodo.19056809) |

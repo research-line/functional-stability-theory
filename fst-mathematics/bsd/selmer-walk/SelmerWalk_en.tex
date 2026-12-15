@@ -1,0 +1,849 @@
+\documentclass[12pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=26mm,headheight=25pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{xcolor,booktabs,enumitem,ragged2e,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{xurl,hyperref,bookmark}
+\definecolor{ink}{HTML}{192C41}
+\definecolor{accent}{HTML}{006459}
+\definecolor{quiet}{HTML}{3E5869}
+\definecolor{earth}{HTML}{9E421E}
+\definecolor{hair}{HTML}{99B9B0}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,bookmarksopen=true,
+pdfauthor={Lukas Geiger},
+pdftitle={Kurihara numbers at random indices},
+pdfsubject={Finite Selmer groups and the search for a first unit},
+pdfkeywords={Selmer groups, Kurihara numbers, Markov processes, alternating matrices, Chebotarev, elliptic curves},
+pdflang={en},pdfdisplaydoctitle=true}
+\linespread{1.055}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{accent}SELMER GROUPS\quad{\normalfont\sffamily\color{quiet}Random indices}}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}15 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Lukas Geiger\quad\textperiodcentered\quad Preprint 0.1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus .8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16.9}{20}\selectfont\RaggedRight}{\color{accent}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\newcommand{\lead}[1]{\par\noindent\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\hdr}[1]{\par\smallskip\textcolor{accent}{\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\snum}[1]{\needspace{7\baselineskip}\section{#1}}
+\newcommand{\thm}[1]{\needspace{5\baselineskip}\lead{#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Fitt}{\operatorname{Fitt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\ch}{\mathbf{1}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\pfend}{\tag*{\(\square\)}}
+\titleformat{\subsection}{\sffamily\bfseries\color{accent}\fontsize{13.4}{15.8}\selectfont\RaggedRight}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\brak}[1]{\left\langle #1\right\rangle}
+\newcommand{\prf}{\textit{Proof.}\enspace}
+\newcommand{\refpg}[1]{p.~\pageref{#1}}
+\newcommand{\report}[2]{\par\smallskip\noindent\hangindent=1.45em\hangafter=1\textcolor{accent}{\textsf{\textbf{#1}}}\enspace #2\par}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\op}{\operatorname}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\val}{\operatorname{v}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\dsm}{\displaystyle}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\blue}[1]{\textcolor{accent}{#1}}
+\newcommand{\ccol}[1]{\textcolor{earth}{#1}}
+\newcommand{\tmini}[1]{\textsf{\footnotesize #1}}
+\newcommand{\spset}[1]{\{#1\}}
+\newcommand{\Pfsgn}{(-1)^{k(k-1)/2}}
+\newcommand{\anch}{b_0}
+\newcommand{\ordp}{\operatorname{ord}_p}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+
+\pdfbookmark[1]{Results}{opening}
+{\sffamily\bfseries\fontsize{22.5}{25.5}\selectfont\RaggedRight
+Kurihara numbers at random indices\par}
+{\sffamily\color{accent}\normalsize Finite Selmer groups and the search for a first unit\par}
+\smallskip
+\textbf{Lukas Geiger}\quad Bernau, Germany\quad
+\href{https://orcid.org/0009-0005-7296-1534}{\small ORCID 0009-0005-7296-1534}
+\par\smallskip
+\lead{Abstract.}
+Fix an elliptic curve over \(\Q\) and a good ordinary prime \(p\ge5\), with large image and local hypotheses. Choose \(k\) distinct auxiliary primes uniformly up to \(X\). Under the extended Riemann hypothesis for Dedekind zeta functions we determine the limiting distribution of the modified \(p^j\)-Selmer group as \(k\) grows, allowing the precision to grow too. The range includes \(p^{3j} k\log^2 X=o(\sqrt X)\). In the parity allowing a unit, the unit proportion among Kurihara numbers tends to
+\(\prod_{i\ge1}(1-p^{1-2i})\).
+
+A second experiment adds one prime at a time until the first unit appears. Under the same hypothesis we give weights and cutoffs for which the mean number of primes used is less than \(n+0.65\), where \(n\) is the unknown \(p\)-Selmer dimension. With these choices we recover the group in \(O((n+1)^2)\) modular-symbol queries in expectation, counting whole sums as single queries. We give an exact renewal law for the ideal process.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=2pt},
+ob/.style={draw=hair,rounded corners=3pt,fill=accent!3,minimum height=1.02cm,minimum width=3.10cm},
+fd/.style={-Stealth,thick,draw=accent}]
+\node[ob,fill=accent!8] (base) at (1.75,0) {\(\Z/25\oplus\Z/25\)};
+\node[font=\small\sffamily\bfseries,text=accent] at (1.75,.95) {\(2724\mathrm a1\)};
+\node[font=\footnotesize\sffamily,text=quiet] at (7.2,2.38) {added prime};
+\node[font=\footnotesize\sffamily,text=quiet] at (12.18,2.38) {modified group};
+\node[ob] (t1) at (12.18,1.52) {\(\Z/25\)};
+\node[ob] (t2) at (12.18,0) {\(\Z/25\oplus(\Z/5)^2\)};
+\node[ob] (t3) at (12.18,-1.52) {\((\Z/25)^3\)};
+\draw[fd] (base.east) -- (4.72,1.52) -- node[midway,fill=white,text=earth]{\(251\)} (t1.west);
+\draw[fd] (base.east) -- (4.72,0) -- node[midway,fill=white,text=earth]{\(1801\)} (t2.west);
+\draw[fd] (base.east) -- (4.72,-1.52) -- node[midway,fill=white,text=earth]{\(16\,932\,701\)} (t3.west);
+\end{tikzpicture}
+\end{center}
+{\small\color{quiet}\textbf{Figure 1.} Three different groups, one observed residue. Change the local condition at just the indicated prime. In each case the corresponding Kurihara number vanishes modulo 25. The two point coordinates distinguish all three groups. See \S\ref{sec:curve}.\par}
+\medskip
+\hdr{What varies}
+The curve stays fixed throughout the experiment. The limiting law concerns changes at auxiliary places. It does not assert a distribution of ranks of elliptic curves.
+\clearpage
+
+\snum{Two sampling problems}\label{sec:setup}
+Let \(E/\Q\) have conductor \(N\). Throughout, \(p\ge5\) is a prime at which
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item \(E\) has good ordinary reduction,
+ \item the Galois action on \(E[p]\) has image \(\GL_2(\F_p)\),
+ \item \(p\nmid \#E(\F_p)\prod_{v\mid N}c_v(E)\), with \(c_v\) the Tamagawa factors.
+\end{enumerate}
+Write \(R_a=\Z/p^a\Z\) and \(T_a=E[p^a]\) for \(a\ge1\). At precision \(j\ge1\) our set of primes is
+\begin{equation}
+ \PP_j=\{q\nmid pN: q\equiv1\bmod p^j,\ E(\F_q)[p^j]\simeq R_j\}.
+ \label{eq:aux}
+\end{equation}
+For a finite subset \(S\) of \(\PP_j\), write \(m_S=\prod_{q\in S} q\). Fix a primitive root \(g_q\) at each prime. With \(f_E\) the normalized newform and \(\Omega_E^+\) the positive real Néron period, set
+\begin{align}
+ \mu(t)&=\frac{1}{\Omega_E^+}\Re\!\left(2\pi\ii
+              \int_{\ii\infty}^{t} f_E(z)\dd z\right),\notag\\
+ \Delta_j(S)&=\sum_{a\in(\Z/m_S)^\times}\mu(a/m_S)
+                         \prod_{q\in S}\log_{g_q}(a)\quad\text{in }R_j.
+ \label{eq:delta}
+\end{align}
+Here the logarithms are discrete logarithms reduced modulo \(p^j\). The empty value is \(\mu(0)\). We use the conventions of [1, \S1] and [2, \S\S1, 3]. The symbols here are rational and \(p\)-integral by [2, p.~1892]. The valuations do not depend on the primitive roots. We call \(|S|\) the degree.
+
+For \(1\le a\le j\), let \(S_a(S)\) be the \(p^a\)-Selmer group with the transverse condition at \(q\in S\) and the classical local Kummer conditions elsewhere. At these good primes the transverse line is the kernel of restriction to the local extension from the maximal \(p\)-subfield of \(\Q(\mu_q)\). Put
+\[
+      S_a=S_a(\varnothing),\qquad n=\dim_{\F_p} S_1 .
+\]
+An index \(S\) is a \emph{core} if \(S_1(S)=0\), equivalently if \(\Delta_j(S)\) is a unit. The least degree of a core is \(n\), independently of the level [1, \S\S5, 7, 8].
+
+One can fix the degree in advance and ask what a typical group looks like. Alternatively one can stop at the first core, without knowing \(n\). The first question uses uniform sampling without replacement. The second uses a different, weighted rule to give explicit size bounds at every step. Write ERH for the critical-line assertion in the open strip for Dedekind zeta functions. The height estimates and the quantitative arithmetic comparisons use ERH.
+
+\snum{Distributions at a prescribed degree}\label{sec:main}
+The \emph{type} of a finite \(R_j\)-module is its decreasing list of positive cyclic lengths \(\lambda_i\), with one entry \(a\) for each summand \(R_a\). Its rank modulo \(p\) is the list size. Write \(\tv\) for total variation distance, the supremum of probability differences over events. Define
+\begin{equation}
+ C_p=\prod_{i\ge1}(1-p^{1-2i}),\qquad
+ \pi_e(r)=\ch_{r\equiv e\ (2)}
+       \frac{C_p\,p^{-r(r-1)/2}}{\prod_{i=1}^{r}(1-p^{-i})}
+          \quad(r\ge0).
+ \label{eq:pi}
+\end{equation}
+In subscripts denoting parity we read the index modulo 2. To sample \(\mu_{e,j}\), draw \(r\) with law \(\pi_e\) and take the type of the kernel of \(pD\) on \(R_j^r\), where \(D\) is alternating with independent uniform entries above the diagonal. The type is empty at \(r=0\).
+
+\thm{Theorem A (one random set).}
+Assume ERH. Fix \(E,p\) as in \S\ref{sec:setup}. Let \(j=j(X)\ge1\) and \(k=k(X)\) be integers with
+\begin{equation}
+     k\longrightarrow\infty,\qquad
+     d_j\, k\log^2 X=o(\sqrt X),\qquad
+     d_j=(p^2-1)(p-1)p^{3(j-1)} .
+ \label{eq:range}
+\end{equation}
+Choose a uniform \(k\)-subset \(S\) of \(\PP_j(X)=\PP_j\cap[1,X]\). Then
+\begin{equation}
+ \tv\big(\calL(\op{type} S_j(S)),\mu_{n+k,j}\big)=o(1).
+ \label{eq:type}
+\end{equation}
+Put \(\nu_j(c)=\max\{a\in\Z:0\le a\le j,\ c\in p^aR_j\}\). For \(n+k\) odd, \(\Delta_j(S)=0\) identically. For \(n+k\) even the law of \(\nu_j(\Delta_j(S))\) is within \(o(1)\) in total variation of the law of
+\begin{equation}
+     \min\Big(j,\,2\sum_{i\ge1}G_i\Big),\qquad
+     \Prb(G_i\ge h)=p^{-(2i-1)h}\quad (h=0,1,\ldots),
+ \label{eq:geom}
+\end{equation}
+where the \(G_i\) are independent nonnegative integer variables. In particular the probability of a unit is \(C_p+o(1)\) in this parity.
+
+\thm{Theorem B (many sets from one pool).}
+Keep all hypotheses of Theorem A. Choose one uniform \(m\)-subset of \(\PP_j(X)\), where \(k\le m\le|\PP_j(X)|\) and \(m-k\to\infty\). Among all its \(k\)-subsets, the empirical type distribution has distance \(o_{\Prb}(1)\) from \(\mu_{n+k,j}\) in total variation. The conclusions on valuations hold in the same sense.
+
+For example, one may take \(m=2k\). The sets in the resulting histogram overlap heavily. The proof uses the primes left in each of two samples after removing their intersection.
+
+\snum{Sequential results}\label{sec:walk}
+The ideal process starts with the actual type of \(S_j\). Border an alternating presentation by one independent uniform column at each step, using the negative transpose for the new row. The next state is the kernel type. Section~\ref{sec:step} proves that this rule depends only on the present type. Its rank modulo \(p\) goes from \(r\) to \(r+1\) with probability \(p^{-r}\), and to \(r-1\) otherwise. This is the Lagrangian chain of Klagsbrun, Mazur and Rubin [4].
+
+\thm{Theorem C (paths).}
+Assume ERH and fix \(E,p\). For \(k\) uniform draws without replacement as in Theorem A, the whole sequence of types, including the initial type, is within \(o(1)\) of the ideal sequence in total variation if, for some fixed \(c>0\),
+\begin{equation}
+                    d_j k^2\log^2 X/\sqrt X\le X^{-c}.
+ \label{eq:pathrange}
+\end{equation}
+Here \(k\ge1\) may also be bounded. In a separate experiment at fixed \(j\), a computable sequence of increasing cutoffs and weighted draws gives distance at most any prescribed rational \(\delta\in(0,1/64]\) even on the infinite path space. The frequency of units along this weighted path is \(C_p/2\) almost surely.
+
+\thm{Theorem D (search).}
+Assume ERH and fix \(E,p,j\). Test the empty set and, until the first unit, add a fresh prime using the weights and the smaller cutoffs in \S\ref{sec:first}. Let \(T\) count the primes added. No initial rank information is used. At \(\delta=1/256\),
+\begin{align}
+ n\le T,\qquad T&\equiv n\bmod 2,\qquad \Ex T<n+0.65,\label{eq:time}\\
+ \Prb(T>n+2s)&<0.58\cdot 0.68^s\qquad (s=0,1,\ldots).\label{eq:tail}
+\end{align}
+For every allowed \(\delta\), the law of \(T\) is within \(\delta\) in total variation of the first hitting time \(T^*\) of rank zero in the ideal chain. In particular
+\[
+             \Big|\Prb(T=n)-\prod_{a=1}^n(1-p^{-a})\Big|\le\delta .
+\]
+
+Including the search, one can recover \(n\) and \(S_j\) with \(O((n+1)^2)\) expected queries, each giving the unit residue in \eqref{eq:delta} or reporting a nonunit. The maximum degree is at most \(\max(T,n+2)\). The procedure returns a correct answer almost surely. It may inspect many prime candidates, and a single sum can be large. The query estimate is not a running-time bound.
+
+Section~\ref{sec:renewal} gives an exact law for \(T^*\) and a sharp exponential tail for the supremum over initial ranks.
+
+\snum{Prior results and scope}\label{sec:related}
+\hdr{The arithmetic input}
+Kurihara [13] relates Selmer groups to modular symbols and auxiliary primes. See Sakamoto [2] for the rank-zero Kolyvagin system and the residual description, and Kim [14] for structural results from valuation data. We use the finite-level formulation of [1]. In particular the integral main conjecture enters through [3] as detailed in [1, \S5]. Our search starts before a core is known. After it finds one we use the one-degree reconstruction of [1, \S\S10--14].
+
+\hdr{Two established random models}
+The rank transition, its two parity laws and the use of Galois extensions to count localizations have precedents in [4, Definition 2.1, Lemma 2.3, Propositions 7.1 and 9.4, Theorem 9.5]. That paper studies twisting data. Here an actual transverse condition is imposed at every selected place. The primes are drawn from a single set at the requested precision.
+
+The alternating random matrix model also has a substantial history. Bhargava, Kane, Lenstra, Poonen and Rains [6, \S3] study alternating presentations of groups. Shen and Van Peski [5, Theorem 1.2] compute the joint singular numbers of the principal corners of a Haar alternating matrix over a local ring of integers. Their numbers record each paired exponent once. Here both copies occur and the lengths are truncated at \(j\). See also Xu and Zhu [9, \S4.4] for spectral estimates on the two-step rank chains, and Lvov [15] for an adjoining process on general rectangular matrices.
+
+\hdr{From the models to primes}
+We need a uniform estimate on entire module types. Even the ambient dimension may exceed the number of coordinates that can usefully be specified. The main device is to sort the cyclic summands by length. A sequence of running minima then retains every localization size needed for the next type. The number of low-weight sequences is bounded by the partition function. For a single endpoint we can avoid summing the errors from the long initial part of the path. This yields the different ranges in \eqref{eq:range} and \eqref{eq:pathrange}.
+
+\hdr{External zero estimates}
+We use the prime ideal bounds of Grenié and Molteni [7, 8] with their Dedekind zeta hypothesis. The formal targets in the Alpöge--Anonymous--Claude project [12] and OpenAI's family 384 [11] address this zero condition. See [1, \S9] for the comparison of the continuations. We state ERH explicitly wherever it enters. No zero estimate is used in the update formula or in verifying an individual Selmer matrix.
+
+\snum{One alternating presentation}\label{sec:graph}
+We collect the precise inputs from [1, \S\S3--8]. Use finite and singular coordinates \(x_q,y_q\) at \(q\in\PP_j\). The finite condition is \(y_q=0\), the transverse condition \(x_q=0\), and the pairing of two vectors is \(xy'+yx'\). Choose a core \(I\) disjoint from any given finite list. Such a choice is possible by [1, \S\S7--8], taking a basis of residual localizations outside that list.
+
+At \(I\) interchange the coordinates. Denote the resulting coordinates, unchanged elsewhere, by \(x'_q,y'_q\). If the local conditions are relaxed on a finite \(J\supset I\), the \(y'\)-coordinates on \(J\) give an isomorphism to \(R_j^J\). Its kernel and the dual obstruction in the Poitou--Tate comparison sequence vanish by the core property. Write \(L_i\) for the lift of the \(i\)-th basis vector. These lifts agree on enlarging \(J\). Put \(M_{hi}=x'_h(L_i)\). Reciprocity makes \(M\) alternating. Thus for every finite \(U\), with \(\sym\) denoting symmetric difference,
+\begin{equation}
+ S_j(I\sym U)\simeq\ker M_U,\qquad
+           M_U=(M_{hi})_{h,i\in U}.
+ \label{eq:graph}
+\end{equation}
+Indeed, only the coefficients on \(U\) may be nonzero and \(x'_U\) must vanish. If \(S=I\sym U\) and \(q\notin I\cup S\), the new row \(M_{q,U}\) on this kernel is the finite localization at \(q\). At every lower level \(a\), inclusion identifies \(S_a(S)\) with \(S_j(S)[p^a]\). This follows from the Kummer conditions, injectivity on global cohomology and the local coinvariant lines at transverse places [1, \S3].
+
+\hdr{A local qualification at bad primes}
+The Tamagawa condition in (iii) concerns rational components. We give the local argument for [2, Lemma 2.6, Remark 2.7 and Proposition 2.9, pp.~1898--1899] because the stronger divisibility over the maximal unramified field used there can fail.
+
+Let \(\ell\ne p\), let \(K/\Q_\ell\) be finite unramified of degree \(d\), and put \(L=\Q_\ell^{\rm ur}\). Write \(\Phi=E(L)/E^0(L)\) for the geometric component group and \(F\) for arithmetic Frobenius over \(\Q_\ell\). Inside \(H^1(K,E[p^m])\) let \(C_m\) be the Kummer image and \(U_m\) the unramified subgroup. For \(m\ge1\),
+\[
+ \frac{C_m}{C_m\cap U_m}\ \simeq
+ \frac{\Phi^{F^d}}{\Phi^{F^d}\cap p^m\Phi},
+ \qquad |C_m|=|U_m|=|E(K)[p^m]|.
+\]
+Indeed \(E(K)\to\Phi^{F^d}\) is onto by Lang's theorem on the identity component of the special fibre and smooth lifting. The group \(E^0(L)\) is \(p\)-divisible by surjectivity on the geometric identity component and Hensel lifting, as \(\ell\ne p\). Thus a point becomes divisible by \(p^m\) over \(L\) exactly when its component does. Now restrict Kummer classes to \(L\). The orders follow respectively from the open pro-\(\ell\) subgroup of \(E(K)\) and equality of the sizes of Frobenius invariants and coinvariants on the finite module \(E[p^m]^{\operatorname{Gal}(\overline{\Q}_\ell/L)}\).
+
+For \(d\) a power of \(p\), (iii) gives \(\Phi[p]^F=0\). Since \(F^d-1=(F-1)^d\) on \(\Phi[p]\), also \(\Phi[p]^{F^d}=0\), so \(C_m=U_m\). The inverse limit gives \(H^1(K,T_pE)=\varprojlim C_m\), entirely unramified, surjecting to every \(U_m\). Indeed the degree-zero groups for the coefficient systems over \(K,L\) are finite at each level so their first derived limits vanish. The other Kummer terms \(H^1(K,E)[p^m]\) have transition \(p\) inside a finite \(p\)-primary group by local duality. For the cartesian assertion under Shapiro, pull back the Kummer condition from \(m\) to 1 over \(K\) by the common target \(H^1(K,E)\). Then pull the unramified condition back to \(\Q_\ell\) by the identical inertia group. This proves the needed assertions on the unramified \(p\)-tower.
+
+\hdr{Why the degree matters}
+Consider Cremona \(46\mathrm a2\), LMFDB \(46.\mathrm a1\) [18], with \(p=5\),
+\[
+            y^2+xy=x^3-x^2-170x-812 .
+\]
+Here \(\Delta_E=2^5 23^2\), \(c_4=8169\) is coprime to \(\Delta_E\), and the tangent cone at the node modulo 2 is \(y^2+xy+x^2\). Thus the types are nonsplit \(\mathrm I_5\) at 2 and \(\mathrm I_2\) at 23, with Tamagawa numbers 1 and 2. See [16, 17] for the component description. Point counts at \(3,5,11\) are \(4,2,10\), respectively (\texttt{Local46.py}). Hence \(a_5=4\), Frobenius at 3 acts irreducibly modulo 5 and that at 11 is a nonidentity transvection. These give (i)--(iii) by the elementary subgroup argument in \S\ref{sec:curve}.
+
+At 2, \(\Phi=\Z/5\) with \(F=-1\). Hence \(E(L)/5E(L)\ne0\), and even \(E(L)[5^\infty]\) maps onto \(\Phi\) since any lift can be adjusted by \(E^0(L)\) to have order dividing 5. For \(d=2\), \(E^0(K)\) has no 5-torsion since the reduced torus has order 3. Thus \(|C_1|=|U_1|=5\) but \(C_1\cap U_1=0\). For arbitrary \(d\) local duality still puts the Tate-module image in \(C_1\). Its unramified part therefore maps to zero here. This illustrates the qualification, with no change to the hypotheses of the present results.
+
+\hdr{The observed valuation}
+By [1, \S5] and [2, Theorems 2.20 and 3.17, Proposition 3.19],
+\[
+  \big(\Delta_j(S)\big)=\Fitt_{0,R_j}\big(S_j(S)^\vee\big)
+\]
+for the Pontryagin dual. A sum of cyclic modules has zeroth Fitting ideal given by the product of its cyclic ideals. Thus
+\begin{equation}
+     \nu_j(\Delta_j(S))=\min\{j,\log_p|S_j(S)|\}.
+ \label{eq:read}
+\end{equation}
+For an alternating matrix over \(R_j\), simultaneous row and column elimination splits off blocks \(p^b J_2\) and a zero block, where \(0\le b<j\) and \(J_{2,12}=1\). Choose an entry of least valuation, make it \(p^b\) and clear the other entries in its two rows by divisibility. Each positive length below \(j\) therefore occurs an even number of times. Odd rank modulo \(p\) forces at least one summand of length \(j\).
+
+\snum{The effect of one prime}\label{sec:step}
+Let \(H=S_j(S)\) have type \(\lambda=(\lambda_1,\ldots,\lambda_r)\) and let \(q\) be fresh. Write \(v:H\to R_j\) for the finite localization there. For \(0\le a\le j\) put
+\[
+  \ell_a=\log_p |H[p^a]|,\qquad s_a=\log_p|v(H[p^a])|.
+\]
+Write \(\ell'_a\) for the corresponding length after adding \(q\).
+
+\thm{Update lemma.}
+At every level simultaneously one has
+\begin{equation}
+ \ell'_a=\ell_a+a-2s_a,\qquad
+ s_a=\max\big(\{0\}\cup\{\min(a,\lambda_i)-V_i:1\le i\le r\}\big).
+ \label{eq:update}
+\end{equation}
+Here \(e_i\) are cyclic generators in a direct sum decomposition,
+\(v(e_i)=p^{j-\lambda_i}a_i\) with \(a_i\in R_{\lambda_i}\), and \(V_i=\nu_{\lambda_i}(a_i)\). The differences \(\ell'_a-\ell'_{a-1}\) count lengths at least \(a\), so the update determines the new type.
+
+\prf The formula for \(s_a\) follows by evaluating \(v\) on \(p^{\max(\lambda_i-a,0)}e_i\).
+Take a core avoiding \(S\) and \(q\). In \eqref{eq:graph} reduce the old matrix modulo \(p^a\), obtaining \(D\) with kernel \(K\). Multiplication by \(p^{j-a}\) identifies \(K\) with \(H[p^a]\). It is enough to take \(a\ge1\). The new matrix has form
+\[
+                  \begin{pmatrix}D&u\\-u^{\mathsf t}&0\end{pmatrix},
+      \qquad |u^{\mathsf t}K|=p^{s_a}.
+\]
+A last coordinate \(t\in R_a\) of a kernel vector must annihilate \(u^{\mathsf t}K\). This is sufficient. Indeed \(\im D\) is the annihilator of \(K\) for the dot product, by inclusion and equality of orders. So \(Dx=-tu\) is solvable. To impose \(u^{\mathsf t}x=0\) as well, use the alternating block decomposition. On a zero block or a block with zero column take \(x=0\) there. On a block \(p^b J_2\) write the column as \(p^c w\) with a unit coordinate in \(w\). Solvability gives \(tp^c=p^b z\). Then \(x=zJ_2 w\) works on this block, since \(J_2^2=-1\) and \(w^{\mathsf t}J_2 w=0\).
+
+There are \(p^{a-s_a}\) allowed values of \(t\). Over each one, the solutions form a translate of \(\ker(u^{\mathsf t}|_K)\), of order \(p^{\ell_a-s_a}\). Multiplication gives \eqref{eq:update}.\done
+
+\hdr{The ideal transition}
+A uniform new row on the ambient free module restricts uniformly to the dual of its kernel. The restriction map is onto, as can be seen in cyclic coordinates by Smith reduction. Thus the ideal transition is given by independent \(V_i\) with
+\begin{equation}
+                 \Prb(V_i\ge b)=p^{-b}\quad(0\le b\le\lambda_i).
+ \label{eq:digits}
+\end{equation}
+At \(a=1\) the rank rises precisely when every \(V_i\) is positive. For actual primes the same criterion holds. Only the distribution of the \(V_i\) needs comparison.
+
+\snum{Mixing independently of the precision}\label{sec:mix}
+The ideal rank transition interchanges the laws \(\pi_0,\pi_1\) of \eqref{eq:pi}. To see this, first leave \(C_p\) unspecified. The displayed weights are summable and adjacent weights satisfy detailed balance, since
+\[
+  \frac{\pi_{e+1}(r+1)}{\pi_e(r)}
+      =\frac{p^{-r}}{1-p^{-r-1}}\quad(r\equiv e\bmod 2).
+\]
+Their two parity sums agree because every move changes parity. Choose the constant to give each sum one. We identify it below. This is also the normalization of [4, \S2].
+
+\hdr{Lifting the two rank distributions}
+Take a uniform alternating matrix over \(R_j\) and condition on its full reduction modulo \(p\), of nullity \(r\). Make a change of basis over the residue field splitting a nonsingular block and a zero block, and lift the change. Congruence preserves the uniform law of the higher digits since it is an invertible linear operation on alternating matrices. In the new coordinates the lower block is uniform in \(p\Alt_r(R_j)\), even given both other blocks. Eliminating the invertible block subtracts a fixed alternating matrix divisible by \(p\) from this lower block. Its Schur complement has the same uniform distribution.
+
+The resulting kernel law depends only on \(r\). To start at this conditional law one may take size \(r\) with zero reduction. Add a uniform border. Even upon specifying the entire new reduction, the higher digits of the enlarged matrix remain uniform. Hence, conditional on the new rank modulo \(p\), the kernel type has the corresponding lifted law. This proves that the ideal transition interchanges \(\mu_{0,j},\mu_{1,j}\).
+
+\hdr{A coupling through zero}
+Let \(T_m^*\) be the time to zero from rank \(m\). We give a bound that also applies to the weighted search later. Suppose that before absorption the conditional up probability differs from \(p^{-r}\) by at most \(\e_h\) at step \(h\), with \(\sum_h\e_h\le1/64\), and is at most \(0.21\) at positive ranks. Put upward indicators equal to zero after absorption. In the first \(m\) trials their conditional probabilities are bounded by \(p^{-(m-h+1)}+\e_h\), with sum \(<0.27\). Survival past \(m+2s\) requires at least \(s+1\) upward steps. Applying Markov's inequality to three raised to the number of upward steps gives
+\begin{equation}
+ \Prb(T>m+2s)\le
+ \frac{\exp(0.54)(1.42)^{2s}}{3^{s+1}}
+       <0.58\cdot0.68^s.
+ \label{eq:dom}
+\end{equation}
+Indeed, for an indicator of conditional mean \(b\) the corresponding conditional factor is \(1+2b\). No independence is needed.
+
+Couple two ideal chains, one at an arbitrary type of rank \(m\), the other started with law \(\mu_{m,j}\). Use the same uniform variable for the two rank moves and then draw the types conditionally, keeping equal states together. Ranks of the same parity cannot cross. When the larger hits zero the types coincide. Thus after \(m+s\) moves the distance to \(\mu_{2m+s,j}\) is at most
+\begin{equation}
+      \pi_m\{r>\floor{s/2}\}+0.58\cdot0.68^{\floor{s/4}} .
+ \label{eq:mix}
+\end{equation}
+For initial second rank at most \(m+\floor{s/2}\) this follows by \eqref{eq:dom}, and the displayed exceptional probability is a looser bound. At \(m-s\ge0\) the distance to the corresponding parity law is at least \(1-\pi_{2m-s}\{r\ge s\}\), because the rank is still at least \(s\). Both estimates are uniform in \(j\).
+
+\hdr{Even sizes and Pfaffians}
+Start the ideal process at the empty type. After \(2m\) steps we can take the matrix to be a Haar alternating matrix over \(\Z_p\) reduced modulo \(p^j\), with independent Haar entries above the diagonal. In the first row the least valuation among its \(2m-1\) independent entries has the law of \(G_m\) in \eqref{eq:geom}. By an invertible change on the other coordinates, depending only on the first row, turn this row off the diagonal into a generator of its ideal followed by zeros. The alternating matrix on the other coordinates remains Haar. Expansion of the Pfaffian in the first row leaves a Haar block of size \(2m-2\). Iteration proves
+\begin{equation}
+ \ordp\det D_{2m}\ \overset{\mathrm{law}}{=}\ 2\sum_{i=1}^m G_i .
+ \label{eq:finite}
+\end{equation}
+The determinant here is taken before reduction. In particular it is a unit with probability \(\prod_{i=1}^m(1-p^{1-2i})\). By \eqref{eq:mix} at \(j=1\), this identifies the normalization in \eqref{eq:pi}. At any fixed level \(j\) the determinant valuation truncated at \(j\) is the similarly truncated kernel length by Smith reduction. The infinite sum in \eqref{eq:geom} is finite almost surely by summability of the probabilities \(\Prb(G_i>0)\). Taking the limit gives exactly \eqref{eq:geom} under \(\mu_{0,j}\), an identity for each \(j\).
+
+\hdr{Tightness with the level allowed to grow}
+Given \(\epsilon>0\), a single bound \(B_\epsilon\) works for all \(e,j\). For each such pair there is a list of at most \(B_\epsilon\) types carrying \(\mu_{e,j}\)-mass at least \(1-\epsilon\). Indeed, first bound \(r\) using \eqref{eq:pi}. Use one \(p\)-adic alternating matrix of each remaining size to produce all reductions of \(pD\). Almost surely it has maximal rank, by \eqref{eq:finite} on its largest even principal corner. All finite invariant exponents are then bounded outside an event of arbitrarily small probability, since only finitely many sizes are in play. Reduction truncates each of them at \(j\) and sends a zero diagonal position in Smith form to length \(j\). This gives the asserted bound.
+
+\snum{Localization at a random rational prime}\label{sec:prime}
+The following comparison will be used conditionally on all earlier draws. Let \(A\) be a multiple of \(\rad(pN)\), including all forbidden primes. Let \(\HH\subset H^1(\Q,T_j)\) be a finite subgroup of order at most \(p^b\), unramified outside \(A\). Put
+\[
+             g_j=|\GL_2(R_j)|,\qquad g_0\ge g_j p^{2b}.
+\]
+We need events that the localization is zero on specified subgroups. The uniform reference law is that of a uniform element of \(\Hom(\HH,R_j)\). All tests are invariant under a common unit on the target.
+
+\hdr{The field used to count primes}
+Here are the ingredients of [1, \S\S8--10]. The image on \(T_j\) is full. Put \(K=\Q(T_j)\), let \(U\) be the upper unitriangular subgroup and \(F=K^U\), so \([F:\Q]=d_j\). The extension \(D/\Q\) cut out by the torsion action and cocycles for cyclic generators of \(\HH\) has degree \(g_j|\HH|^2\) and is unramified outside \(A\). Over \(F\) there is a surjection
+\begin{equation}
+ \Gal(D/F)\longrightarrow \F_p\oplus\Hom(\HH,R_j),\qquad
+                   \sigma\longmapsto(\gamma,\beta).
+ \label{eq:quot}
+\end{equation}
+The first coordinate is the upper entry modulo \(p\). For a generator \(c_i\) of order \(p^{b_i}\), use its unique preimage in \(H^1(\Q,T_{b_i})\) by global pullback. The second translation coordinate for this cocycle is multiplied by \(p^{j-b_i}\) in \(R_j\) to give \(\beta(c_i)\).
+
+For clarity, the translation subgroup is full because the order-\(p\) classes \(p^{b_i-1}c_i\) remain independent upon restriction to \(K\). Inflation--restriction gives this since the central \(-1\) kills the relevant \(H^1\) by acting with opposite signs. A proper residual translation image would be killed by a nonzero equivariant map to \(T_1\) from a sum of copies of this simple module. Its scalar coefficients would give a dependence. Lifting by Nakayama gives the full image and proves \eqref{eq:quot}. The upper unitriangular action fixes the second translation coordinates.
+
+\hdr{Projecting to rational primes}
+At a degree-one prime in \(F\) over \(q\nmid A\), \(\gamma\ne0\) gives \(q\in\PP_j\). Then \(\beta\) is its finite localization up to one unit, by projection onto Frobenius coinvariants. Conversely, for \(q\in\PP_j\) the Frobenius is conjugate to the element of \(U\) with upper entry 1. Its fixed module contains a primitive vector, its determinant is 1 in \(R_j\), and a nonunit upper entry would give too many fixed vectors. All unit upper entries are conjugate.
+
+The number of fixed cosets in \(\GL_2(R_j)/U\) for this Frobenius is
+\[
+  \frac{p^j\varphi(p^j)\cdot\varphi(p^j)}{|U|}=\varphi(p^j)^2 .
+\]
+The two factors in the numerator are the centralizer order and the size of the intersection of the class with \(U\). Every such coset gives a degree-one prime with \(\gamma\ne0\). The multiplicity is constant. Therefore conditioning the prime-ideal counts on \(\gamma\ne0\) gives exactly the desired rational-prime law for either choice of weights. The auxiliary subgroup \(\HH\) plays no role in the sampling rule.
+
+\snum{Two bounds for a subgroup event}\label{sec:counts}
+For an additive subgroup of the target of \eqref{eq:quot} let \(M\) be the field fixed by its inverse image. Write \(d=d_j\), \(h=[M:\Q]\). A degree-one prime in \(F\) away from \(A\) lies in the event exactly when it splits completely in \(M/F\). The unconditioned uniform probability is \(1/[M:F]\). By [1, \S9],
+\begin{equation}
+                      \log|\Disc M|\le h\log(A g_0).
+ \label{eq:disc}
+\end{equation}
+Indeed, for each ramified rational prime the different exponent is bounded locally by \(e-1+e\,\op{ord}_q(e)\), where the ramification index \(e\) divides \([D:\Q]\). One first uses \([D:\Q]\) in the logarithm and then its upper bound \(g_0\).
+
+\hdr{Uniform weights}
+Assume ERH. Give each degree-one prime of \(F\) of norm at most \(X\) outside \(A\) weight \(1/\Li(X)\), where \(\Li(X)=\int_2^X\dd t/\log t\). The mass of a subgroup event differs from its unconditioned uniform probability by at most
+\begin{equation}
+     e_X\ll d\,(\log(A g_0)+\log X)\log X/\sqrt X
+       \qquad(X\ge100).
+ \label{eq:plain}
+\end{equation}
+To see this, Corollary 1.2 of [7] gives, for the prime-ideal Chebyshev function,
+\[
+ |\psi_M(x)-x|\ll\sqrt x\log x
+             \big(\log|\Disc M|+h\log x\big).
+\]
+Removing prime powers and residue degrees above one costs \(O(h\sqrt x)\) by grouping over rational powers as in [1, \S9]. Excluding primes over \(A\) costs at most \(h\log A\). Partial summation gives a count of the eligible degree-one primes of \(M\) equal to
+\[
+             \Li(X)+O\big(h\sqrt X\,(\log(A g_0)+\log X)\big).
+\]
+The bounded initial interval contributes \(O(h)\). Divide by \([M:F]\Li(X)\) and use \(h/[M:F]=d\). All constants are absolute.
+
+\hdr{Smoothed weights}
+Again assume ERH and take \(X\ge3\). For the explicit search, use \((X-q)\log q\) at norm \(q<X\), normalizing before conditioning by \(X^2/2\). The corresponding error bound is
+\begin{equation}
+             e_X=8d\{\log(A g_0)+2\}/\sqrt X .
+ \label{eq:smooth}
+\end{equation}
+In fact the estimate in [1, \S10] from [8, Theorem 1.1] only uses the discriminant bound and complete splitting. It therefore applies to every subgroup here, including several simultaneous vanishing requirements.
+
+\hdr{Conditional probabilities}
+To impose \(\gamma\ne0\) subtract the subgroup with \(\gamma=0\) from the event in the \(\beta\)-coordinates. Its numerator and denominator each have error at most \(2e_X\) before division. Whenever \(1-1/p>2e_X\), the conditional error is at most
+\begin{equation}
+                    \frac{4e_X}{1-1/p-2e_X}.
+ \label{eq:error}
+\end{equation}
+All these estimates hold for any fixed past leading to the indicated \(A\).
+
+\snum{The last few draws}\label{sec:last}
+\subsection{One set}
+\prf We prove Theorem A. Reveal the primes in a uniform random order. The estimates below allow an additional set of forbidden primes from a second sample. At every step we have
+\[
+  \log A\le \log(pN)+2k\log X,\qquad \log g_j=O(\log X).
+\]
+For each fixed \(b\), \eqref{eq:range} makes \eqref{eq:plain} and \eqref{eq:error} tend to zero uniformly, taking \(g_0=g_jp^{2b}\). In particular there are eligible primes after any such exclusions. The current modified classes are unramified outside \(A\).
+
+Let \(r_t\) be the rank modulo \(p\) after \(t\) draws. At positive rank an upward move requires vanishing on even a single specified nonzero class of order \(p\). Taking \(b=1\) bounds the conditional up probability by \(1/p+o(1)\le0.21\) for large \(X\). At zero the next rank is one. Hence
+\begin{equation}
+ \Ex(2^{r_{t+1}}\mid\text{past})\le0.815\cdot 2^{r_t}+2,\qquad
+                     \Ex 2^{r_t}\le 2^n+12 .
+ \label{eq:tight}
+\end{equation}
+The coefficient is \(2\cdot0.21+0.79/2\).
+
+At bounded rank \(r\), the actual next type is within \(o(1)\) of the ideal update, uniformly in the past. To prove this, fix an integer \(a_0\ge1\). Temporarily cap each \(V_i\) at \(a_0\). A joint test \(V_i\ge w_i\), with \(0\le w_i\le\min(a_0,\lambda_i)\), asks for vanishing on the subgroup generated by \(p^{\lambda_i-w_i}e_i\). It has order \(p^{\sum_i w_i}\). Thus \(b=ra_0\) suffices for all joint tests. Inclusion-exclusion compares the bounded number of cells of the capped vector. Under either law the probability that a coordinate of length at least \(a_0\) reaches the cap is at most \(r(p^{-a_0}+o(1))\), by a union bound. Letting \(X\) grow first and then \(a_0\) proves the assertion by \eqref{eq:update}.
+
+Choose \(R\) so large that \((2^n+12)2^{-R}\) is small. Now fix \(L>R\) and look only at the last \(L\) transitions. With the indicated exception the starting rank is at most \(R\), so every rank in the window is at most \(R+L\). Conditional on this starting history one can couple to the ideal chain with error \(o(1)\) over the window. By \eqref{eq:mix} the remaining distance can be made arbitrarily small by choosing \(L\) large after \(R\), before taking \(X\) large. This proves \eqref{eq:type}. Apply \eqref{eq:read} and the parity and Pfaffian computations of \S\S\ref{sec:graph} and \ref{sec:mix}.\done
+
+\subsection{A histogram from one pool}
+\prf For Theorem B we still have \(k\to\infty\) and the height condition in \eqref{eq:range}. Given the random pool take two independent uniform \(k\)-subsets. Average over the pool. Conditional on the size of the intersection, the common part and the two private parts are now a uniform triple of disjoint sets of the specified sizes. The size \(w\) of each private part has hypergeometric law, with
+\[
+            \Ex w=\frac{k(m-k)}m,\qquad
+            \op{Var}(w)\le\Ex w .
+\]
+Thus \(w\to\infty\) in probability.
+
+Reveal the common part, then the first private part, then the second, each in random order. The two paths start their private segments at the same group. The first private set merely enlarges the forbidden list for the second draw sequence. At the split the rank is at most a fixed \(R_0\) except with probability at most \((2^n+12)2^{-R_0}\). For every such bounded starting rank the estimate \eqref{eq:tight} holds along each private segment with \(2^{R_0}+12\), even conditional on the first private set for the second segment. The last-\(L\) argument applies as soon as \(w\ge L\), with the enlarged forbidden list already allowed. Conditioning successively gives joint distance \(o(1)\) from \(\mu_{n+k,j}^{\otimes 2}\).
+
+For a type \(\lambda\), the first and second moments of its histogram mass are the one-sample probability and the two-sample probability of seeing it twice. The variance therefore tends to zero uniformly in the cell. On the bounded lists from \S\ref{sec:mix} we may sum the errors in probability. The expected mass off such a list is at most \(\epsilon+o(1)\) by Theorem A. Markov's inequality and then \(\epsilon\downarrow0\) prove the assertion for total variation. Passing to valuations cannot increase this distance.\done
+
+\snum{A comparison of whole paths}\label{sec:path}
+For Theorem C we need small error at every step, without restricting the rank. Keep the lengths in decreasing order and use the natural valuations \(V_i\) in \eqref{eq:digits} up to \(\lambda_i\), with no further cap. Define
+\[
+           m_i=\min_{1\le l\le i}V_l .
+\]
+Replacing \(V_i\) by \(m_i\) in \eqref{eq:update} leaves every \(s_a\) unchanged. Indeed an earlier index attaining \(m_i\) has at least as large a length and already supplies the resulting term or a larger one.
+
+The positive part \(m_1,\ldots,m_u\) of the list is a partition of \(w=\sum_i m_i\). For the given type it determines just one event, possibly empty. Require \(V_i\ge m_i\) for \(i\le u\), with equality at the first positive entry and at every strict drop among positive entries. If \(u<r\), also require \(V_{u+1}=0\). The empty list is allowed. Under the ideal law this event has probability at most \(p^{-w}\).
+
+The distinct positive records have sum at most \(w\), so their number is at most \(\floor{\sqrt{2w}}\). Expand each equality by subtracting the event with threshold higher by one. This uses at most \(2^{1+\floor{\sqrt{2w}}}\) subgroup events with exponent bound
+\[
+                     b\le w+1+\floor{\sqrt{2w}} .
+\]
+This follows from the joint tests in \S\ref{sec:last}. Thresholds above the length give empty events.
+
+\hdr{Counting the comparisons}
+For \(w\ge1\) the partition count is at most \(\exp(3\sqrt w)\). In fact at \(z=1/\sqrt w\) the logarithm of \(\prod_{h\ge1}(1-\ee^{-zh})^{-1}\) is \(\sum_{l\ge1}1/(l(\ee^{zl}-1))\le2/z\), and extracting a coefficient costs at most \(\ee^{zw}\).
+
+Given \(0<\tau\le1/8\), take the least integer \(B\ge16\) with \(4\cdot5^{-B/2}\le\tau\), and put
+\begin{equation}
+ L_B=2(B+1)2^{5\ceil{\sqrt B}+\floor{\sqrt{2B}}},\qquad
+ b_B=B+1+\floor{\sqrt{2B}} .
+ \label{eq:budget}
+\end{equation}
+The ideal mass above \(B\) is at most \(\sum_{w>B}5^{-w/2}\le\tau/2\), since \(3\sqrt w\le w(\log 5)/2\) there. Up to \(B\) there are at most \(L_B\) subgroup comparisons counting multiplicity, all with \(b\le b_B\). If each conditional error is at most \(\tau/(2L_B)\), the next type has distance at most \(\tau\) from its ideal law. Indeed, total variation is the sum of the positive deficits relative to the ideal masses. We charge the full ideal tail and bound the other deficits by the sum of comparison errors.
+
+\hdr{Uniform draws}
+Under \eqref{eq:pathrange} take \(\tau=1/(k\log X)\) for large \(X\). Then \(b_B=O(\log X)\), \(L_B=X^{o(1)}\) and \(\log(g_jp^{2b_B})=O(\log X)\). Equation~\eqref{eq:error} with \eqref{eq:plain} is \(O(d_j k\log^2 X/\sqrt X)=O(X^{-c}/k)\), small enough uniformly in the history. Coupling step by step up to a first discrepancy costs at most \(k\tau=1/\log X\). This proves the first assertion of Theorem C.
+
+\snum{A sequence with explicit cutoffs}\label{sec:cut}
+For integers \(A_0,g_0,D_0,H\ge1\), put
+\begin{align}
+ R_0&=\floor{\log_2(A_0g_0)}+3,\qquad
+ C=2D_0(R_0+2H),\qquad l=\ceil{\log_2 C},\notag\\
+ X&=\XX(A_0,g_0,D_0,H)=\big[D_0(R_0+4Hl)\big]^2 .
+ \label{eq:cut}
+\end{align}
+Here \(A_0\) includes \(pN\) up to radical. Let \(A\) be \(A_0\) times at most \(H\) previously excluded primes below \(X\). Then
+\[
+  \sqrt X\le Cl\le C^2,\quad
+  \log X\le4\log C\le4l,\quad
+  \log(Ag_0)+2\le R_0+H\log X\le\sqrt X/D_0.
+\]
+Thus \eqref{eq:smooth} gives \(e_X\le8d_j/D_0\).
+
+Draw \(q\in\PP_j\), \(q\nmid A\), \(q<X\), with weight \((X-q)\log q\). The cutoffs used below ensure positive total weight by \eqref{eq:error} and its denominator estimate. This rule requires only finite field tests on \(E\) and computable real weights. A uniform random bit stream selects an interval of the cumulative weights almost surely, by refining bounds on its endpoints. No localization or modular symbol is needed to choose the prime.
+
+\hdr{The infinite path in Theorem C}
+Fix \(j\) and the given \(\delta\). At step \(h\ge1\) set
+\begin{equation}
+ f_h=h(1+\ceil{\log_2 h})^2,\qquad
+          \tau_h=\delta/(2f_h).
+ \label{eq:steps}
+\end{equation}
+Grouping by \(\ceil{\log_2 h}\) gives \(\sum 1/f_h\le\sum_{v\ge1}1/v^2<2\). Use \(B\) from \eqref{eq:budget} for \(\tau_h\) and choose \eqref{eq:cut} with
+\[
+ A_0=\rad(pN),\qquad g_0=g_jp^{2b_B},\qquad
+ D_0=\ceil{256d_j L_B/\tau_h},\qquad H=h .
+\]
+The cutoffs are nondecreasing. All earlier choices may therefore be excluded. Now \(e_X\le\tau_h/(32L_B)\) and \eqref{eq:error} is less than \(\tau_h/(2L_B)\). By \S\ref{sec:path} we may couple at this step with error at most \(\tau_h\). The chance of any disagreement along the infinite path is bounded by the sum of these errors, at most \(\delta\).
+
+\hdr{Eventual agreement}
+A bound by a fixed \(\delta\) alone does not give the asserted almost sure frequency. Use a second ideal chain with initial law \(\mu_{n,j}\), stationary under the two-step shift. At each step generate an ideal update from the current actual type and another from this second chain. Couple their ranks by a common independent uniform variable and keep identical types together as in \S\ref{sec:mix}. Now draw the actual update by a maximal coupling with the first ideal update, conditioning on its generated value. Draw the prime conditionally given the actual update. This construction preserves each required law. Only finitely many actual updates disagree with their ideal proposals almost surely, by summability.
+
+For each deterministic starting time and every starting rank the subsequent ideal rank recursion with these uniform variables hits zero almost surely by \eqref{eq:dom}. The assertion holds simultaneously for this countable set of starts. Hence after the last discrepancy the upper of the two ranks eventually hits zero. Both types are then empty and agree thereafter.
+
+For the second chain the successive excursions from the empty type are independent and identically distributed. Their mean length is finite by \eqref{eq:dom} applied after the first step to rank one. Thus unit frequency is constant almost surely by the strong law, including after any initial delay. The unit indicators have means alternating between \(C_p\) and zero. Bounded convergence applied to their empirical averages identifies the limit with the limit of their expected averages. The frequency is \(C_p/2\), and eventual agreement transfers it to the actual process. This completes the proof of Theorem C.\done
+
+\snum{Stopping at the first unit}\label{sec:first}
+Use \eqref{eq:steps}, test the empty set and stop immediately at a unit. Before step \(h\) of an ongoing search let \(K_h\) be the least integer with \(p^{K_h}\ge4 f_h/\delta\). For the next weighted draw use \eqref{eq:cut} with
+\begin{equation}
+ A_0=\rad(pN),\quad g_0=g_jp^{2K_h},\quad
+ D_0=\ceil{256d_j f_h/\delta},\quad H=h .
+ \label{eq:small}
+\end{equation}
+Append the prime and test the enlarged set. These cutoffs again cover every earlier draw. Neither the current rank nor \(n\) occurs in the rule.
+
+\hdr{Comparison until absorption}
+For positive rank \(r\le K_h\) apply \eqref{eq:error} with \(b=r\) to the vanishing of the localization on the entire residual group. Since \(e_X\le\delta/(32f_h)\), the up probability differs from \(p^{-r}\) by at most \(\delta/(4f_h)\). For \(r>K_h\) test vanishing on a subspace of dimension \(K_h\). Both up probabilities are then in
+\[
+           [0,p^{-K_h}+\delta/(4f_h)]\subset[0,\tau_h].
+\]
+The discrepancy is at most \(\tau_h\) in all cases. These tests are used only for the estimates.
+
+Coupling the two rank paths until a first discrepancy proves the distance bound for the stopping times in Theorem D. The first possible hit is at \(n\) with all moves down, giving the stated product for the ideal process. Parity is forced. Since \(1/p+\tau_h\le0.21\), \eqref{eq:dom} proves \eqref{eq:tail} and almost sure termination for every permitted \(\delta\).
+
+\hdr{The mean}
+For \(r\ge1\) set
+\begin{equation}
+ d'_r=1+2\sum_{k\ge r}\prod_{a=r}^k\frac1{p^a-1},\qquad
+                 V(r)=\sum_{i=1}^r d'_i,\quad V(0)=0 .
+ \label{eq:potential}
+\end{equation}
+We have \((1-p^{-r})d'_r-p^{-r}d'_{r+1}=1\). Every factor after the first in the product is at most \(1/24\), whence
+\[
+ d'_r-1\le\frac{48}{23(p^r-1)},\qquad
+ 0\le V(n)-n\le\frac{48}{23}\left(\frac14+
+                   \frac{25}{24}\sum_{r\ge2}5^{-r}\right)<0.631 .
+\]
+In particular \(d'_r+d'_{r+1}<4\). At every active step the conditional mean decrease of \(V\) differs from one by at most \(4\tau_h\). Sum up to a bounded time with the chain stopped at zero. The remaining expected potential tends to zero by \eqref{eq:tail} and the rank bound \(n+h\). Consequently
+\begin{equation}
+ \Ex T^*=V(n),\qquad |\Ex T-V(n)|\le4\delta .
+ \label{eq:mean}
+\end{equation}
+For \(\delta=1/256\) this gives \eqref{eq:time}. The procedure uses exactly \(T+1\) tests up to this point, including the empty test when \(n=0\).
+
+\snum{The exact waiting law in the ideal model}\label{sec:renewal}
+In this section write \(u=1/p\), \(a_s=\prod_{i=1}^s(1-u^{2i-1})\) and
+\begin{equation}
+ U_n(z)=\sum_{s\ge0}a_s\prod_{i=1}^n(1-u^{2s+i})\,z^s .
+ \label{eq:visits}
+\end{equation}
+Start the ideal rank chain at \(n\), and set \(Y_n=(T^*-n)/2\). Then
+\begin{equation}
+                 \Ex z^{Y_n}=U_n(z)/U_0(z)
+ \label{eq:renew}
+\end{equation}
+as formal power series.
+
+\prf Begin with the zero alternating matrix of size \(n\) over \(\F_p\). Its nullity process under uniform bordering has the required transition. After \(n+2s\) additions the cross matrix of size \(n\) by \(n+2s\) must have full row rank for the whole matrix to be nonsingular. The probability is the product over \(i\) in \eqref{eq:visits}, by choosing successive independent rows. Given full rank, change basis in the added coordinates so that the cross matrix is \([1_n\ 0]\), with \(1_n\) the identity. The block on the added coordinates is still uniform alternating. The whole matrix is now nonsingular precisely when its last \(2s\) principal block is nonsingular, by solving the first \(n\) equations and then the next \(n\). This has probability \(a_s\) by \eqref{eq:finite}. Thus \eqref{eq:visits} counts all visits to zero. Renewal at the first one gives \eqref{eq:renew}, including \(n=0\).\done
+
+\hdr{The limiting excess}
+By the strong Markov property, \(Y_n\) has the law of a sum of independent nonnegative integer variables, one for each passage from \(i\) to \(i-1\), \(1\le i\le n\). Each variable is half the passage time minus one half. On a common space these sums increase to a variable \(Y\) finite almost surely by \eqref{eq:mean}. In particular
+\[
+  \sup_n\Prb(Y_n\ge s)=\Prb(Y\ge s),\qquad
+             2\Ex Y=\sum_{r\ge1}(d'_r-1).
+\]
+Write \((a;b)_m=\prod_{i=0}^{m-1}(1-ab^i)\), also for \(m=\infty\) by limits. For \(|z|<1\) and \(0<b<1\),
+\[
+          \frac1{(z;b)_\infty}=\sum_{k\ge0}\frac{z^k}{(b;b)_k}.
+\]
+Multiplying by \(1-z\) gives the coefficient recursion and constant term one. Since \(a_s\prod_{i>2s}(1-u^i)=(u;u)_\infty/(u^2;u^2)_s\) and \(a_s=C_p/(u^{2s+1};u^2)_\infty\), we obtain
+\begin{align}
+ U_\infty(z)&=\lim_{n\to\infty}U_n(z)
+              =\frac{(u;u)_\infty}{(z;u^2)_\infty},\notag\\
+ U_0(z)&=C_p\sum_{k\ge0}
+       \frac{u^k}{(u^2;u^2)_k(1-zu^{2k})} .
+ \label{eq:mero}
+\end{align}
+The limit and interchange of sums here follow by absolute convergence. The quotient \(U_\infty/U_0\) is the generating function of \(Y\) near zero.
+
+\hdr{A sharp tail}
+Both expressions in \eqref{eq:mero} continue meromorphically with simple poles at \(p^{2k}\), \(k\ge0\), by local uniform convergence off the poles. The imaginary part of \(U_0\) has the sign of that of \(z\) for nonreal \(z\). On the real line it is positive below one and its derivative is positive away from the poles. It runs from \(-\infty\) to \(+\infty\) between successive poles. Thus there is exactly one simple zero in each gap and no others. Denote the first by \(\rho\in(1,p^2)\).
+
+The common poles are removable in the quotient. With \(R=(\rho+p^2)/2\), subtracting the first principal part and using Cauchy's bound on \(|z|=R\) gives
+\begin{align}
+ \Prb(Y=s)&=-\frac{U_\infty(\rho)}{\rho U'_0(\rho)}
+                    \rho^{-s}+O_p(R^{-s}),\notag\\
+ \sup_n\Prb(Y_n\ge s)&=-\frac{U_\infty(\rho)}{(\rho-1) U'_0(\rho)}
+                    \rho^{-s}+O_p(R^{-s}).
+ \label{eq:sharp}
+\end{align}
+Both leading constants are positive since \(U_\infty(\rho)<0\). This sharp asymptotic concerns the ideal process. The arithmetic comparison at a fixed \(\delta\) is additive and need not resolve such small probabilities.
+
+\snum{Counting all the queries}\label{sec:recover}
+We finish Theorem D. A query returns a unit value of \(\Delta_j\) or a report that it is a nonunit. This includes failed attempts. Primitive roots at reused primes must remain fixed.
+
+\hdr{Reducing the first core}
+At a current core \(I\) try deleting two indices \(i,l\) at a time. If the result is a core, keep the deletion and start again. Stop when no pair works. By \eqref{eq:graph} with this current core, the deletion works exactly when \(M_{il}\) is a unit. Thus at termination \(M_I\equiv0\bmod p\) and its nullity gives \(n=|I|\). This argument works in every order. The final verification uses the negative tests.
+
+There are \(J=(T-n)/2\) deletions. The cost is at most \((J+1)T^2\), of expectation \(O((n+1)^2)\) since \(T=n+2J\) and \eqref{eq:tail} bounds the first three moments of \(J\) by absolute constants. If \(n\le1\), the alternating block is zero even over \(R_j\), giving \(S_j=R_j^n\).
+
+\hdr{The data at a minimal core}
+Suppose \(n\ge2\). Write \(B=M_I\), \(m_{ix}=M_{ix}\), \(H_{xy}=M_{xy}\) for \(i\in I\), \(x,y\notin I\). A pair of new primes \(x,y\) covers \(i,l\) if replacing one of \(i,l\) by one of \(x,y\) in all four ways, and replacing both, gives five units. By [1, \S\S10--11], this means that the four entries and their two-by-two determinant are units. Write \(U_{ix},U_{il,xy}\) for those single and double values divided by \(\Delta_j(I)\). Then
+\begin{align}
+ A'&=\frac{U_{iy}U_{lx}}{U_{ix}U_{ly}}=\tau^2,&
+ F'&=\frac{U_{il,xy}}{U_{ix}U_{ly}}=(1-\tau-\eta)^2,\notag\\
+ \tau&=\frac{m_{iy}m_{lx}}{m_{ix}m_{ly}},&
+ \eta&=\frac{B_{il}H_{xy}}{m_{ix}m_{ly}}\in pR_j .
+ \label{eq:sign}
+\end{align}
+Here the identity for unit residues uses the determinant formula of [1, \S6], beyond the valuation statement \eqref{eq:read}. The congruence \(\tau\equiv(1+A'-F')/2\bmod p\) chooses the unique lift of the first unit square root. Lift the other from \(1-\tau\bmod p\). This gives \(\eta\). The extra test on \(I\cup\{x,y\}\) is positive precisely when \(H_{xy}\) is a unit. With this condition, \(\nu_j(\eta)=\nu_j(B_{il})\).
+
+\hdr{Two batches}
+Let \(K=\binom n2\) and take the least integer \(L\) with \(4K(39/40)^L\le1\). Use \eqref{eq:cut} and the same weights as before, now with
+\[
+ A_0=\rad(pN m_I),\qquad g_0=g_jp^{10},\qquad
+                   D_0=32768d_j,\qquad H=4L.
+\]
+Use distinct primes across both retained batches. The coverage estimate of [1, \S10] applies verbatim because \eqref{eq:smooth} gives \(e_X\le1/4096\). For any one or two target pairs, possibly meeting, each trial of two successive primes covers the targets and passes the extra test with conditional probability at least \(1/40\). This is uniform in the past before the trial. The sampling law is independent of the targets.
+
+In the first batch of at most \(L\) trials, query only still unresolved targets and require the extra test. With one success per target we know every valuation of \(B\). If their minimum is \(j\) we are done. Otherwise fix a pivot pair \(a,b_*\) attaining the minimum \(s\). At the start of the second batch mark all \(K\) targets unresolved again, including the pivot and all entries of valuation \(j\). For each request retain a witness covering both the target and the pivot and passing the extra test.
+
+Each batch fails with probability at most \(K(39/40)^L\le1/4\) by a union bound. On failure discard just that batch and repeat it using fresh randomness with its original exclusions. Primes from discarded batches can recur. For each target the expected number of active trials in one run is at most \(\sum_{t\ge0}(39/40)^t=40\), and each costs at most eleven queries. The expected cost including repeats is \(O(K)\) per batch by conditioning on each start. The size \(L\) bounds the number of trials in a run, not the cost assigned to every target.
+
+\hdr{Combining successful trials}
+For completeness, normalize \(m_{ax}=1\) on the columns of the retained second batch used as witnesses. For each \(i\ne a\) the witness for \(a,i\) supplies two references \(h,h'\) with distinct nonzero residues modulo \(p\) in row \(i\). Normalize \(m_{ih}=1\) by simultaneous scaling of row and column \(i\). Then \(\tau_{ai,xh}=m_{ix}/m_{ih}\) whenever covered. First read \(m_{ih'}\), then compare each other unit to a reference with different residue, trying both if necessary. At most \(2nL\) single and \(4nL\) double queries suffice even counting failures.
+
+For a joint witness multiply the two \(\eta\)'s in \eqref{eq:sign} by their respective denominators. The results are \(B_{il}H_{xy}\) and \(B_{a b_*}H_{xy}=p^s v\). Divide the first by any unit \(v\) solving the second equation. Changing the lift by an element of \(p^{j-s}R_j\) has no effect since \(B_{il}\in p^sR_j\). Writing \(B_{a b_*}=p^s c\) for one fixed unit \(c\), the answer is always \(B_{il}/c\). Thus the kernel, and hence \(S_j\), is recovered up to isomorphism as in [1, \S12].
+
+Since \(nL=O(n^2)\), adding the first \(T+1\) tests and the deletion cost gives the expected bound. The only degree above \(n\) after deletion is \(n+2\). Every accepted result follows from exact identities. ERH was used for the sampling guarantees.\done
+
+\snum{What a finite computation decides}\label{sec:scope}
+Let \(S_\infty=\Sel_{p^\infty}(E/\Q)\) be the full classical Selmer group and let \(c\) be its \(\Z_p\)-corank. Write \(m_j\) here for the number of lengths equal to \(j\) in \(S_j\). We have
+\begin{equation}
+ c\le b\quad\Longleftrightarrow\quad
+                 m_j\le b\ \text{for some } j\ge1
+ \label{eq:corank}
+\end{equation}
+for every nonnegative integer \(b\).
+
+\prf Pullback gives \(S_j=S_\infty[p^j]\). For example take direct limits of the finite-level inclusions from \S\ref{sec:graph} with the classical conditions. The Kummer sequences identify this direct limit with the full group, since the point terms tend to \(E(\Q)\otimes\Q_p/\Z_p\) and the quotient terms exhaust \(\Sha(E/\Q)[p^\infty]\). The compact pro-\(p\) dual is finitely generated over \(\Z_p\), since its reduction has dimension \(n\). Indeed, lifts of a basis generate a closed submodule with quotient equal to its own \(p\)-multiple. Every finite \(p\)-group quotient of that quotient is therefore zero. By the structure theorem,
+\[
+ S_\infty\simeq(\Q_p/\Z_p)^c\oplus\bigoplus_i R_{a_i},
+ \qquad m_j=c+\#\{i:a_i\ge j\}
+\]
+with finitely many \(a_i\). This proves \eqref{eq:corank}. All lengths below \(j\) occur with even multiplicity, so \(m_j\equiv n\bmod 2\) and \(c\equiv n\bmod 2\).\done
+
+\hdr{Low corank}
+Run Theorem D at \(j=1,2,4,8,\ldots\), stopping when \(m_j\le1\). Under ERH the procedure stops almost surely exactly in the case \(c\le1\), and then \(c=m_j\) by parity. Put \(a=\max(\{0\}\cup\{a_i\})\). In the terminating case at most \(1+\ceil{\log_2(a+1)}\) levels are needed, so the expected number of queries is
+\[
+              O\big((n+1)^2(1+\log(a+1))\big).
+\]
+There is no assertion of a finite negative decision by this procedure.
+
+With the external theorem [10, Theorem 1.1] as input, a successful stop gives algebraic and analytic rank \(c\), finite \(\Sha(E/\Q)\) and the exact Birch--Swinnerton-Dyer formula in the normalization of [10]. The finite certificate verifies the corank hypothesis of that theorem. Its range of coranks is unchanged.
+
+\hdr{Known points}
+At any rank, \(b\) independent rational points and \(m_j\le b\) prove rank \(b\) and finiteness of \(\Sha(E/\Q)[p^\infty]\). Indeed, a rank \(r\ge b\) contributes a direct summand \(R_j^r\) by the Kummer sequence and self-injectivity of \(R_j\). Thus \(r=b=m_j\). Delete these summands to get \(\Sha[p^j]\). There is no element of order \(p^j\) left, so the result is the full \(p\)-primary group. This argument gives no leading coefficient in higher rank.
+
+\snum{A curve with two independent points}\label{sec:curve}
+Consider \(2724\mathrm a1\) in Cremona notation, with \(p=5\),
+\[
+ E:\ y^2=x^3-x^2-149x+753,\qquad P=(-13,18),\quad Q=(7,-2).
+\]
+We use the initial computations of [1, \S\S17--20], where the curve was selected for low cost. Its discriminant is \(-2^8 3^2 227\). At \(2,3,227\) the reduction types are \(\mathrm{IV}^*,\mathrm I_2,\mathrm I_1\) and the Tamagawa factors \(3,2,1\). The trace at 5 is \(-2\). At 7 the trace is \(-5\), with nonsquare Frobenius discriminant modulo 5. At \(251\) we have a nonidentity transvection modulo 5, since the group has order 250 and cyclic 5-primary part. The action is irreducible by the test at 7. A conjugate transvection with a different fixed line therefore exists. Their powers give the two elementary subgroups in the basis of these lines. With surjective cyclotomic determinant this proves full image.
+
+At \(251,601\) the point rows modulo 5 are \((0,2),(3,0)\) in the coordinates of [1]. The pair value there is \(18\) modulo 25 up to a unit. Thus the independent point classes give \(n\ge2\) and the core gives \(n\le2\). In particular the rank is two and \(\Sha[5^\infty]=0\). For all \(j\) the classical group is \(R_j^2\) with basis given by \(P,Q\), since their point classes generate modulo 5.
+
+\hdr{One prime}
+For \(q\in\PP_j\) let \(u_q=\#E(\F_q)\). Multiplication by \(u_q/5^j\) identifies \(E(\F_q)/5^j E(\F_q)\) with the cyclic subgroup of order \(5^j\). It kills the prime-to-5 part and gives the stated isomorphism on the cyclic 5-part. Thus the two multiplied reductions give the localization row \(v_q\), up to a common unit. If \(d\) is the lesser of the two truncated valuations, then \(s_a=\max(a-d,0)\). Formula~\eqref{eq:update} gives the type
+\[
+                        (j,d,d)
+\]
+with zero lengths omitted. For \(j=2\) we find
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(q\)&\(u_q\)&\(v_q\)&\(\op{type} S_2(\{q\})\)\\
+\midrule
+\(251\)&\(250\)&\((15,1)\)&\((2)\)\\
+\(1\,801\)&\(1\,800\)&\((5,15)\)&\((2,1,1)\)\\
+\(16\,932\,701\)&\(16\,933\,400\)&\((0,0)\)&\((2,2,2)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three single values of \(\Delta_2\) are zero. The entries of the rows are defined up to simultaneous unit scaling within a row, so distinct choices of generators in [1] have no effect.
+
+\hdr{A square matrix of point rows}
+More generally suppose \(S_j\simeq R_j^n\) and take a set \(S\) of \(n\) primes in \(\PP_j\). Write \(D_S\) for the matrix of finite localizations in a basis. For every such set,
+\begin{equation}
+           \nu_j(\Delta_j(S))=\min\{j,2\nu_j(\det D_S)\}.
+ \label{eq:rows}
+\end{equation}
+Choose a minimal core \(I\) disjoint from \(S\). By \eqref{eq:graph} the kernel of \(M_I\) has order \(p^{jn}\), hence \(M_I=0\). Its lifts \(L_i\), \(i\in I\), are a basis of \(S_j\). In this basis and the chosen local coordinates the block indexed by \(I\cup S\) has the form
+\[
+                   \begin{pmatrix}0&-D_S^{\mathsf t}\\ D_S&H\end{pmatrix}.
+\]
+Its determinant is \((\det D_S)^2\) regardless of \(H\), proving \eqref{eq:rows} by Smith reduction and \eqref{eq:read}. When \(n=2\) and at least one row is primitive, a unit alternating block splits off. The remaining block has entry equal up to a unit to the original Pfaffian, hence to \(\det D_S\). Thus the type is \((e,e)\), \(e=\nu_j(\det D_S)\), with zeros omitted. We make no such inference from the determinant alone if both rows are imprimitive.
+
+\hdr{A fixed-degree comparison}
+At fixed \(j\) in this free case, as \(X\to\infty\) the valuation distribution for a uniform \(n\)-set tends to the law of
+\[
+       \min\Big(j,\,2\sum_{d=1}^n Z_d\Big),\qquad
+       \Prb(Z_d\ge h)=p^{-dh}\quad(h\ge0\text{ integral})
+\]
+with independent \(Z_d\). For this assertion alone qualitative Chebotarev suffices. Apply \eqref{eq:quot} to the fixed group \(S_j\). A uniform prime gives in the limit a uniform row up to units, by conditioning on \(\gamma\ne0\) and projecting as in \S\ref{sec:prime}. The assertion on unit orbits follows also by counting vanishing on subgroups. The kernel determines a map to \(R_j\) up to a unit, since its image is cyclic of prescribed order. Invert the finite sums over containing kernels. For fixed \(n\) the probability of repeated primes under independent sampling tends to zero. Finally, for an independent Haar square matrix over \(\Z_p\), the minimum valuation in the first row has the law of \(Z_n\). A column change based on that row leaves the other rows Haar. Expand the determinant and repeat to obtain the sum.
+
+In particular the limiting unit probability for pairs on this curve is \( (1-1/5)(1-1/25)=0.768\). This fixed-degree experiment differs from the growing degree in Theorem A.
+
+\snum{A census and three direct sums}\label{sec:data}
+\subsection{Which primes and pairs were counted?}
+In an exploratory search for a zero row modulo 25 beyond \(17\,401\), the first hit was \(16\,932\,701\). Up to and including it there are \(54\,336\) good primes congruent to 1 modulo 25, before testing the group. We then fixed the census bound at \(25\,000\,000\). The data are illustrative. No random selection of a cutoff or a curve is asserted.
+
+Two programs agree byte for byte on all \(391\,329\) good primes \(q\equiv1\bmod5\) through that bound. They record \(q,u_q\), an eligibility code and the two point coordinates. There are \(3\,233\) noncyclic 5-Sylow subgroups. We use the highest eligible precision up to \(j=4\) and reduce to lower levels. If the two multiplied points generate a subgroup of order \(h>1\), use one of that order, preferring \(P\) on a tie, and give it coordinate \(5^j/h\). Record the other by its multiple. For \(h=1\) record two zeros.
+
+\texttt{Census.cpp} counts directly for \(q<3000\). For larger primes a baby-step giant-step search finds a point killed by just one integer in the Hasse interval. This integer must be \(u_q\), since the group order is in the interval and kills the point. No fallback to a direct count was needed there. When 5 divides \(u_q\), cyclicity of the 5-part follows from a point of its full order or a single factor of 5 in \(u_q\). Two 5-power points with incomparable cyclic subgroups disprove it. The second program, \texttt{CensusPARI.py}, uses SageMath and PARI for the prime list, orders, group structure and point arithmetic.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+\(j\)&eligible&pairs&units&nonzero nonunits&zeros\\
+\midrule
+1&\(78\,509\)&\(3\,081\,792\,286\)&\(2\,362\,698\,202\)&0&\(719\,094\,084\)\\
+2&\(3\,126\)&\(4\,884\,375\)&\(3\,724\,416\)&0&\(1\,159\,959\)\\
+3&122&\(7\,381\)&\(5\,445\)&\(1\,549\)&387\\
+4&5&10&9&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{quiet}\textbf{Table 1.} Valuations deduced from point rows by \eqref{eq:rows}. Every nonzero nonunit here has valuation two. These are counts of unordered pairs of distinct primes, obtained without evaluating a sum per pair.\par}
+
+\texttt{PrimeStats.py} groups identical rows. A pair of different rows has weight the product of their counts. A row of multiplicity \(a\) contributes \(\binom a2\) pairs on the diagonal. At level 2 the row depths \(0,1,2\) occur \(2990,132,4\) times respectively. All 21 valuations from [1] for the first seven primes agree. At level 3 there are 21 pairs with no primitive row. For the other \(7360\) the counts of \(e=0,1,2,3\) in the type formula of \S\ref{sec:curve} are \(5445,1549,299,67\).
+
+\subsection{Checking the prediction modulo 125}
+Keep \(q=251\), with row \((65,1)\). For each possible predicted valuation \(0,2,3\) take the least eligible \(r>251\) giving it. We chose the pairs by the prediction before summation. The least positive primitive root for 251 is 6. The last two columns below use the scaled integer moment \(M\) and the residue \(M/2\bmod125\).
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+\(r\)&\(v_r\)&\(\det D_{\{q,r\}}\)&\(g_r\)&\(M\)&\(M/2\)\\
+\midrule
+\(192\,251\)&\((1,40)\)&99&2&\(46\,227\,738\)&119\\
+\(1\,212\,251\)&\((35,1)\)&30&2&\(158\,529\,900\)&75\\
+\(1\,449\,001\)&\((75,5)\)&0&13&\(-89\,199\,000\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{quiet}\textbf{Table 2.} Three direct modular-symbol sums. Determinants are reduced modulo 125 in the displayed coordinates. The final residues give the Kurihara values up to one common 5-adic unit.\par}
+
+\hdr{The common multiplier}
+As in [1, \S19], the integer Manin table has 5472 projective entries. After division by two it agrees with both eclib and SageMath. The symmetry, triangle and Hecke equations at 5 and 7 give 27360 rows checked over the integers. Their rank modulo 1009 is 5471, giving this lower bound over the reals. The nonzero candidate table therefore spans the solution line. A unit pair sum for this table and rational 5-integrality of the true sum make the ratio of the true symbols to the table rational and 5-integral. Some true value is a unit by existence of cores, and every table value is 5-integral. Hence the ratio is a unit.
+
+\hdr{Two orders of summation}
+For each pair \texttt{ThreePairs.cpp} groups the integer symbols by the two logarithms modulo 125. Each cell has \((q-1)(r-1)/125^2\) terms. The moment \(M\) weights the cells by the product of their indices from 0 to 124. Pair \(a\) with \(-a\), whose logarithms coincide, taking \(0<a<qr/2\). Compute once by continued-fraction denominators in forward order. For the reverse order use the penultimate denominator \(b\) of \(a/(qr)\), choosing last partial quotient at least two. Then \(0<b<qr/2\) and \(ab\equiv\pm1\bmod qr\). Inversion permutes the reduced classes up to sign. Euclidean descent from \((qr,b)\) visits the same denominator pairs backwards, with both logarithms negated to assign the cell [1, \S20].
+
+The two traversals agree over the integers on \(46\,875\) cells, covering \(713\,375\,000\) reduced arguments before folding by sign. There are 750 additional integer margin checks by the Hecke relation, one per row and column. The largest modulus is \(363\,699\,251\). Fibonacci growth bounds the number of terms in one continued-fraction sum by 51, and each table entry has magnitude below 100. Thus even \(363\,699\,251\cdot51\cdot100\cdot124^2\) fits in a signed 64-bit integer. The code reduces \(M\) before multiplying by the inverse of two. All three valuations agree with the predictions.
+
+\subsection{Checks of the abstract process}
+The supplement \texttt{Walk\_checks.zip} includes the programs, reference outputs and a manifest. In \texttt{Types.py} independent Smith reduction verifies \eqref{eq:update} for \(64\,425\) borders of a single alternating two-by-two block at \(p=5\), \(1\le j\le3\), and for \(5760\) further borders through level 8. A separate enumeration of \(230\,811\) valuation vectors tests the use of running minima. \texttt{WalkStep.lean} checks the two-coordinate solution, a fibre bijection given a section over the allowed last coordinates, and preservation of the profile under running minima with initial cap \(a\). This last cap is harmless in the positive part of \(\min(a,\lambda_i)-V_i\). Lean 4.36.0 and \texttt{leanchecker} checked these three pieces. Arithmetic and probability arguments remain on paper.
+
+\texttt{Waiting.py} performs 663 rational checks of the visit, renewal and tail formulas for \(p=5,7,11\), \(0\le n\le16\), \(0\le s\le12\). For \(p=5\), the three entries on the right below are strict lower bounds with error less than \(10^{-12}\).
+\begin{equation}
+ \begin{array}{lr}
+ C_5 &0.793335470058\\
+ 2\Ex Y &0.625169365764\\
+ \rho &4.290041411639
+ \end{array}
+ \label{eq:boxes}
+\end{equation}
+Here are the tail controls at \(u=1/5\), \(k=32\). In \(C_5\) the omitted factors cost at most \(u^{2k+1}/(1-u^2)\). For \(2\Ex Y\) sum the first \(k\) products in each of the first \(k\) rows of \eqref{eq:potential}, including the factor two but omitting the initial ones. The error is at most
+\[
+            \frac{2k}{4^{k+1}}\frac43+
+            \frac{48}{23}\frac54\frac{u^{k+1}}{1-u}
+\]
+by bounding each further factor by \(1/4\) and using the row bound for \(r>k\). For \(U_0/C_5\) on \([4,5]\) the tail beyond \(k\) in \eqref{eq:mero} is positive and at most
+\((24/23)(5/4)u^{k+1}/(1-u)\), since \((u^2;u^2)_i\ge23/24\) and \(1-zu^{2i}\ge4/5\) for \(i\ge1\). The checked opposite signs bracket \(\rho\).
+
+\hdr{Two remaining questions}
+Can the full path in Theorem C be compared throughout the wider range of Theorem A? Can the first core be located with comparable guarantees while controlling the total number of individual symbol terms evaluated? The present proof bounds the number of sums and the sizes of the new primes separately.
+
+\snum{References}
+\begingroup\small\raggedright\rightskip=0pt plus 1fil
+\setlength{\parskip}{3.75pt}
+\report{[1]}{L. Geiger. \href{https://doi.org/10.5281/zenodo.25245178}{Selmer groups from unit-valued Kurihara numbers of one degree}. Preprint 0.1 (2026), \href{https://doi.org/10.5281/zenodo.25245178}{doi:10.5281/zenodo.25245178}.}
+\report{[2]}{R. Sakamoto. \href{https://ems.press/content/serial-article-files/29299}{\(p\)-Selmer group and modular symbols}. Documenta Math. 27 (2022), 1891--1922.}
+\report{[3]}{A. Burungale, F. Castella, C. Skinner. \href{https://doi.org/10.1093/imrn/rnaf082}{Base change and Iwasawa main conjectures for \(\mathrm{GL}_2\)}. Int. Math. Res. Not. 2025, rnaf082.}
+\report{[4]}{Z. Klagsbrun, B. Mazur, K. Rubin. \href{https://arxiv.org/abs/1303.6507v1}{A Markov model for Selmer ranks in families of twists}. arXiv:\allowbreak{}1303.6507v1 (2013).}
+\report{[5]}{J. Shen, R. Van Peski. \href{https://arxiv.org/abs/2412.05999v2}{Non-Archimedean GUE corners and Hecke modules}. arXiv:\allowbreak{}2412.05999v2 (2025), Theorem 1.2.}
+\report{[6]}{M. Bhargava, D. M. Kane, H. W. Lenstra Jr., B. Poonen, E. Rains. \href{https://math.mit.edu/~poonen/papers/sha_distribution.pdf}{Modeling the distribution of ranks, Selmer groups, and Shafarevich--Tate groups of elliptic curves}. \S3.}
+\report{[7]}{L. Grenié, G. Molteni. \href{https://doi.org/10.1090/mcom3031}{Explicit versions of the prime ideal theorem for Dedekind zeta functions under GRH}. Math. Comp. 85 (2016), 889--906, Corollary 1.2.}
+\report{[8]}{L. Grenié, G. Molteni. \href{https://arxiv.org/abs/1312.4465v5}{Explicit smoothed prime ideals theorems under GRH}. arXiv:\allowbreak{}1312.4465v5 (2015), Theorem 1.1.}
+\report{[9]}{Y. Xu, X. Zhu. \href{https://arxiv.org/abs/2308.02232v2}{Error term in the Cohen--Lenstra heuristic via random matrix approach}. arXiv:\allowbreak{}2308.02232v2 (2025), \S4.4.}
+\report{[10]}{OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}{Exact Birch--Swinnerton-Dyer Formula from Low Selmer Corank}. 7 October 2026, Theorem 1.1, \texttt{openai/math}, \texttt{0a7d702ba75d}.}
+\report{[11]}{A. Sutherland. \href{https://math.mit.edu/~drew/erh/}{Verification of OpenAI's Lean proofs, family 384}. MIT, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean}{\texttt{ExtendedRiemannHypothesis.lean}}.}
+\report{[12]}{A. Sutherland. \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html}{Verification of the Alpöge--Anonymous--Claude Lean proofs, project-zeros}. MIT, \texttt{ExtendedRiemannHypothesisProvedB}, 13 December 2026.}
+\report{[13]}{M. Kurihara. \href{https://arxiv.org/abs/1407.2465v1}{The structure of Selmer groups of elliptic curves and modular symbols}. arXiv:\allowbreak{}1407.2465v1 (2014).}
+\report{[14]}{C.-H. Kim. \href{https://arxiv.org/abs/2203.12159v6}{The structure of Selmer groups and the Iwasawa main conjecture for elliptic curves}. arXiv:\allowbreak{}2203.12159v6 (2025).}
+\report{[15]}{N. Lvov. \href{https://arxiv.org/abs/2610.00134}{Markov chains arising in the study of random matrices over pro-finite rings}. arXiv:\allowbreak{}2610.00134 (2026), Theorem 1.}
+\report{[16]}{E. F. Schaefer. \href{https://arxiv.org/abs/1507.08324v1}{Class groups and Selmer groups}. J. Number Theory 56 (1996), 79--114, proof of Theorem 3.7.}
+\report{[17]}{J. E. Cremona. \href{https://johncremona.github.io/papers/component.pdf}{Computing in component groups of elliptic curves}. \S\S1, 3.}
+\report{[18]}{LMFDB. \href{https://www.lmfdb.org/EllipticCurve/Q/46/a/1}{\(46.\mathrm a1\) (Cremona \(46\mathrm a2\))}. Model and local data.}
+\endgroup
+
+\hdr{AI disclosure}
+AI systems contributed to the design, source research, mathematical arguments, counterexamples, computations, writing, translation and typesetting. Separate model instances examined the arguments for errors. Scripts, results and checksums document the calculations. This is a first preprint. Independent scholarly review is pending.
+\end{document}
