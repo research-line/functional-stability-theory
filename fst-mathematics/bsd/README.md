@@ -36,3 +36,9 @@ The plot scripts write their PNG outputs next to the scripts in `scripts/bsd/`.
 ## Publication Gate
 
 Internal proof notes, review chains, planning files, and Zenodo credentials are intentionally not part of this public package. They remain local-only until the project reaches the required completion gate.
+
+## Related work · Weitere Arbeit
+
+The separate paper [Selmer groups from unit-valued Kurihara numbers of one degree](one-degree/) studies finite-level recovery under the hypotheses in §1. [Version 0.1](https://doi.org/10.5281/zenodo.25245178) includes both language editions and calculations for 1246b1 and 2724a1.
+
+Die eigenständige [Arbeit zu Selmergruppen](one-degree/OneDegree_ger.pdf) rekonstruiert unter den Voraussetzungen in §1 die Gruppe auf einer festen Primzahlpotenzstufe. Die allgemeine BSD-Vermutung bleibt offen.
