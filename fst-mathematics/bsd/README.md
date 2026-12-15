@@ -42,3 +42,7 @@ Internal proof notes, review chains, planning files, and Zenodo credentials are 
 The separate paper [Selmer groups from unit-valued Kurihara numbers of one degree](one-degree/) studies finite-level recovery under the hypotheses in §1. [Version 0.1](https://doi.org/10.5281/zenodo.25245178) includes both language editions and calculations for 1246b1 and 2724a1.
 
 Die eigenständige [Arbeit zu Selmergruppen](one-degree/OneDegree_ger.pdf) rekonstruiert unter den Voraussetzungen in §1 die Gruppe auf einer festen Primzahlpotenzstufe. Die allgemeine BSD-Vermutung bleibt offen.
+
+The [paper on random indices](selmer-walk/) asks how long it takes to find the first unit before a minimal index is known. Its [first version](https://doi.org/10.5281/zenodo.25250497) proves a weighted search bound and a distribution law at fixed curve under the extended Riemann hypothesis for Dedekind zeta functions.
+
+Die [Arbeit zu zufälligen Indizes](selmer-walk/SelmerWalk_ger.pdf) untersucht, wie die Gruppe beim Wechsel örtlicher Bedingungen wächst oder schrumpft. §5 präzisiert die lokale Eingabe bei schlechten Primzahlen, die auch in der Arbeit über einen einzigen Grad verwendet wird.
