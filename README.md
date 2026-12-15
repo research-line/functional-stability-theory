@@ -117,6 +117,7 @@ Classified by the SGE taxonomy from the Zeta Zoo. These instantiate Pattern A on
 | Paper | Version | Status | Open Problem | Concept-DOI |
 |-------|---------|--------|--------------|-------------|
 | [**BSD**](fst-mathematics/bsd/README.md) | v1.4 | Maintenance release; rank ≤ 1 verified; no new proof claim | Higher Gross–Zagier (rank ≥ 2) | [10.5281/zenodo.19087443](https://doi.org/10.5281/zenodo.19087443) |
+| [**Selmer groups**](fst-mathematics/bsd/one-degree/) | v0.1 | One-degree reconstruction from labelled unit values under the hypotheses in §1 | General BSD conjecture | [10.5281/zenodo.25245177](https://doi.org/10.5281/zenodo.25245177) |
 | [**Hodge**](fst-mathematics/hodge/) | v1.3 local · [v1.6 archive](https://doi.org/10.5281/zenodo.24487363) | Easy Direction + AP=AbsHodge | Hard Direction beyond Deligne | [10.5281/zenodo.19087439](https://doi.org/10.5281/zenodo.19087439) |
 | [**CM Hodge lattices**](fst-mathematics/hodge/cm-lattices/) | v0.1 | Integral divisor generation and Smith factors for products of CM elliptic curves | General Hodge conjecture | [10.5281/zenodo.25227104](https://doi.org/10.5281/zenodo.25227104) |
 | [**P vs NP**](fst-mathematics/p-vs-np/) | v1.5 | Reformulation | Uniformity Bridge | [10.5281/zenodo.19056809](https://doi.org/10.5281/zenodo.19056809) |

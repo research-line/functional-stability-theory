@@ -1,0 +1,850 @@
+\documentclass[12pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=30mm,top=27mm,bottom=26mm,headheight=25pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{xcolor,booktabs,enumitem,ragged2e,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{xurl,hyperref,bookmark}
+\definecolor{ink}{HTML}{192C41}
+\definecolor{accent}{HTML}{245786}
+\definecolor{quiet}{HTML}{3E5869}
+\definecolor{earth}{HTML}{A04B20}
+\definecolor{hair}{HTML}{9DB4C6}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,bookmarksopen=true,
+pdfauthor={Lukas Geiger},
+pdftitle={Selmer groups from unit-valued Kurihara numbers of one degree},
+pdfsubject={Local images, prime replacements and explicit bounds},
+pdfkeywords={Elliptic curve, Selmer group, Kolyvagin system, modular symbol, Kurihara number, least prime},
+pdflang={en},pdfdisplaydoctitle=true}
+\linespread{1.055}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{accent}SELMER GROUPS\quad{\normalfont\sffamily\color{quiet}Kurihara numbers}}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}15 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Lukas Geiger\quad\textperiodcentered\quad Preprint 0.1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus .8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16.9}{20}\selectfont\RaggedRight}{\color{accent}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\newcommand{\lead}[1]{\par\noindent\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\hdr}[1]{\par\smallskip\textcolor{accent}{\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\snum}[1]{\needspace{7\baselineskip}\section{#1}}
+\newcommand{\thm}[1]{\needspace{5\baselineskip}\lead{#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Fitt}{\operatorname{Fitt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\ch}{\mathbf{1}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\pfend}{\tag*{\(\square\)}}
+\titleformat{\subsection}{\sffamily\bfseries\color{accent}\fontsize{13.4}{15.8}\selectfont\RaggedRight}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\brak}[1]{\left\langle #1\right\rangle}
+\newcommand{\prf}{\textit{Proof.}\enspace}
+\newcommand{\refpg}[1]{p.~\pageref{#1}}
+\newcommand{\report}[2]{\par\smallskip\noindent\hangindent=1.45em\hangafter=1\textcolor{accent}{\textsf{\textbf{#1}}}\enspace #2\par}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+
+\pdfbookmark[1]{Results}{opening}
+{\sffamily\bfseries\fontsize{22.5}{25.5}\selectfont\RaggedRight
+Selmer groups from unit-valued\\Kurihara numbers of one degree\par}
+{\sffamily\color{accent}\normalsize Local images, prime replacements and explicit bounds\par}
+\smallskip
+\textbf{Lukas Geiger}\quad Bernau, Germany\quad
+\href{https://orcid.org/0009-0005-7296-1534}{\small ORCID 0009-0005-7296-1534}
+\par\smallskip
+\lead{Abstract.}
+Let \(n\) be the dimension of the \(p\)-Selmer group of an elliptic curve over \(\Q\). Under good ordinary, large image and local hypotheses, the unit values of Kurihara numbers with exactly \(n\) prime factors determine the \(p^j\)-Selmer group. Given a minimal unit index, it suffices to replace at most two of its primes. We recover the localization image up to changes of generators. The proof uses a common alternating matrix and a sign determined by reduction modulo \(p\).
+
+We give an explicit prime cutoff under the extended Riemann hypothesis. A shorter certificate uses quadratically many unit values and a logarithmic number of additional unit tests in degree \(n+2\). With three replacements and a larger height bound, one extra unit test suffices. We make no finiteness assumption on the Tate--Shafarevich group.
+\par\medskip
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ q/.style={rounded corners=3pt,fill=ink,text=white,inner sep=4.5pt,font=\sffamily\bfseries\small},
+ val/.style={fill=white,inner sep=2pt,font=\sffamily\small\bfseries},
+ tag/.style={anchor=west,font=\sffamily\small}]
+\node[q] (i) at (0,3.35) {2251};
+\node[q] (l) at (5.0,3.35) {2851};
+\node[q,fill=accent] (x) at (0,0) {3851};
+\node[q,fill=accent] (y) at (5.0,0) {18451};
+\draw[ink,thick] (i) -- node[val]{22} (l);
+\draw[ink,thick] (x) -- node[val]{23} (y);
+\draw[accent,very thick] (i) -- node[val]{7} (x);
+\draw[accent,very thick] (l) -- node[val]{22} (y);
+\draw[earth,thick,dashed] (i) -- node[val,pos=.28]{7} (y);
+\draw[earth,thick,dashed] (l) -- node[val,pos=.28]{23} (x);
+\draw[hair] (6.25,-.28)--(6.25,3.65);
+\node[tag,text=quiet] at (6.85,3.35) {Opposite edges modulo 25};
+\node[tag] at (6.85,2.52) {\( A=\dfrac{\textcolor{accent}{7\cdot22}}{\textcolor{earth}{7\cdot23}}=14\)};
+\node[tag] at (6.85,1.43) {\( F=\dfrac{22\cdot23}{\textcolor{earth}{7\cdot23}}=21\)};
+\node[tag,text=earth] at (6.85,.29) {\( \eta=1-17-14=20\)};
+\end{tikzpicture}
+\end{center}
+{\small\color{quiet}\textbf{Figure 1.} Each edge gives the modular-symbol sum on its two primes for \(1246\mathrm b1\), in one common normalization. The six edge values are units. The two ratios recover the nonunit \(20\) by choosing the signs of two square roots. The first attempted fourth prime gave zero instead. See \S\ref{sec:example}.\par}
+\medskip
+\hdr{What the example detects}
+At \(p=5\) these six values, once \(n=2\) is established, certify that the entire \(5\)-primary Tate--Shafarevich group is \((\Z/5)^2\). This group was known. The question here is how little modular-symbol information suffices to recognize it.
+\clearpage
+
+\snum{Which data determine the group?}\label{sec:start}
+Fix an elliptic curve \(E/\Q\) of conductor \(N\) and a prime \(p\ge5\).
+For \(j\ge1\) write
+\[
+ R_j=\Z/p^j\Z,\qquad V_j=E[p^j],\qquad S_j=\Sel_{p^j}(E/\Q),
+ \qquad n=\dim_{\F_p}S_1 .
+\]
+Unless indicated otherwise we assume
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item good ordinary reduction at \(p\),
+\item surjectivity of the action on \(V_1\) onto \(\GL_2(\F_p)\),
+\item \(p\nmid \#E(\F_p)\prod_{v\mid N}c_v(E)\), with \(c_v\) the Tamagawa numbers.
+\end{enumerate}
+These are the hypotheses of Sakamoto [1]. The first two imply the full \(p\)-adic image by the lifting lemma of Serre and the cyclotomic determinant [4, Remark 3.3.4]. All logarithms in bounds are natural.
+
+\hdr{The observations}
+At level \(j\) use the primes
+\begin{equation}
+ \PP_j=\{q\nmid pN:\ q\equiv1\bmod p^j,\ E(\F_q)[p^j]\simeq R_j\}.
+ \label{eq:aux}
+\end{equation}
+Take a primitive root \(g_q^0\) at each such prime, fixed across all measurements. For the normalized newform \(f_E\) and positive real Néron period \(\Omega^+_E\) put
+\[
+ \mu(t)=\frac{1}{\Omega^+_E}\Re\!\left(2\pi\ii
+              \int_{\ii\infty}^{t} f_E(z)\dd z\right).
+\]
+For a finite set \(S\subset\PP_j\) let \(m_S=\prod_{q\in S}q\). Its Kurihara number in our convention is
+\begin{equation}
+ \Delta_j(S)=\sum_{a\in(\Z/m_S)^\times}
+       \mu(a/m_S)\prod_{q\in S}\log_{g_q^0}(a)\quad\text{in }R_j .
+ \label{eq:delta}
+\end{equation}
+Each discrete logarithm is reduced modulo \(p^j\). The symbols here are rational and \(p\)-integral by [1, \S\S1, 3.1]. The empty value is \(\mu(0)\). We call \(|S|\) the degree. A unit value is its actual residue in \(R_j^\times\), with the prime set attached.
+
+\thm{Theorem A (one degree).}
+The minimum degree of a unit value is \(n\), at every level \(j\). Fix a unit index \(I\) of that degree. The labelled unit values at
+\begin{equation}
+         |S|=n,\qquad |S\setminus I|\le 2
+ \label{eq:balanced}
+\end{equation}
+determine the isomorphism type of \(S_j\). More precisely they determine the image of its injective localization in
+\[
+          \bigoplus_{i\in I} E(\F_i)/p^j E(\F_i)\simeq R_j^I
+\]
+up to a unit in each coordinate. They also determine an alternating presentation as in \eqref{eq:form} below, up to unit diagonal congruence and one overall unit.
+
+The data consist of all unit positions in the indicated family and their values. Locating them by evaluating candidate sums may of course encounter nonunits. Once \(I\) is given, no nonunit value enters the reconstruction. The assertion includes \(n=0,1\), when the answer is \(0,R_j\), respectively. A prime admitted at level one need not be admitted at level \(j\).
+
+\thm{Theorem B (bounded primes).}
+Assume the extended Riemann hypothesis for Dedekind zeta functions, abbreviated ERH. Put
+\[
+ d_j=(p^2-1)(p-1)p^{3(j-1)},\quad G_j=|\GL_2(R_j)|,\qquad
+ A_0=\rad(pN m_I).
+\]
+There is a choice of \(I\) with all primes less than
+\begin{equation}
+ X_0=\big[16d_j\{\log(\rad(pN)G_jp^2)+2\}\big]^2.
+ \label{eq:X0}
+\end{equation}
+For any given \(I\) as in Theorem A it suffices to admit outside primes less than
+\(X=O(d_j^2\log^2 A_0)\), with an absolute constant. Formula \eqref{eq:X} gives an explicit cutoff. The existence of a suitable row below \(X_0\) for each nonzero residual class is independent of \(n\).
+
+\thm{Theorem C (short certificates).}
+After \(I\) is fixed, one can exhibit \(O(n^2)\) unit values of degree \(n\) and \(O(\log(2n))\) positive unit tests of degree \(n+2\) certifying the answer for \(n\ge2\). The extra primes number \(O(\log(2n))\) at the height of Theorem~B. Allowing an additional factor \(p^2\) in the height reduces both logarithmic counts to \(O(1+\log_p n)\). One higher-degree test suffices if the matrix \(B\) in \eqref{eq:form} is nonzero. Allowing three replacements gives a one-test certificate for every matrix with a different height bound (Theorem E). These counts exclude the search for the witnesses. The size of an individual modular-symbol sum may be large.
+
+We use ERH only for bounds on primes, including the bounded size of the primes in Theorem C. Section~\ref{sec:erh} identifies the external input. The reconstruction and verification themselves are algebraic.
+
+\snum{Background and the missing scale}\label{sec:background}
+Kurihara's work [6, 7] connects modular symbols, Fitting ideals and matrices of relations. In particular [6, \S10] discusses a skew-Hermitian matrix and alternating specialization. See also the organizing matrices of Mazur and Rubin [24]. Kurihara [8, Theorem 2.1 and Remark 2.2] treats injectivity of localization at a unit index. Sakamoto [1, Lemmas 4.4 and 4.6] gives the residual criterion for the modified group. Thus the minimal degree and the dimension it detects have established antecedents.
+
+Kim [9, Theorems 1.8 and 1.10] recovers the structure at infinity from valuation profiles in several degrees and gives a residual localization statement. See [4, 10] for refined nonvanishing and [11] for a further approach to Fitting ideals. In a report on joint work with Sakamoto, Kurihara [12] describes the determination of a prime-power Selmer group from the values on the divisors of one index whose value is a unit. The joint work also appears in [13] and is cited in [4, 10]. Our comparison is limited to the public statements we could check. We have not located the full joint manuscript.
+
+Here we keep the degree and the precision fixed and allow replacements by primes outside the reference set. The data we retain have valuation zero. They reveal a matrix, including the relative coordinates of its kernel. A short proof of the common determinant formula is included to fix the signs and local factors. It is a specialization of the rank-zero machinery of [1, 2]. The questions addressed here concern recovery and explicit prime bounds.
+
+\hdr{Why a cutoff matters}
+In a chart based at \(I\) the matrix has the form
+\[
+            \begin{pmatrix} B&m\\ -m^{\mathsf t}&H\end{pmatrix},
+                   \qquad B\equiv0\pmod p .
+\]
+An equal exchange of two primes measures a square containing the product \(B_{il}H_{xy}\), with \(i,l\) inside and \(x,y\) outside. An arbitrary finite list can lose a power of \(p\) on every such product. We prove that a bounded list contains sufficiently many pairs with \(H_{xy}\) a unit. The reconstruction then removes \(H_{xy}\) without knowing it. The symbol \(m\) for the rectangular block will always carry two indices, in contrast to the conductor product \(m_S\).
+
+\snum{Local lines and changes of level}\label{sec:aux}
+We first record the algebra. For this section put \(R=R_j\), \(V=V_j\). Write \(S_j(S)\) for the Selmer group with the transverse local condition at \(q\in S\) and the classical Kummer condition everywhere else. Thus \(S_j(\varnothing)=S_j\). We use the notation and local results of [1, \S2] and [2, Appendix A].
+
+At \(q\in\PP_j\) let \(F_q\) act by arithmetic Frobenius. The matrix \(F_q\) is conjugate over \(R\) to a unipotent upper triangle with upper entry a unit. Indeed its fixed module contains a primitive vector by \eqref{eq:aux}. In a basis starting with this vector the second diagonal entry is \(q=1\) in \(R\). A nonunit above the diagonal would give extra fixed vectors. Conversely this description implies \eqref{eq:aux}. In particular \(V/(F_q-1)V\) and \(V^{F_q}\) are free lines.
+
+The finite condition is the unramified line, identified both with the coinvariants and with \(E(\F_q)/p^j E(\F_q)\). Choose a coordinate \(x_q\) on it. Extend by zero on the transverse line, the kernel of restriction to the local cyclotomic extension from the maximal \(p\)-subfield of \(\Q(\mu_q)\). Equivalently evaluate a cocycle on an arithmetic Frobenius lift fixing \(\mu_q\), modulo \((F_q-1)V\). Inertia values factor through the cyclic tame quotient of order \(p^j\), so this evaluation is independent of the lift with the required action.
+
+Local Tate duality via the Weil pairing gives a symmetric pairing with values in \(R\), using the identification \(a/p^j\mapsto a\) on local invariants. Interchange in degree one and the alternating Weil pairing each contribute a minus sign. The finite line is self-annihilating. The transverse line is isotropic as well. A cocycle on this line can be adjusted by a coboundary to vanish on the chosen lift. Tame conjugation then puts its inertia values in \(V^{F_q}\), since \(q=1\) in \(R\). All its values are in this line and the Weil pairing on the line is trivial. Thus, writing \(y_q\) for the singular coordinate dual to \(x_q\), we have
+\begin{equation}
+ \langle U,W\rangle_q=x_q(U)y_q(W)+y_q(U)x_q(W).
+ \label{eq:tate}
+\end{equation}
+The map \((x_q,y_q)\) identifies the local group with \(R^2\). The conditions are \(y_q=0\) and \(x_q=0\), respectively.
+
+\thm{Pullback.}
+For \(1\le k\le j\), inclusion identifies \(S_k(S)\) with \(S_j(S)[p^k]\). Globally \(H^1(\Q,V_k)\) injects, by vanishing of the invariants of the quotient. Its image is the \(p^k\)-torsion by the multiplication sequence and the same injectivity for \(V_{j-k}\) when \(k<j\). Kummer conditions pull back by the common target \(H^1(\Q_v,E)\). At a transverse place the coinvariant line at level \(k\) injects into that at level \(j\) by multiplication by \(p^{j-k}\) in compatible bases. This proves the assertion.\done
+
+\snum{One matrix for all changes of condition}\label{sec:graph}
+Call a finite set \(I\subset\PP_j\) a core if \(S_j(I)=0\), equivalently \(S_1(I)=0\) by pullback. This section does not require minimality. At each prime of \(I\) interchange \(x\) and \(y\), keeping the coordinates elsewhere. Denote the resulting pair by \(x',y'\). The condition for \(S_j(I)\) is now \(y'=0\) at all auxiliary primes.
+
+Let \(J\) be a finite set of auxiliary primes containing \(I\). Relax the conditions there, retaining the Kummer conditions away from \(J\). The map to \(R^J\) given by \(y'\) is an isomorphism. Its kernel is the core group. For surjectivity the Poitou--Tate comparison sequence [1, Theorem 2.1] places the cokernel in the dual of the Selmer group for the orthogonal conditions. These are the same conditions by \eqref{eq:tate} and Kummer duality. Thus this dual is zero.
+
+Write \(L_k\) for the lift of the \(k\)-th coordinate vector. On enlarging \(J\) a lift with zero new coordinates is still a lift, so uniqueness makes the notation consistent. Define
+\begin{equation}
+ M_{ik}=x'_i(L_k),\qquad B=M_I,\qquad
+       x_I(S_j)=\ker(B:R^I\longrightarrow R^I).
+ \label{eq:form}
+\end{equation}
+Here and below \(R=R_j\), \(M_T\) denotes a principal block and \(x_I\) uses the original finite coordinates.
+
+\thm{Graph lemma.}
+The matrix \(M\) is alternating. For every finite \(T\subset\PP_j\) the coefficients on \(L_k,\ k\in T\), identify
+\begin{equation}
+           S_j(I\sym T)\simeq\ker M_T .
+ \label{eq:ker}
+\end{equation}
+In particular the equality in \eqref{eq:form} holds and \(x_I\) there is injective.
+
+\prf Global reciprocity on \(L_i,L_k\) gives \(M_{ik}+M_{ki}=0\). As 2 is a unit the diagonal vanishes. For the altered conditions we must have \(y'=0\) off \(T\) and \(x'=0\) on \(T\), which gives precisely \eqref{eq:ker}. On \(T=I\) the coefficients \(y'_I\) are the original \(x_I\).\done
+
+A rescaling of \(x'_i\) by a unit, with the reciprocal change of \(y'_i\), multiplies row and column \(i\) of \(M\) by that unit. An overall unit on \(M\) has no effect on any kernel. If \(|I|=n\), then \(B\equiv0\bmod p\). Indeed, inside \(R^I[p]\) the kernel has dimension \(n\), by pullback and \eqref{eq:form}.
+
+\snum{From modular symbols to a primitive system}\label{sec:arith}
+We detail the passage to scalars at precision \(p^j\). Equality of ideals alone would lose the signs needed later. Write \(G_q\) for the maximal \(p\)-quotient of \((\Z/q)^\times\), with generator \(g_q\) the image of \(g_q^0\). Use \(\bigotimes_{q\in S} g_q\) to trivialize \(R\otimes_{\Z}\bigotimes_{q\in S}G_q\) at every \(S\). The group ring below uses the direct product of the \(G_q\).
+
+\thm{Arithmetic input.}
+In [1] take \((m,n)=(j,0)\), so its prime set is exactly \(\PP_j\). With the above bases there is a generator \(\kappa^\xi\) of the rank-zero Kolyvagin system module with
+\begin{equation}
+ \delta(\kappa^\xi)_S=(1-\alpha^{-1})^2\Delta_j(S),
+ \qquad
+ (\Delta_j(S))=\Fitt_{0,R}(S_j(S)^\vee),
+ \label{eq:fitt}
+\end{equation}
+where \(\alpha\) is the \(p\)-adic unit root of \(T^2-a_pT+p\), \(a_p=p+1-\#E(\F_p)\), and \({}^\vee\) denotes Pontryagin duality. In particular a unit index is exactly a core.
+
+\hdr{Why the integral main conjecture applies}
+By [3, Theorem 1.1.2(b)] the integral cyclotomic main conjecture holds. Indeed \(p>3\), residual irreducibility holds, and full image gives an element \(\sigma\) acting on \(T_pE\) as \(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\). Its determinant puts it over \(\Q(\mu_{p^\infty})\) and its coinvariants are \(\Z_p\). Both [3, \S1.1] and [1, \S\S3.2--3.5] use the dual of the classical Selmer group over the cyclotomic tower.
+
+For precision about conventions, see [4, Theorem 3.2.1, Conjecture 3.2.5 and Remark 3.3.4] for the Néron-period formulation and the application of [3]. With the differential factor included, the canonical and Néron periods here differ by a \(p\)-unit [5, Proposition (3.1) and Remark (3.4), pp.~34, 37]. In the notation of the proposition one compares \((-2\pi\ii)\Omega_f^+\) with \(\Omega_E^+\). If one changes from the optimal curve, an isogeny of least degree has degree prime to \(p\). Otherwise its kernel contains the full \(p\)-torsion by irreducibility, so the isogeny factors through multiplication by \(p\). Applying the dual isogeny also shows that the resulting period change is a \(p\)-unit.
+
+At \(d=1\) the element in [1, \S3.5] is the stabilized Mazur--Tate limit of [1, \S3.1]. At a nontrivial character \(\chi\) of the cyclotomic tower of conductor \(p^r\) its value is
+\[
+  \alpha^{-r}\tau(\chi)L(E,\chi^{-1},1)/\Omega^+_E .
+\]
+Indeed the transfer term is killed by primitivity, and summing the exponential kernel against \(\chi\) gives the Gauss sum times \(\chi^{-1}\). One can integrate on the vertical rays, first above a common positive height and then take the limit at the cusps. These characters are even. Since \(\tau(\chi)\tau(\chi^{-1})=p^r\), this is the interpolation in [4] at \(\chi^{-1}\). At the trivial character both give \((1-\alpha^{-1})^2\mu(0)\).
+
+Inversion preserves the ideal. For \(m=p^r\), \((a,m)=1\), choose \(Nda\equiv1\bmod m\). The matrix with rows \((m,-a)\) and \((Nd,(1-Nda)/m)\) lies in \(\Gamma_0(N)\). Follow it by the Fricke involution. This takes the path from \(\infty\) to \(a/m\) to a path from \(-d/m\) to \(\infty\). Hence \(\mu(a/m)=w(E)\mu(d/m)\), using evenness and the negative of the Fricke eigenvalue for the root number \(w(E)\). Thus inversion on the plus Mazur--Tate element acts by the unit \(w(E)\sigma_N\), where \(\sigma_b\) raises roots of unity to the \(b\)-th power. This relation commutes with transfer and stabilization, hence holds in the limit. The character comparison suffices by character separation at each finite level.
+
+Consequently [1, Theorem 3.17 and Proposition 3.19] supply the asserted generator. The module is free of rank one by [1, Theorem 2.20], whose second part gives the Fitting identity for its \(\delta\) components.
+
+\hdr{The common scalar}
+We verify the first identity in \eqref{eq:fitt} at all precisions, as [1, Lemma 4.2] only needs a residual vanishing comparison. Write \(\theta_S\) for the projection of \(\sum_a \mu(a/m_S)\sigma_a\) to the product of the \(G_q\) over \(R\). Put
+\[
+ D_q=\sum_{h=0}^{|G_q|-1} h g_q^h,\qquad
+ N_q=\sum_{h=0}^{|G_q|-1}g_q^h,\qquad
+ D_S=\prod_{q\in S}D_q,\quad N_S=\prod_{q\in S}N_q .
+\]
+By [1, Lemma 3.12 and Theorem 3.17] the derivative \(D_S\) of the projected modified element is \(\delta(\kappa^\xi)_S N_S\). In the divisor sum of [1, \S3.1] each proper-divisor transfer has a factor \(N_q\) for a missing \(q\). Such terms vanish after differentiation since \(D_qN_q=|G_q|(|G_q|-1)N_q/2=0\) in the ring.
+
+By [1, Remark 3.1 and the formula preceding Definition 3.2] the remaining derivative is \(U_SD_S\theta_S\), with
+\[
+ U_S=(1-\alpha^{-1}\sigma_p)(1-\alpha^{-1}\sigma_p^{-1})
+                        \prod_{q\in S}(-q^{-1}\sigma_q).
+\]
+Here the Frobenius factors at \(q\mid m_S\) act on the other components and one may use their chosen lifts. This is a unit in the projected \(p\)-group ring, since its augmentation is a unit by (iii). Thus \(D_S\theta_S\) is invariant and is its identity coefficient times \(N_S\). The coefficient is \((-1)^{|S|}\Delta_j(S)\), as the exponents in the convolution are the negatives of the discrete logarithms modulo \(p^j\). Multiplying by the augmentation of \(U_S\) gives \eqref{eq:fitt} since every \(q=1\) in \(R\). No group order has been divided out. The final assertion follows since a finite module over a local ring has unit zeroth Fitting ideal exactly when it is zero.\done
+
+\snum{A simultaneous determinant formula}\label{sec:cofac}
+We give a coordinate proof in the spirit of [2, Theorem 5.8 and Appendix B]. Write \(S+i\) for adjoining \(i\), and \(S-i\) for deletion. The finite--singular map, with the fixed bases and singular coordinate \(y_i\), is \(a_i^*x_i\) for a unit \(a_i^*\in R^\times\). Indeed, in [2, Lemmas A.2, A.4 and Definition A.3] the characteristic polynomial in the indicated convention is \((1-t)^2\) in \(R[t]\). The map \(F_i^{-1}-1\) identifies the coinvariants with the invariants by the primitive upper entry. We use a star to distinguish the unit from a Fourier coefficient.
+
+\thm{Determinant lemma.}
+At any core \(I\) the same units work simultaneously for all finite \(T\subset\PP_j\). More precisely,
+\begin{equation}
+ \frac{\Delta_j(I\sym T)}{\Delta_j(I)}
+     =\det M_T\prod_{i\in T} w_i,\qquad
+ w_i=\begin{cases}(a_i^*)^{-1}&i\in I,\\a_i^*&i\notin I.\end{cases}
+ \label{eq:det}
+\end{equation}
+
+\prf In coordinates a rank-zero system consists of classes \(z_{S,k}\), \(k\notin S\), satisfying the conditions of \(S_j(S)\) relaxed at \(k\). The three relations of [1, Definition 2.18] for distinct \(i,k\notin S\) are
+\begin{align*}
+ y_i z_{S+i,k}&=a_i^*x_i z_{S,k},\\
+ y_i z_{\varnothing,i}&=y_k z_{\varnothing,k},\\
+ y_k z_{S+i,k}&=-a_i^*x_i z_{S,i}.
+\end{align*}
+In particular \(\delta(z)_S=y_k z_{S,k}\) is independent of \(k\). Tensor factors are expressed in the fixed bases, with the ordinary permutation of factors.
+
+Choose \(J\supseteq I\cup S\cup\{k\}\) finite. In the basis \(L_l,\ l\in J\), form a square matrix \(C_S\) whose row \(i\) is \(a_i^* x_i\) for \(i\in S\) and \(y_i\) otherwise. Define \(z_{S,k}\) by the cofactors of row \(k\), as a column, times \((-1)^{|S|}\). Equivalently, evaluating a row \(r\) on this column gives
+\[
+            (-1)^{|S|}\det(C_S\text{ with row }k\text{ replaced by }r).
+\]
+Simultaneous permutations of rows and basis do not affect the rule. Extra indices append identity rows, so expansion leaves the old components unchanged and all new components zero. This also proves independence of \(J\).
+
+Each required zero follows by duplicating a row. To check the first relation, evaluate on the two indicated rows using a single \(J\). The resulting determinants exchange rows \(i,k\), cancelling the change of \((-1)^{|S|}\). The second relation evaluates the same determinant twice. In the third relation both determinants have row \(a_i^*x_i\) at \(i\), and their prefactors differ by a sign. Thus \(z\) is a system with
+\[
+             \delta(z)_S=(-1)^{|S|}\det C_S.
+\]
+At \(I\) the matrix is diagonal with entries \(a_i^*\) on \(I\) and 1 elsewhere. Hence \(\delta(z)_I\) is a unit. The free rank-one assertion in [1, Theorem 2.20] implies that \(z\) differs from \(\kappa^\xi\) by a single unit for the entire system.
+
+Divide by the component at \(I\). In \(C_{I\sym T}\) expand on the rows off \(T\), which are the unchanged diagonal rows of \(C_I\). On \(T\) the remaining rows are those of \(M_T\), with the indicated relative factors \(w_i\). The extra sign \((-1)^{|T|}\) is immaterial since an odd alternating determinant vanishes. Now apply \eqref{eq:fitt}.\done
+
+\snum{Recognizing a minimal unit index}\label{sec:ident}
+By \eqref{eq:fitt} and pullback, \(\Delta_j(S)\) is a unit if and only if \(S_1(S)=0\). In this case the ordinary localization on \(S_1\) at \(S\) is injective. Indeed, any element in its kernel also satisfies the transverse conditions. Thus \(|S|\ge n\).
+
+Conversely, suppose the residual localizations on a set \(I\) of size \(n\) form a basis of \(S_1^*\), the linear dual. For \(z\in S_1(I)\) apply reciprocity to \(z\) and each \(u\in S_1\). The vectors \(x_I(u)\) exhaust \(\F_p^I\), so \eqref{eq:tate} gives \(y_I(z)=0\). Since already \(x_I(z)=0\), injectivity gives \(z=0\). Thus every such basis gives a minimal unit index. The existence of these bases within \(\PP_j\) is proved in the next section. Also \eqref{eq:ker} shows that the size of every core has the parity of \(n\), since an alternating matrix over a field has even rank.
+
+\hdr{What this says about rational points}
+Suppose the rank \(r\) is known. The Kummer sequence gives
+\begin{equation}
+ 0\longrightarrow R_j^r\longrightarrow S_j
+   \longrightarrow \Sha(E/\Q)[p^j]\longrightarrow0 .
+ \label{eq:kummer}
+\end{equation}
+There is no rational \(p\)-torsion. This sequence splits as modules, since \(R_j\) is self-injective. Thus one may remove \(r\) full-length summands from the reconstructed group. If none of that length remain, \(\Sha[p^j]\) already equals \(\Sha[p^\infty]\), since a larger order would supply an element of order \(p^j\).
+
+In particular, at any \(r\) primes of \(\PP_j\) for which localization on \(E(\Q)/p\) has rank \(r\), a single test of \(\Delta_j\) for being a unit decides whether \(\Sha[p]=0\). If it is a unit then \(n\le r\), giving equality. If \(\Sha[p]=0\) the point rows are a basis and the converse above applies. This test assumes the rank and the row condition. It provides no general way to separate Mordell--Weil rank from a divisible part of \(\Sha\).
+
+\snum{Choosing one localization row}\label{sec:span}
+Here the input may be any finite subgroup of cohomology. This includes Kummer classes of points, but the classes \(L_k\) will also be needed. For background on Kummer extensions of points and reduction of rational subgroups see [14, 15]. Put \(d=d_j\).
+
+\thm{Theorem D (projective prescription).}
+Let \(A\) be a positive multiple of \(\rad(pN)\), and let \(\HH\subset H^1(\Q,V_j)\) be finite and unramified outside \(A\). Write \(g=G_j|\HH|^2\). For any linear map \(\lambda:\HH\to R\) there is a \(q\in\PP_j\), \(q\nmid A\), at which \(x_q|_\HH\) is a unit multiple of \(\lambda\). Under ERH one can take
+\begin{equation}
+       q<\big[16d\,|\ker\lambda|\{\log(Ag)+2\}\big]^2 .
+ \label{eq:projective}
+\end{equation}
+This includes \(\lambda=0\). The single unit applies to the whole map.
+
+\hdr{The joint extension}
+Choose cyclic generators \(c_i\) for a direct sum decomposition of \(\HH\), with orders \(p^{b_i}\). As in \S\ref{sec:aux} write them uniquely as images of classes for \(V_{b_i}\). Reduce the latter to \(V_1\) by multiplication by \(p^{b_i-1}\). The reductions are independent since their images at level \(j\) are the independent classes \(p^{b_i-1} c_i\).
+
+Let \(K=\Q(V_j)\). Restriction to \(\Gal(\overline\Q/K)\) preserves this independence by inflation--restriction. Indeed \(H^1(\GL_2(R),V_1)=0\), since a central element acts trivially on cohomology but \(-1\) acts by a negative sign on the coefficients. Explicitly, evaluating a cocycle on \(h(-1)=(-1)h\) makes twice the cocycle a coboundary.
+
+Use cocycle representatives and compatible bases. Together with the torsion action they give a homomorphism with image in
+\[
+        \left(\bigoplus_i V_{b_i}\right)\rtimes\GL_2(R).
+\]
+Its translation subgroup over \(K\) surjects modulo \(p\). Otherwise a nonzero equivariant map from the sum of residual copies to \(V_1\) would vanish on the image. Such a map exists because the sum of simple modules is semisimple, and it is a scalar combination because the commutant is \(\F_p\). This contradicts independence. Nakayama gives all translations, hence the whole semidirect product since the linear projection is full. Its field \(D\) has degree \(g\) and is unramified away from \(A\). Indeed, at those primes inertia acts trivially on torsion, so unramified classes vanish on inertia already as cocycles.
+
+\hdr{An abelian quotient over a smaller field}
+Take \(U\subset\GL_2(R)\) the upper unitriangular subgroup and \(F=K^U\). Thus \([F:\Q]=G_j/p^j=d\). On \(\Gal(D/F)\) the upper entry modulo \(p\) and the second coordinates of the translations define a surjective homomorphism
+\begin{equation}
+  (\gamma,\beta):\Gal(D/F)\longrightarrow
+       \F_p\oplus\Hom_R(\HH,R).
+ \label{eq:affine}
+\end{equation}
+For \(\beta(c_i)\) multiply the second coordinate in \(R_{b_i}\) by \(p^{j-b_i}\). The upper unitriangular action leaves these coordinates unchanged.
+
+At a degree-one prime of \(F\) away from \(A\), the Frobenius of the prime is a rational Frobenius in a basis adapted to the prime. If \(\gamma\ne0\) the rational prime \(q\) belongs to \(\PP_j\), and \(\beta\) is its localization row up to one unit. Indeed the second coordinate is the projection onto the Frobenius coinvariants. A change of place conjugates Frobenius, transporting the line by one isomorphism for all classes. Translations in this conjugation add only elements of \((F_q-1)V_j\).
+
+First impose \(\beta|_{\ker\lambda}=0\). This amounts to complete splitting over \(F\) in a field \(L\) of relative degree \(|\ker\lambda|\), since restriction of the dual is onto by self-injectivity. Over \(L\) exclude splitting in the degree-\(p\) extension for \(\gamma=0\). When \(\lambda\ne0\), exclude also splitting for \(\beta\) zero on the order-\(p\) subgroup of the cyclic quotient \(\HH/\ker\lambda\). This too defines a degree-\(p\) extension of \(L\). The surviving maps induce injections of this quotient into \(R\), hence are unit multiples of \(\lambda\). The joint surjectivity ensures a Frobenius with these properties by Chebotarev, applied for instance to its conjugacy class over \(\Q\) with a choice of place. This proves the qualitative assertion.
+
+In particular each nonzero class of \(S_1\) is detected at a prime of \(\PP_j\) by taking its image at level \(j\), the subgroup it generates and an injective \(\lambda\). Such classes are unramified outside \(pN\). The annihilator of the resulting residual rows in \(S_1\) is zero, so a basis exists. The bound \eqref{eq:projective}, proved next, gives \eqref{eq:X0} with \(|\HH|=p\) and \(|\ker\lambda|=1\).
+
+\snum{A bound using degree-one primes}\label{sec:erh}
+The analytic input for the height estimates is the critical-line assertion in the open strip for the Dedekind zeta function of each field used. This is the GRH assumption of [16]. Two recent external Lean developments provide relevant statements. The target \texttt{ExtendedRiemannHypothesisProvedB} in the Alpöge--Anonymous--Claude project [17] gives the zero condition in the positive half-plane for an entire continuation of \((s-1)\zeta_F(s)\). The checked target \texttt{extended\_riemann\_hypothesis} in the namespace \texttt{OAI.NumberTheory.ERH} of OpenAI's family 384 [18] quantifies over continuations holomorphic off 1 and agreeing with the series to the right of 1. Its proof uses \texttt{dedekindZeta\_criticalLine}. Both formulations apply to the classical continuation by uniqueness. The records [17, 18] report checks of the respective formal targets. We state the dependence on ERH explicitly so that the reader can separate this input from the algebraic conclusions.
+
+\hdr{Discriminants and prime powers}
+Keep the fields of \S\ref{sec:span}, and write \(R_*=\log(Ag)\). For \(F\subseteq M\subseteq D\) let \(h=[M:\Q]\ge d\ge96\), and let \(D_M\) be the absolute discriminant. Then
+\begin{equation}
+                   \log D_M\le h R_* .
+ \label{eq:disc}
+\end{equation}
+In a completion at \(\ell\) the different exponent is at most \(e-1+e v_\ell(e)\), with \(e\) the local ramification index. Indeed pass first to the maximal unramified subextension. A uniformizer generates the remaining ring of integers, with Eisenstein polynomial of degree \(e\). The relative discriminant is given, up to sign, by the norm of the derivative at this generator [25, Proposition 2.34 and Remark 7.56]. In this totally ramified step the norm preserves the normalized valuation. The unramified step contributes only its residue degree as a multiplier of the exponent by the tower formula. The nonzero terms of this derivative at the uniformizer have distinct valuations modulo \(e\), so the leading term gives the upper bound. Since \(D/\Q\) is Galois, \(e\mid g\). Summing with residue degrees over \(\ell\mid A\) proves \eqref{eq:disc}.
+
+For \(X\ge3\), let \(\Theta_M\) be the sum of \((X-q)\log q\) over degree-one prime ideals of \(M\) of norm \(q<X,\ q\nmid A\). Let \(\psi_M^{(1)}\) denote the corresponding sum over all prime ideal powers of norm below \(X\), with weight \(X\) minus the norm, times the logarithm of the norm of the underlying prime ideal. Under ERH, [16, Theorem 1.1] and the elementary estimate below give
+\begin{align}
+ |\psi_M^{(1)}-X^2/2|&\le X^{3/2}(1.32\log D_M+h),\label{eq:gm}\\
+ 0\le\psi_M^{(1)}-\Theta_M&\le hX(6\sqrt X+\log A).\label{eq:powers}
+\end{align}
+For \eqref{eq:gm} the discriminant coefficient is at most \(0.5375+1.0155/\sqrt3+3^{-3/2}<1.32\). The three constant terms paired with negative multiples of \(h\) can be discarded together with those multiples, and \((\log X)/\sqrt X\le2/\ee\).
+
+For \eqref{eq:powers} the total logarithmic weight above a rational power \(q^k\) is at most \(h\log q\). The first powers at excluded primes cost at most \(hX\log A\). Write \(\theta(y)=\sum_{q\le y}\log q\) over rational primes. Then \(\theta(y)\le 2y\log 2\) by induction on integers using the central binomial coefficients. For \(2m+1\) use the interval \((m+1,2m+1]\) and \(\binom{2m+1}{m}\le2^{2m}\). Thus
+\[
+  \sum_{k\ge2}\theta(X^{1/k})
+  \le 2\log 2\,\big(\sqrt X+(\log_2 X)X^{1/3}\big)
+  \le (2\log 2+12/\ee)\sqrt X < 6\sqrt X .
+\]
+
+\hdr{Completion of the proof of Theorem D}
+Let \(L_\nu/L\) be the one or two cyclic extensions of degree \(p\) excluded in \S\ref{sec:span}. Each degree-one prime of \(L\) away from \(A\) that splits in \(L_\nu\) gives precisely \(p\) degree-one primes there, and the others give none. Thus the weight of the surviving primes of \(L\) is at least
+\[
+       \Theta_L-p^{-1}\sum_\nu\Theta_{L_\nu}.
+\]
+Use the lower estimate for \(L\) and only the upper estimate for each field being subtracted. With \(h=[L:\Q]=d|\ker\lambda|\) the expression is at least
+\[
+       (1-2/p)X^2/2
+       -hX^{3/2}\big\{(3\cdot1.32+1/\sqrt3)R_*+9\big\}.
+\]
+At \(\sqrt X=16h(R_*+2)\) it is positive, since \(8(1-2/p)\ge4.8\). The underlying prime has norm strictly below \(X\). This proves \eqref{eq:projective}.\done
+
+\snum{Two outside primes for one or two pairs}\label{sec:bound}
+Assume \(n\ge2\) and fix a minimal unit index \(I\). Let \(m_{ix}=M_{ix}\) and \(H_{xy}=M_{xy}\) for \(i\in I\) and \(x,y\notin I\). For any pair \(\{i,l\}\) of distinct indices in \(I\) put
+\[
+             W_{il}=m_{ix}m_{ly}-m_{iy}m_{lx}.
+\]
+Say that \(x,y\) cover the pair if these four entries and \(W_{il}\) are units. We will also want \(H_{xy}\) to be a unit. Call this last condition the exterior test, since by \eqref{eq:det} it is equivalent to \(\Delta_j(I+x+y)\) being a unit.
+
+\thm{Covering lemma.}
+Fix one or two target pairs, possibly meeting. There are fresh distinct primes \(x,y\) covering all targets and passing the exterior test. Under ERH the following estimate is uniform over the targets and previously chosen primes. Take \(5\le P\le p\) and allow up to \(b\ge2\) new primes in total outside \(I\). Set
+\begin{align}
+  g_0&=G_jp^{10},\qquad R_0=\log(A_0g_0)+2,\qquad
+  D_0=\max(32768,800P)d,\notag\\
+  C_0&=2D_0(R_0+2b),\qquad
+  X=\big[D_0(R_0+4b\log C_0)\big]^2 .\label{eq:X}
+\end{align}
+At any step with room for two further choices there is a distribution on fresh pairs of primes in \(\PP_j\) below \(X\), independent of the targets, such that failure has probability at most
+\begin{equation}
+                  \rho=\min(39/40,12/P).
+ \label{eq:rho}
+\end{equation}
+
+\hdr{The columns that may be specified}
+For any \(k\le5\) old indices \(i\) take the span \(\HH\) of \(p^{j-1} L_i\). It is free over \(\F_p\) of dimension \(k\) by the \(y'\)-coordinates. It is unramified outside \(A\), the product of \(A_0\) with all primes added so far. At a fresh \(x\) the new entries \(M_{ix}=-x_x(L_i)\) reduce, up to a common nonzero factor, to the second coordinates in \eqref{eq:affine}, identifying \(p^{j-1}R\) with \(\F_p\). Thus any prescribed column on these rows is available projectively by Theorem D.
+
+Qualitatively choose all target entries at \(x\) equal to one. At \(y\) choose nonzero entries with different values at the endpoints of each target and require \(H_{xy}\ne0\bmod p\). This is possible on at most five rows, as the graph of distinct targets is a forest with at most two edges. These choices prove existence without a height bound.
+
+\hdr{A common distribution for all targets}
+For the quantitative assertion draw degree-one primes of \(F\) of norm \(q<X,\ q\nmid A\), with weight \((X-q)\log q\), conditioning on \(\gamma\ne0\). Use the underlying rational prime. Draw \(x\) first, then include it in \(A\) and draw \(y\) anew. This rule depends only on the torsion field, \(X\) and the excluded primes. In particular it works for all \(\HH\) at once.
+
+Before conditioning, normalize the weights by \(X^2/2\). For every linear subspace of the joint residual coordinates \((\gamma,\beta)\) in \eqref{eq:affine} its mass differs from the uniform probability by at most
+\begin{equation}
+ \e_X=\frac{8d(R_*+2)}{\sqrt X}
+          \le\min\left(\frac1{4096},\frac1{100P}\right).
+ \label{eq:error}
+\end{equation}
+In fact, for the fixed field \(M\) of the inverse image of the subspace, a degree-one prime in the subspace splits completely in \(M/F\). Thus the mass is \(2\Theta_M/(X^2[M:F])\), with uniform counterpart \(1/[M:F]\). Equations \eqref{eq:disc}--\eqref{eq:powers} bound the error by
+\[
+       \frac{2d}{\sqrt X}(1.32R_*+7+R_*/\sqrt3)\le\e_X .
+\]
+Here \(g\le g_0\). As \(\sqrt X\le C_0\log C_0\), we have \(\log X\le4\log C_0\), whence \(R_*+2\le R_0+b\log X\le\sqrt X/D_0\). This proves \eqref{eq:error}.
+
+\hdr{Counting successful pairs}
+Use a representative column at each draw. All conditions on the new column are homogeneous, so the common factor does not matter. For \(x\) we need \(\gamma\) and at most four entries nonzero. For \(y\) we need \(\gamma\), at most four entries and \(H_{xy}\) nonzero, plus at most two nonzero wedges. When the entries at \(x\) are units, the last requirements mean that the ratios \(m_{iy}/m_{ix}\) give different colors at the endpoints of each edge in the target forest. Conditional on nonzero entries under the uniform law, each edge costs a factor \(1-1/(p-1)\) by successively removing leaves.
+
+All failures are linear equations for the current column. By inclusion--exclusion, with at most \(2^5\) and \(2^8\) subspaces respectively, the product of the two lower bounds after conditioning on \(\gamma\ne0\) is at least
+\[
+ \frac{\big((4/5)^5-32\e\big)
+        \big((4/5)^6(3/4)^2-256\e\big)}{(1+\e)^2}
+       >\frac1{40},\qquad \e=\frac1{4096}.
+\]
+The conditional denominator before division is positive by \eqref{eq:error} and at most \(1+\e\). For a second estimate, each nonzero linear form in \(\beta\) vanishes after conditioning with probability at most
+\[
+      \frac{(1-1/p)/p+2\e_X}{1-1/p-2\e_X}\le \frac{1.031}P .
+\]
+There are at most four such tests for \(x\) and, given a good \(x\), seven for \(y\). Their union bound proves the other part of \eqref{eq:rho}.\done
+
+\snum{Resolving the two signs}\label{sec:unit}
+Return to the data of Theorem A. Put
+\[
+ U_{ix}=\frac{\Delta_j(I-i+x)}{\Delta_j(I)},\qquad
+ U_{il,xy}=\frac{\Delta_j(I-i-l+x+y)}{\Delta_j(I)}.
+\]
+We use the semantically different roles of the indices even when \(n=2\). For example \(U_{ix}\) then has the edge \(lx\) in its numerator. With the principal block ordered \(i,l,x,y\), its Pfaffian is
+\[
+      B_{il}H_{xy}-m_{ix}m_{ly}+m_{iy}m_{lx}.
+\]
+By \eqref{eq:det}, \(U_{ix}=w_iw_xm_{ix}^2\), and \(U_{il,xy}\) is the square of this Pfaffian times \(w_iw_lw_xw_y\). Since \(B\equiv0\bmod p\), coverage is equivalent to all five replacement values being units. This is visible in the degree-\(n\) list.
+
+\thm{Sign lemma.}
+At every covered pair the observations determine the two quantities
+\begin{equation}
+ \tau=\frac{m_{iy}m_{lx}}{m_{ix}m_{ly}},\qquad
+ \eta=\frac{B_{il}H_{xy}}{m_{ix}m_{ly}}\in pR .
+ \label{eq:tau}
+\end{equation}
+
+\prf Form the measured ratios
+\begin{equation}
+ A=\frac{U_{iy}U_{lx}}{U_{ix}U_{ly}}=\tau^2,\qquad
+ F=\frac{U_{il,xy}}{U_{ix}U_{ly}}=(1-\tau-\eta)^2 .
+ \label{eq:two}
+\end{equation}
+All weights cancel. Reducing the second relation modulo \(p\) gives
+\[
+          \tau\equiv(1+A-F)/2\bmod p .
+\]
+This singles out one square root of the unit \(A\). Use the unique lift of this root, and then the unique square root \(v\) of the unit \(F\) satisfying \(v\equiv 1-\tau\bmod p\). Indeed, at each step from \(p^k\) to \(p^{k+1}\) the correction digit is determined by the nonzero derivative modulo \(p\). We obtain
+\[
+                         \eta=1-\tau-v .\pfend
+\]
+
+The same reasoning is unaffected by multiplying every \(\Delta_j(S)\) by a common unit, or by \(\prod_{q\in S}u_q\) for any fixed units \(u_q\). In particular one need not calibrate the local discrete logarithms against one another. The two measured ratios have different functions. The second fixes the first sign through its reduction, and the first then fixes the second sign.
+
+\snum{Putting the entries on one scale}\label{sec:cohere}
+Write \(\nu(z)=\max\{t\le j:z\in p^tR\}\). In particular \(\nu(0)=j\). Work either with the full list or, under ERH, with the list having both outside primes below \eqref{eq:X} for \(b=2,\ P=5\). Different tests may reuse primes and start again from the same \(I\).
+
+\hdr{Finding the scale}
+For each \(i,l\) take the minimum over its covered pairs \(x,y\). Then
+\begin{equation}
+          \min_{x,y}\nu(\eta_{il,xy})=\nu(B_{il}).
+ \label{eq:min}
+\end{equation}
+The inequality from below follows from \eqref{eq:tau}. The covering lemma supplies a pair with \(H_{xy}\) a unit, giving equality. There is no need to identify this pair in advance or evaluate the exterior test. Thus \(s=\min_{i<l}\nu(B_{il})\) is known. If \(s=j\) then \(B=0\). Otherwise take \(a,b_*\) with \(\nu(B_{a b_*})=s\).
+
+\hdr{A common choice of coordinates}
+Restrict to outside columns with \(m_{ax}\) a unit, and rescale each to make \(m_{ax}=1\). For each \(i\ne a\) choose a pair \(h_i,h'_i\) covering \(a,i\). Rescale row and column \(i\) simultaneously to make \(m_{i h_i}=1\). These choices are possible by the covering lemma. The expressions in \eqref{eq:tau} are unchanged.
+
+Every unit \(m_{ix}\) in these columns can now be read. Indeed, for \(i\ne a\)
+\[
+                 \tau_{ai,xh}=\frac{m_{ix}}{m_{ih}}
+\]
+whenever the pair \(x,h\) covers \(a,i\). The reference values at \(h_i,h'_i\) are units with distinct residues modulo \(p\). First obtain \(m_{i h'_i}\) by comparison to \(h_i\). For any other unit entry at least one of the two comparisons is covered, as the residue cannot equal both references. Use that comparison. Only unit values of degree \(n\) have been used.
+
+\hdr{Cancelling the common outside factor}
+For each \(i,l\) use the \emph{same} \(x,y\) for the targets \(a,b_*\) and \(i,l\), requiring coverage of both and
+\[
+           \nu(\eta_{a b_*,xy})=s .
+\]
+This choice is visible and exists by the covering lemma. All entries needed in the chosen coordinates are units. We can therefore compute
+\begin{align*}
+ P' &=\eta_{il,xy}m_{ix}m_{ly}=B_{il}H_{xy},\\
+ Q' &=\eta_{a b_*,xy}m_{ax}m_{b_*y}=B_{a b_*}H_{xy}.
+\end{align*}
+The second equation certifies that \(H_{xy}\) is a unit. Choose any unit \(u\) with \(p^s u=Q'\) and output \(P'u^{-1}\). This is well-defined in \(R\). Any two lifts differ by an element of \(p^{j-s}R\), as do their inverses, and \(P'\in p^sR\). For a single fixed unit \(c\) with \(p^s c=B_{a b_*}\) one may take \(u=cH_{xy}\). Thus the output is \(B_{il}/c\) for every entry, even though the outside pairs can vary.
+
+This recovers \(B\) up to the stated equivalence, and with it the kernel of every principal block on \(I\) up to coordinate units. The cases \(n=0,1\) follow directly from the graph lemma. Together with \S\ref{sec:ident} this proves Theorem A. For the finite version, \(\log A_0\ge nj\log p\), \(G_j\le p^{4j}\) and \(\log d\le4j\log p\). Hence for \(b=2,\ P=5\), \eqref{eq:X} is \(O(d^2\log^2 A_0)\), proving Theorem B. Given \(I\), even enumerating all candidate exchanges requires at most \(O(n^2X^2)\) sums when \(n\ge2\). This is not a bound on the number of terms in a sum.\done
+
+\snum{Why some observations fail}\label{sec:obstr}
+The cutoff in Theorem B has a mathematical role even though it can be very large. An arbitrary finite collection of covered pairs need not establish \eqref{eq:min}. The following examples concern abstract alternating matrices. We do not assert that every such matrix occurs for elliptic curves.
+
+\hdr{The exterior factor can conceal a power}
+Keep \(m\) and the weights fixed and use either of the block pairs
+\[
+        (B,H)=(p^2B_0,H_0),\qquad (B,H)=(pB_0,pH_0).
+\]
+In each principal Pfaffian with equally many inside and outside indices, every matching has the same number of inside--inside and outside--outside edges. Thus all these Pfaffians agree, even before squaring. For \(j\ge2,\ n=2\) take \(B_0\) the standard alternating block with upper entry 1. The two kernels have orders \(p^4\) and \(p^2\). One may take the cross columns \((1,1)^{\mathsf t},(1,2)^{\mathsf t}\), so coverage holds. Outside unit information or a guarantee of sufficiently many outside pairs can distinguish the scales.
+
+\hdr{Pairwise valuations alone are insufficient}
+For \(j\ge2\) take alternating \(4\)-by-\(4\) matrices \(B\) with all upper entries \(p\), except \(B_{24}=tp\), where \(t=1\) or \(2\). The Pfaffian of the displayed integral matrix divided entrywise by \(p\) is \(2-t\). Thus at \(t=1\) the kernel over \(R\) has order \(p^4\), whereas at \(t=2\) it has order \(p^{2+2j}\). Indeed in the latter case the divided matrix has a unit entry and rank two over \(\Q\), with one unimodular alternating block. Both examples give the same list of valuations in \eqref{eq:min}. The common coordinates in \S\ref{sec:cohere} retain what these valuations lose.
+
+\snum{Short certificates and their scope}\label{sec:cert}
+Let \(n\ge2,\ K_0=\binom n2\) and use the parameter \(P\) of the covering lemma. Put
+\begin{equation}
+ L=\left\lceil\frac{\log(1+K_0)}{\log(1/\rho)}\right\rceil,\qquad
+ b=2L.
+ \label{eq:L}
+\end{equation}
+We prove Theorem C with at most \(2L\) fresh primes, at most
+\begin{equation}
+                  1+2K_0+6nL
+ \label{eq:size}
+\end{equation}
+labelled unit values of degree \(n\), and at most \(L\) positive exterior tests in degree \(n+2\) modulo \(p\). We assume the minimal unit index \(I\) is given. The sizes count a list of sufficient observations, with the instructions for which comparisons to use. They do not count evaluations made in finding the list.
+
+\hdr{One family selected for the answer}
+If \(B\ne0\), pick \(a,b_*\) with \(\nu(B_{a b_*})=s\) minimal. This is a choice by the provider of the certificate, who may use \S\ref{sec:cohere}. For each target \(i,l\) require joint coverage with \(a,b_*\) and a successful exterior test. If \(B=0\) require only coverage of \(i,l\) and a successful exterior test.
+
+Choose \(L\) successive outside pairs by the covering lemma. For any one request the conditional probability of failure at each step is at most \(\rho\). The chance that some request lacks a witness after \(L\) draws is at most \(K_0\rho^L<1\). Thus a family satisfying all requests exists. For each request retain one witness in the family.
+
+\hdr{Verification, including the scale}
+In the zero case supply the positive exterior tests for all retained pairs of primes. Computing \(\eta=0\) for the corresponding targets then certifies \(B=0\). This uses at most \(2nL\) single and \(K_0\) double replacements, in addition to the base.
+
+In the nonzero case supply just one positive exterior test, for a witness covering the pivot. It gives the true valuation \(s<j\) of that entry by \eqref{eq:tau}. For every retained witness verify \(\nu(\eta_{a b_*,xy})=s\), so that \(H_{xy}\) is a unit. Check \(\nu(\eta_{il,xy})\ge s\) for its other target. This certifies the claimed minimality. The witnesses for \(a,i\) give both references for each \(i\ne a\) in \S\ref{sec:cohere}. At most \(2nL\) single replacements give the needed unit entries up to squaring and weights. At most \(4nL\) double replacements cover comparisons with the two references, retaining only unit values. Finally at most \(2K_0\) double replacements give the two products per target for cancellation. These counts give \eqref{eq:size}.
+
+If any covered pair gives \(\nu(\eta)=1<j\), then \(s=1\) and that pair gives a pivot, since \(B\equiv0\bmod p\). In this case even the one exterior test can be omitted. For \(n=2\) the five replacement values and the base value already suffice in this situation.
+
+Without ERH the same sizes are possible with no height assertion. At each step draw a uniform residual column on all needed old rows and realize it up to scale by the qualitative part of Theorem D, avoiding previous primes. Only homogeneous conditions are tested. The counting argument then uses zero error. Thus the existence of short certificates is separate from the height estimate.
+
+For \(P=5\) we have \(L=O(\log(2n))\), and for \(P=p\) we have \(L=O(1+\log_p n)\), using \(\rho\le12/p\) for large \(p\). In either case \(b\log C_0=O(\log A_0)\). Indeed, writing \(z=\log A_0\ge nj\log p\), we have \(\log C_0=O(j\log p+\log z)\), and \(\log(2n)\log z=O(z)\). In \eqref{eq:X} these give the two heights of Theorem C.\done
+
+\snum{One exterior test for every answer}\label{sec:star}
+Can the number of positive exterior tests be kept at one even in the zero case? A third replacement makes this possible. Here we exchange fewer additional primes for a larger height guarantee.
+
+\thm{Theorem E (one exterior test).}
+Let \(n\ge2,\ L_*=\lceil\log_{p-1}n\rceil\). Given \(I\) as in Theorem A, there is a certificate with \(t=1+L_*\) additional primes, \(O(n^2)\) unit values of degree \(n\) using at most three replacements, and one positive test of degree \(n+2\) modulo \(p\). Under ERH the primes can be taken below the cutoff \eqref{eq:X} with the substitutions
+\begin{equation}
+          b=t,\quad g_0=G_j p^{2(n+1)},\quad D_0=16d p^n .
+ \label{eq:tall}
+\end{equation}
+In the finite matrix model with all cross entries units the number \(t\) is sharp for \(j\ge2\), in the sense specified in \S\ref{sec:limits}.
+
+\hdr{A common first column}
+Use one outside column \(x\) of ones modulo \(p\), followed by \(L_*\) columns with entries in \(\F_p^\times\). The latter give \(n\) distinct row words, with first letter, in column \(y\), nonconstant. Require \(H_{xz}\) a unit for each column \(z\ne x\), including \(y\). These are projective prescriptions, one column at a time. Indeed use the classes \(p^{j-1}L_i\) on \(I\) together with \(p^{j-1}L_x\) after the first step. The dimension is at most \(n+1\), and the functional has rank one, so \(|\ker\lambda|\le p^n\). This gives \eqref{eq:tall} by Theorem D and the same induction on the excluded primes as in \S\ref{sec:bound}. There is no height restriction on \(I\) itself in this argument.
+
+For \(B\ne0\) assign the two pivot rows the constant words 1 and 2. Every target has a distinguishing letter and at such a letter the pivot is distinguished too. Thus the pairs consisting of \(x\) and a distinguishing column give the joint witnesses in \S\ref{sec:cert}. Only the positive test at \(x,y\) is needed.
+
+\hdr{A triple replacement when the answer is zero}
+Assume the proposed answer is \(B=0\). We explain how to verify it. Use the same distinct-word construction, and supply the positive test for \(\Delta_j(I+x+y)\). This proves \(H_{xy}\) is a unit. The verifier can recover the full cross block up to row and column units. Indeed all its entries are units. Take any row \(a\) as anchor and use \(x\) and a distinguishing letter for \(a,i\) as the two references for each \(i\ne a\). Section~\ref{sec:cohere} then gives the entries in a normalization with \(m_{ix}=1\) for every \(i\). Distinctness and equality of letters within a column are unchanged by its common scaling.
+
+For every pair with different \(y\)-letters verify \(\eta_{il,xy}=0\). This gives \(B_{il}=0\). For any remaining pair let the common letter be \(f\), and take a column \(z\) distinguishing \(i,l\) and a row \(k\) with \(y\)-letter different from \(f\). Then \(B_{ik}=B_{lk}=0\) has already been proved. Both pairs \(x,z\) and \(y,z\) cover \(i,l\). Verify that their two recovered errors are zero. Thus
+\begin{equation}
+                     B_{il}H_{xz}=B_{il}H_{yz}=0 .
+ \label{eq:zeros}
+\end{equation}
+The determinant \(D'\) of the cross block in row order \(i,l,k\) and column order \(x,y,z\) is a unit. Modulo \(p\) it is, up to sign, \((m_{ky}-f)(m_{lz}-m_{iz})\). In the combined order \(i,l,k,x,y,z\) the Pfaffian is
+\begin{align*}
+ \Pf &=-D'+ B_{il}(m_{kx}H_{yz}-m_{ky}H_{xz}+m_{kz}H_{xy})\\
+     &=-D'+B_{il}m_{kz}H_{xy}.
+\end{align*}
+Compute the unit ratio \(U_{ilk,xyz}=\Delta_j(I-i-l-k+x+y+z)/\Delta_j(I)\). By \eqref{eq:det} the verifier can check
+\begin{equation}
+        \Pf^2=\frac{U_{ilk,xyz}}{U_{ix}U_{ly}U_{kz}}
+                          (m_{ix}m_{ly}m_{kz})^2
+                 \ \stackrel{?}{=}\ (D')^2.
+ \label{eq:triple}
+\end{equation}
+The check is unaffected by diagonal normalization because the two sides scale together. It passes for a zero matrix. Conversely, if it passes, then \(\Pf=-D'\) since this holds modulo \(p\) and \(D'\) is a unit. Both \(m_{kz}\) and \(H_{xy}\) are units, giving \(B_{il}=0\). Repeating proves the proposed answer. The cross data cost at most \(nt\) single and \(2nt\) double replacements. Each of the \(K_0\) pairs needs at most two further double and one triple replacement. This proves the asserted count.\done
+
+\snum{What the information bounds mean}\label{sec:limits}
+Fix a finite set of \(r'\ge1\) outsider labels. Consider arbitrary alternating matrices of the block shape in \S\ref{sec:background}, \(B\equiv0\bmod p\), with arbitrary unit weights as in \eqref{eq:det}. Call an observation balanced if as many primes are added as removed. Give the observer the positions and values of the balanced units, with any number of replacements on these labels. A pure exterior observation involves only indices outside \(I\) in \(T\) of \eqref{eq:det}. We assume \(n\ge2\) and \(j\ge2\) throughout these lower bounds.
+
+\hdr{How many exterior columns?}
+Even if all pure exterior values are supplied, a certificate of \(B=0\) in this model requires that no two cross rows be dependent modulo \(p\). Indeed, change only \(B_{il}\) from 0 to \(p\), with its alternating mate. Every affected balanced Pfaffian involves both rows. Its reduction is up to sign a cross determinant, zero if the two rows are dependent. The affected values therefore remain nonunits. The kernels differ. If all cross entries are units, there are only \((p-1)^{r'-1}\) available projective rows. Thus \(r'\ge 1+L_*\), attained in Theorem E. With zeros allowed the same argument gives the weaker necessary condition \(n\le(p^{r'}-1)/(p-1)\).
+
+\hdr{How many positive exterior tests?}
+With \(B=0\) every balanced Pfaffian is independent of \(H\). Taking instead \(H'=0\) and a nonzero \(B'\equiv0\bmod p\) gives the same balanced values. Thus some positive exterior information is essential in this finite model.
+
+There is a stronger constraint if only one and two replacements are used and all cross entries are units. For a zero matrix \(B\), suppose the only exterior information consists of \(u\) positive unit tests on pairs of columns. For each row form the word of the \(u\) ratios \(m_{iy}/m_{ix}\) in \(\F_p^\times\). If two words coincide, change \(B_{il}\) as before and keep \(H\) only on the tested positive pairs, setting all other entries to zero. On tested pairs the affected two-row determinants vanish modulo \(p\). On all others the changed entry has no effect. This proves \(u\ge L_*\), attainable by the common-column construction with all \(L_*\) positive tests. The third replacement in Theorem E removes this obstruction.
+
+These arguments do not contradict Theorem A. An arbitrary finite matrix need not satisfy the joint realization guarantees proved for the arithmetic cutoff.
+
+\hdr{How many residue queries?}
+There is also a simple obstruction to a subquadratic number of residue queries in a matrix model. Take \(j=2,\ n=4k\). Allow every \(B=pB_0\), where \(B_0\) is an alternating form modulo \(p\) of rank \(2k\). Its radical can be any graph of a linear map \(\F_p^{2k}\to\F_p^{2k}\), by pulling back a nondegenerate form on the quotient. The kernel of \(B\) reduces onto this graph. The \(p^{4k^2}\) graphs have orbits of size at most \((p-1)^n\) under diagonal units. Thus a deterministic procedure receiving only answers in \(R_2\), with queries fixed by earlier answers, needs at least \(2k^2-n/2\) queries in the worst case to recover the embedded kernel up to units. Indeed a decision tree of depth \(h\) has at most \(p^{2h}\) leaves. This does not bound the number of labels in a freely chosen certificate, nor the cost for curves with extra arithmetic information.
+
+\snum{Six unit values at level 25}\label{sec:example}
+We give two instances of the argument with \(p=5,\ j=2\). The curves in Cremona notation have the following Weierstrass coefficients in the order \(a_1,a_2,a_3,a_4,a_6\), here denoting model coefficients.
+\begin{align*}
+ 1246\mathrm b1 &: (1,1,0,-10688904,-13455247360),\\
+ 2724\mathrm a1 &: (0,-1,0,-149,753).
+\end{align*}
+We first give the deductions, then verify the local and modular-symbol inputs. Each entry below is the pair sum \eqref{eq:delta} modulo 25 in one normalization per curve, using least positive primitive roots. The upper triangles give all the pairs, including failures.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{r@{\quad}rrrrr}
+\toprule
+\(1246\mathrm b1\) &2851&3851&4651&9851&18451\\
+\midrule
+2251 & 22&7&18&1&7\\
+2851 & &23&3&0&22\\
+3851 & &&13&9&23\\
+4651 & &&&24&17\\
+9851 & &&&&16\\
+\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{r@{\quad}rrrrrr}
+\toprule
+\(2724\mathrm a1\)&601&751&1801&2851&4051&17401\\
+\midrule
+251&18&11&0&0&11&3\\
+601&&0&0&14&2&9\\
+751&&&0&3&24&13\\
+1801&&&&0&0&0\\
+2851&&&&&3&19\\
+4051&&&&&&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+\hdr{The first attempt and the successful replacement}
+On the first curve the empty value in the same normalization is \(50\), hence zero modulo 5. Thus \(n>0\). The entry 22 for \(I=\{2251,2851\}\) gives a core of size two. By parity and injectivity in \S\ref{sec:ident} we get \(n=2\). Use \(i,l\) in the order displayed and \(x=3851\). List the six edges in order \(il,xy,ix,ly,iy,lx\), followed by the two ratios, their chosen roots and the recovered value.
+\begin{center}
+\begin{tabular}{rccrrrrr}
+\toprule
+\(y\)&\multicolumn{2}{c}{\(\Delta\)}&\(A\)&\(F\)&\(\tau\)&\(v\)&\(\eta\)\\
+\midrule
+4651 &\multicolumn{2}{c}{\((22,13,7,3,18,23)\)}&14&24&8&18&0\\
+18451&\multicolumn{2}{c}{\((22,23,7,22,7,23)\)}&14&21&17&14&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+The zero in the first row is inconclusive. In the second,
+\[
+      A=\frac{7\cdot22}{23\cdot7}=14,\qquad
+      F=\frac{22\cdot23}{23\cdot7}=21,\qquad
+      1-17-14=20\quad\text{in }R_2.
+\]
+As \(B_{il}\in5R_2\), the valuation of 20 forces \(\nu(B_{il})=1\) and \(H_{xy}\) a unit. Thus the kernel of \(B\) is \(5R_2^2\). It has no summand of length two, so \eqref{eq:kummer} gives
+\[
+       \operatorname{rank} E(\Q)=0,\qquad
+       \Sha(E/\Q)[5^\infty]\simeq(\Z/5)^2.
+\]
+This is a new way to read a known example. See Fisher's data [20] and Miller [21, Table 3 and Theorem 7.4]. Of the 15 four-element subsets, 9 have all six values units. Six of these give \(\eta\ne0\) in increasing order.
+
+\hdr{A point contribution of the same residual dimension}
+On \(2724\mathrm a1\) the points \((-13,18),(7,-2)\) give rows \((0,2),(3,0)\) at \(251,601\) modulo 5. Thus the rank is at least two. The pair value 18 gives \(n\le2\). Consequently the rank is two, \(S_2\simeq R_2^2\) and \(\Sha[5^\infty]=0\). The quartet \(251,601,4051,17401\) gives \((18,17,11,9,3,2)\) and \((A,F,\tau,v,\eta)=(4,1,2,24,0)\). All four usable quartets among the 35 give zero. Here it is the independent point calculation that justifies the conclusion \(B=0\). A zero by itself failed on the first curve.
+
+\snum{Selection and local checks}\label{sec:local}
+The examples were chosen for contrast and cost. The search started from the first three conductor ranges below \(150000\) in Fisher's order-five data [20], keeping rows marked rank zero with last entry divisible by 25, and from rank-two entries ending in 1 of conductor below \(10000\) in Cremona's tables [22] as distributed with SageMath, omitting conductors divisible by 5. We screened for (i)--(iii), using a nonsplit Frobenius below 100 to test irreducibility, and sought four primes in \(\PP_2\) below 5000. The first list yielded 46 candidates from 2427 rows, the second 44 from 1530. The optional script \texttt{Selection.py} reproduces these search counts from the external inputs. We chose a smallest retained conductor on the first list, and a smallest sum of the six pair products of the first four primes on the second. We extended the prime lists in looking for usable and informative quartets. The examples are exploratory, with no sampling claim. The rank and order labels have no role in the deductions.
+
+\hdr{Reduction}
+Tate's algorithm on the displayed equations gives the following local data, checked by the generic implementation of SageMath and PARI. For the first curve the discriminant is \(2^6 7^8 89\), with types \(\mathrm I_6,\mathrm I_8,\mathrm I_1\) and Tamagawa numbers \(2,2,1\) in this order. The second discriminant is \(-2^8 3^2 227\), with types \(\mathrm{IV}^*,\mathrm I_2,\mathrm I_1\), conductor exponents \(2,1,1\) and Tamagawa numbers \(3,2,1\). The traces at 5 are \(2,-2\). This verifies (i) and (iii).
+
+Here are the first six and seven primes in \(\PP_2\), respectively, with \(u_q=\#E(\F_q)\).
+\begin{center}\small
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+\multicolumn{4}{c}{\(1246\mathrm b1\)}&\multicolumn{4}{c}{\(2724\mathrm a1\)}\\
+\(q\)&\(a_q\)&\(u_q\)&\(g_q^0\)&\(q\)&\(a_q\)&\(u_q\)&\(g_q^0\)\\
+\midrule
+2251 & 2&2250&7&251&2&250&6\\
+2851 & \(-98\)&2950&2&601&\(-23\)&625&7\\
+3851 & 102&3750&2&751&\(-23\)&775&3\\
+4651 & \(-98\)&4750&3&1801&2&1800&11\\
+9851 & 102&9750&2&2851&52&2800&2\\
+18451& \(-98\)&18550&3&4051&77&3975&10\\
+&&&&17401&152&17250&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+Among the 109 and 103 primes \(q\equiv1\bmod25\) of good reduction up to the two endpoints, the trace filter \(a_q\equiv2\bmod25\) leaves precisely the displayed primes and, on the second curve, \(101\). The latter gives \((\Z/10)^2\) and is excluded.
+
+For each table entry the file \texttt{Local.txt} gives a point \(G\) with \(T=(u_q/5)G\ne0\), verified by the group law and a direct point count. This proves the 5-primary subgroup is cyclic, since otherwise the exponent would divide \(u_q/5\). It has order at least 25. In particular reduction of Frobenius modulo 5 supplies a nonidentity transvection. On the first curve \(a_3=2\), on the second \(a_7=-5\), and in each case \(a_\ell^2-4\ell\equiv2\bmod5\) for the indicated prime \(\ell\). Thus the action is irreducible. Conjugate the transvection to get one with a different fixed line. In a basis of these lines their powers give both elementary subgroups, hence \(\mathrm{SL}_2(\F_5)\). The determinant is surjective, proving (ii).
+
+At \(251,601\) one can take \(G=(2,31),(1,115)\) respectively. Multiplication by \(u_q/5\) sends the reductions of the two rational points to \(0,2T\) and \(3T,0\), respectively. This gives the point rows used above.
+
+\snum{Certifying the line of modular symbols}\label{sec:manin}
+The computations only require the plus symbols up to a common 5-adic unit. Here is a check avoiding assumptions about the precise normalizing constants in the software. For background on modular-symbol algorithms see [19, Chapter 2], and for related Kurihara number computations see [23].
+
+Put \(\mu(\infty)=0\). For a matrix of determinant one with rows \((a,b),(c,d)\) let
+\[
+           \Phi(c,d)=\mu(a/c)-\mu(b/d).
+\]
+This is a function of \((c:d)\in\mathbb P^1(\Z/N\Z)\), since lifts of the same projective row differ on the left by an element of \(\Gamma_0(N)\) and the difference is a path integral. Evenness of \(\mu\), reversal and cyclic addition of the edges of the triangle with third vertex \((a+b)/(c+d)\) give
+\begin{align*}
+ \Phi(-c,d)&=\Phi(c,d),\qquad \Phi(c,d)+\Phi(d,c)=0,\\
+ \Phi(c,d)&+\Phi(d,-c-d)+\Phi(-c-d,c)=0.
+\end{align*}
+For a rational cusp, reduce modulo 1 and take the ordinary continued fraction. The sum for \(\mu\) starts with \(\Phi(1,0)\), and adds \(\Phi(q_i,q_{i-1})\) for successive convergent denominators, with \(q_0=1,\ q_{-1}=0\). This telescopes, since the sign of a determinant \(-1\) is corrected by negating one column, using the symmetry above. Thus all cusp values are linear expressions in the table.
+
+At each good prime \(\ell\) and for each row, use \(u=a/c,\ v=b/d\). Integrating the weight-two Hecke eigenrelation between the two cusps gives
+\begin{equation}
+ a_\ell\Phi(c,d)=\mu(\ell u)-\mu(\ell v)
+    +\sum_{t=0}^{\ell-1}
+       \big\{\mu((u+t)/\ell)-\mu((v+t)/\ell)\big\}.
+ \label{eq:hecke}
+\end{equation}
+Linear substitutions fix \(\infty\) in these expressions. The coefficient on the left is computed by counting points modulo \(\ell\).
+
+\hdr{An exact dimension check}
+We obtained the same rational tables with eclib and SageMath. The archive stores integers after multiplication by 1 and 2, respectively for the two levels. The program \texttt{LineCheck.py} checks every projective row and all the displayed relations over the integers. It separately performs sparse elimination on the equations modulo the prime 1009. Starting with \(2160,5472\) variables, respectively, the residual nullities are
+\[
+\begin{array}{c|c|rrrr}
+ N&\text{symmetry and triangles}&T_3&T_5&T_{11}&T_{13}\\ \hline
+ 1246&184&8&3&3&1
+\end{array}
+\qquad
+\begin{array}{c|c|rr}
+ N&\text{same}&T_5&T_7\\ \hline
+ 2724&462&22&1
+\end{array}
+\]
+where each column adds the indicated equations to all earlier ones. The numbers of checked rows are 15120 and 27360. A nonzero minor modulo 1009 is nonzero over \(\Q\), so the real solution space has dimension at most one. The nonzero candidate table lies on this line.
+
+\hdr{The remaining multiplier}
+Let \(\mu_0\) be the symbol obtained from the stored table divided by its scale. We have \(\mu=c\mu_0\) for a real constant \(c\), by the preceding check. Choose integer representatives for the logarithms in a measured pair whose table sum is a unit. The true sum before reduction is rational and 5-integral by [1]. The corresponding sum for \(\mu_0\) is rational with valuation zero. Thus \(c\) is rational and 5-integral.
+
+On the other hand, \S\S\ref{sec:ident}--\ref{sec:span} give some unit value for the true symbols without using the tables. Since all \(\mu_0\) values are 5-integral, \(c\) must be a unit. This argument uses existence, without presupposing which degree or which pair works. It establishes precisely the normalization needed in \S\ref{sec:example}.\done
+
+\snum{Recomputing the pair sums}\label{sec:sums}
+For each pair \(q,r\) form a \(25\)-by-\(25\) grid. Cell \((u,v)\) holds the sum of the scaled integer symbols for all reduced \(a\bmod qr\) whose two discrete logarithms are \(u,v\) modulo 25. Each cell has \((q-1)(r-1)/625\) terms. The required value is the mixed moment with weights \(uv\), divided by the scale modulo 25.
+
+\hdr{Two orders of the Euclidean algorithm}
+The forward calculation in \texttt{PairTotals.cpp} uses the convergents from \S\ref{sec:manin}. Put \(m=qr\) and pair \(a\) with \(-a\), which has the same logarithms modulo 25. Take representatives \(1\le a<m/2\). In the reverse calculation let \(b\) be the penultimate denominator of \(a/m\), with final partial quotient at least two. Then \(0<b<m/2\) and \(ab\equiv\pm1\bmod m\), by the determinant of consecutive convergents. Thus on reduced residues up to sign the correspondence is inversion, a permutation. Starting at \((m,b)\), use successive Euclidean pairs \((c,d)\mapsto(d,c\bmod d)\) until \(d=0\). These enumerate the denominator pairs in reverse order by the convergent recurrence. Add the initial term \(\Phi(1,0)\) as before. Both logarithms must now be negated when assigning the cell. This provides a second traversal of the same symbol table.
+
+As an additional exact check, for \(q\nmid a\) the sum over lifts of \(a/q\) with denominator \(qr\) and numerator prime to \(qr\) is
+\[
+           a_r\mu_0(a/q)-\mu_0(ra/q)-\mu_0(r^{-1}a/q).
+\]
+Here \(r^{-1}\) is taken modulo \(q\). This follows by the Hecke relation at \(r\), removing the lift with numerator divisible by \(r\). Summing at a fixed logarithm checks one margin of the grid. Interchanging \(q,r\) checks the other.
+
+The two traversals agree over the integers on all 22500 cells of the 36 grids. There are 1800 margin checks and \(852\,167\,500\) reduced arguments before folding by sign. For example, on \(2251,2851\) the mixed moment is \(44\,763\,072\), giving 22. On \(251,601\) it is \(-30\,914\), giving 18 after division by 2. The computations use integer arithmetic. The largest modulus is below \(2\cdot10^8\), a continued fraction here has fewer than 50 noninitial steps by Fibonacci growth, and all stored row values have magnitude below \(10^4\). Even the absolute moment bound \(2\cdot10^8\cdot51\cdot10^4\cdot24^2\) and its product with an inverse below 25 fit in signed 64 bits.
+
+\hdr{Independent checks and their limits}
+The archive \texttt{Degree\_checks.zip} includes source, tables, outputs, checksums and a replay program. \texttt{Ratios.py} tests all \(64\,026\) admissible pairs \((\tau,\eta)\) at
+\[
+         (p,j)=(5,1),(5,2),(5,3),(5,4),(7,2),(7,3),(11,2),(13,2).
+\]
+Here admissible means \(\tau,1-\tau\) are units and \(\eta\in pR\). The file \texttt{SwapRecovery.py} also checks 144 reconstructions on controlled alternating matrices. In the real example it returns the first block with upper entry 5. The program requires certified coverage or scale information before inferring an absolute scale.
+
+In \texttt{OneDegree.lean}, the theorem \texttt{recover} proves uniqueness for the two squares over a commutative ring with invertible 2, the indicated units and both candidate errors in the Jacobson radical. The theorem \texttt{quotient} proves the lift independence used for \(P'u^{-1}\). The file was checked with Lean 4.36.0 and \texttt{leanchecker}. The archive replay also used Python 3.12.13, C++17 and SageMath 10.8. The arithmetic comparison, counting argument and interpretation of the computations remain written proofs.
+
+\hdr{Testing the third replacement}
+The supplementary program \texttt{OneTest.py} separates the generation and verification of sparse observations for Theorem E. The verifier is given a positive exterior label, a minimal base and the specified labelled unit readings. In 121 synthetic examples with \(2\le n\le39\) it returns the expected normalized matrix. In 28 further examples the proposed zero block is altered at one pair of equal \(y\)-letters. Only \(H_{xy}\) is nonzero among the exterior upper entries. The program checks that the unit data of every affected double replacement are unchanged. The triple check rejects all 28 altered blocks. These examples test the distinction proved in \S\ref{sec:limits}.
+
+\snum{Remaining questions}\label{sec:end}
+The recovery uses fixed precision. For example, a free summand of length \(j\) in \(S_j\) may come from rational points or from torsion in \(\Sha\) still visible at the full precision. The argument does not prove the Birch and Swinnerton-Dyer conjecture.
+
+There is a marked gap between the prime bounds of Theorems C and E. Can one preserve the smaller height while checking only one exterior value in the zero case? A second question is how to locate useful witnesses with few modular-symbol operations. The two examples show both sides of this issue. A witness can be short, but the first set of unit observations may still miss the entry.
+
+\snum{References and computational sources}
+\begingroup\small\raggedright\rightskip=0pt plus 1fil
+\setlength{\parskip}{3.75pt}
+\report{[1]}{R. Sakamoto. \href{https://ems.press/content/serial-article-files/29299}{\(p\)-Selmer group and modular symbols}. Documenta Math. 27 (2022), 1891--1922.}
+\report{[2]}{R. Sakamoto. \href{https://doi.org/10.5802/jtnb.1189}{On the theory of Kolyvagin systems of rank 0}. J. Théor. Nombres Bordeaux 33 (2021), 1077--1102.}
+\report{[3]}{A. Burungale, F. Castella, C. Skinner. \href{https://doi.org/10.1093/imrn/rnaf082}{Base change and Iwasawa main conjectures for \(\mathrm{GL}_2\)}. Int. Math. Res. Not. 2025, rnaf082.}
+\report{[4]}{A. Burungale, F. Castella, G. Grossi, C. Skinner. \href{https://web.math.ucsb.edu/~castella/Kolyvagin.pdf}{Non-vanishing of Kolyvagin systems and Iwasawa theory}. Author copy, Sections 3.2 and 3.3.}
+\report{[5]}{R. Greenberg, V. Vatsal. \href{https://arxiv.org/abs/math/9906215}{On the Iwasawa invariants of elliptic curves}. arXiv:\allowbreak{}math/9906215, \S3.}
+\report{[6]}{M. Kurihara. \href{https://www.uni-muenster.de/FB10/mjm/vol_7/mjm_vol_7_09.pdf}{Refined Iwasawa theory for \(p\)-adic representations and the structure of Selmer groups}. Münster J. Math. 7 (2014), 149--223.}
+\report{[7]}{M. Kurihara. \href{https://arxiv.org/abs/1407.2465v1}{The structure of Selmer groups of elliptic curves and modular symbols}. arXiv:\allowbreak{}1407.2465v1 (2014).}
+\report{[8]}{M. Kurihara. \href{https://kurihara.math.keio.ac.jp/AnalyticQuantities2.pdf}{Some analytic quantities yielding arithmetic information about elliptic curves}. Author copy, Section 2.}
+\report{[9]}{C.-H. Kim. \href{https://arxiv.org/abs/2203.12159v6}{The structure of Selmer groups and the Iwasawa main conjecture for elliptic curves}. arXiv:\allowbreak{}2203.12159v6 (2025).}
+\report{[10]}{F. Castella, T. Sano. \href{https://web.math.ucsb.edu/~castella/Kurihara.pdf}{On refined nonvanishing conjectures by Kurihara and Kolyvagin}. Author copy.}
+\report{[11]}{A. Angurel. \href{https://arxiv.org/abs/2504.20759v2}{Kolyvagin systems of rank 0 and the structure of the Selmer group of elliptic curves over abelian extensions}. arXiv:\allowbreak{}2504.20759v2 (2026).}
+\report{[12]}{M. Kurihara. \href{https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/detail.php?koara_id=2024000001-20240225}{A new theory on Euler systems and its applications}. Keio University research report for 2024 (2025), KOARA 2024000001-\allowbreak{}20240225, English abstract.}
+\report{[13]}{M. Kurihara. \href{https://www.ms.u-tokyo.ac.jp/~kelly/NTD2026/program.html}{Selmer groups and Kolyvagin systems}. Number Theory Days in Tokyo 2026, abstract on joint work with R. Sakamoto.}
+\report{[14]}{D. Lombardo, S. Tronto. \href{https://arxiv.org/abs/1909.05376v1}{Explicit Kummer theory for elliptic curves}. arXiv:\allowbreak{}1909.05376v1 (2019).}
+\report{[15]}{A. Akbary, D. Ghioca, V. K. Murty. \href{https://personal.math.ubc.ca/~dghioca/papers/lt.pdf}{On a conjecture of Lang and Trotter}. Author copy.}
+\report{[16]}{L. Grenié, G. Molteni. \href{https://arxiv.org/abs/1312.4465v5}{Explicit smoothed prime ideals theorems under GRH}. arXiv:\allowbreak{}1312.4465v5 (2015), Theorem 1.1.}
+\report{[17]}{A. Sutherland. \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-zeros/index.html}{Verification of the Alpöge--Anonymous--Claude Lean proofs, project-zeros}. MIT, \texttt{ExtendedRiemannHypothesisProvedB}, 13 December 2026.}
+\report{[18]}{A. Sutherland. \href{https://math.mit.edu/~drew/erh/}{Verification of OpenAI's Lean proofs, family 384}. MIT, OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean}{challenge}, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean}{\texttt{FormalConjectures.lean}}, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean}{\texttt{Main.lean}} (\texttt{0a7d702ba75d}), 12 December 2026.}
+\report{[19]}{J. E. Cremona. \href{https://johncremona.github.io/book/fulltext/index.html}{Algorithms for modular elliptic curves}. Second edition with corrections, Chapters 2 and 3.}
+\report{[20]}{T. Fisher. \href{https://www.dpmms.cam.ac.uk/~taf1000/g1data/order5.html}{Data for elements of order five}. \href{https://www.dpmms.cam.ac.uk/~taf1000/g1data/sha5eqns.00000-49999}{\texttt{sha5eqns.00000-49999}}, \(1246\mathrm b1\).}
+\report{[21]}{R. L. Miller. \href{https://arxiv.org/abs/1010.2431v3}{Proving the Birch and Swinnerton-Dyer conjecture for specific elliptic curves of analytic rank zero and one}. arXiv:\allowbreak{}1010.2431v3 (2011).}
+\report{[22]}{J. E. Cremona. \href{https://github.com/JohnCremona/ecdata}{Elliptic curve data}. \href{https://doi.org/10.5281/zenodo.161341}{doi:10.5281/zenodo.161341}.}
+\report{[23]}{A. Ghitza. \href{https://github.com/aghitza/kurihara_numbers}{\texttt{kurihara\_numbers}}. Sage code for the appendix to C.-H. Kim, Indivisibility of Kato's Euler systems and Kurihara numbers.}
+\report{[24]}{B. Mazur, K. Rubin. \href{https://doi.org/10.1016/j.aim.2005.05.024}{Organizing the arithmetic of elliptic curves}. Adv. Math., doi:10.1016/j.aim.2005.05.024.}
+\report{[25]}{J. S. Milne. \href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}{Algebraic number theory}. Version 3.08 (2020), Proposition 2.34 and Remark 7.56.}
+\endgroup
+
+\hdr{AI disclosure}
+AI systems contributed to the design, source research, mathematical arguments, counterexamples, computations, writing, translation and typesetting. Separate model instances examined the arguments for errors. Scripts, results and checksums document the calculations. This is a first preprint. Independent scholarly review is pending.
+\end{document}
