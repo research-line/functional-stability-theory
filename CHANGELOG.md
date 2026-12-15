@@ -5,6 +5,7 @@ All notable changes to the Functional Stability Theory (FST) repository will be 
 ## [Unreleased]
 
 ### Added
+- [Integral Hodge lattices of products of CM elliptic curves](fst-mathematics/hodge/cm-lattices/), [Preprint 0.1](https://doi.org/10.5281/zenodo.25227105). English and German sources and PDFs accompany six replayable calculations, reference data and integrity checks. The results concern products of CM elliptic curves with possibly different conductors.
 - Bilingual [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) community standards based on Contributor Covenant v2.1 with confidential reporting channels (conduct@ellmos.ai and lukas.geiger@outlook.com / support@lukasgeiger.com).
 - Software-specific LLM Product Skill [SKILL.md](SKILL.md) and compatibility pointer [llm.txt](llm.txt) defining autonomous agent execution models, numerical validation runbooks, zero-egress invariants (INV-LOCAL-01 to INV-SLA-10), and testbeds.
 - Community health configuration files: [.github/FUNDING.yml](.github/FUNDING.yml) (GitHub Sponsors for lukisch), structured issue templates [.github/ISSUE_TEMPLATE/bug_report.md](.github/ISSUE_TEMPLATE/bug_report.md) and [.github/ISSUE_TEMPLATE/feature_request.md](.github/ISSUE_TEMPLATE/feature_request.md) for bilingual numerical defect reporting and domain feature requests.
