@@ -1,0 +1,1136 @@
+\documentclass[12pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=36mm,top=27mm,bottom=26mm,headheight=25pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{xcolor,booktabs,enumitem,ragged2e,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{xurl,hyperref,bookmark}
+\definecolor{ink}{HTML}{192C41}
+\definecolor{accent}{HTML}{224F77}
+\definecolor{quiet}{HTML}{3E5869}
+\definecolor{earth}{HTML}{87411B}
+\definecolor{hair}{HTML}{B5C9DA}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,bookmarksopen=true,
+pdfauthor={Lukas Geiger},
+pdftitle={Alternating proof counts in DNNF approximation},
+pdfsubject={One-sided ambiguity bounds for decomposable circuits},
+pdfkeywords={DNNF, knowledge compilation, ambiguity, communication complexity, correlation bounds},
+pdflang={en},pdfdisplaydoctitle=true}
+\linespread{1.24}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{accent}DNNF\quad{\normalfont\sffamily\color{quiet}Counting proof trees}}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}16 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Lukas Geiger\quad\textperiodcentered\quad Preprint v0.1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt plus 1pt minus .8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16.9}{20}\selectfont\RaggedRight}{\color{accent}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\newcommand{\lead}[1]{\par\noindent\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\hdr}[1]{\par\smallskip\textcolor{accent}{\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\snum}[1]{\needspace{7\baselineskip}\section{#1}}
+\newcommand{\thm}[1]{\needspace{5\baselineskip}\lead{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\mc}{\mathcal}
+\newcommand{\note}[1]{\par\smallskip{\small\color{quiet}#1\par}}
+\newcommand{\TC}{\mathrm{TC}^0}
+\newcommand{\NC}{\mathrm{NC}^1}
+\newcommand{\Xor}{\mathop{\bigoplus}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\arctanh}{\operatorname{artanh}}
+\newcommand{\arccosh}{\operatorname{arcosh}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\bn}{\mathbin{\triangle}}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\report}[2]{\par\smallskip\noindent\hangindent=1.45em\hangafter=1\textcolor{accent}{\textsf{\textbf{#1}}}\enspace #2\par}
+\newcommand{\markpage}[1]{\clearpage\snum{#1}}
+\newcommand{\drawtitle}[1]{\par\smallskip{\sffamily\small\color{quiet}#1\par}\smallskip}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\pdfbookmark[1]{Abstract}{opening}
+{\sffamily\bfseries\fontsize{22.0}{25.6}\selectfont\RaggedRight
+Alternating proof counts\\in DNNF approximation\par}
+\smallskip
+\textbf{Lukas Geiger}\quad Bernau, Germany\quad
+\href{https://orcid.org/0009-0005-7296-1534}{\small ORCID 0009-0005-7296-1534}
+
+\lead{Abstract.}
+Sort the inputs accepted by a circuit by their number of accepting proof trees. Mark each input as a true or false positive. We construct a Boolean function for which any sufficiently small decomposable circuit in negation normal form (DNNF) with error at most \(1/3\) must display a long alternating subsequence of these marks, even far up the list.
+
+\hdr{A quantitative result}
+Let \(m\) be the input length. For any fixed \(0<\beta<1\) and size at most \(\exp(m^\beta)\), we find disjoint count intervals
+\[
+  N\ge c_\beta\log^2 m,\qquad
+  I_1<\cdots<I_N,\qquad
+  I_i\subset(c_\beta\log^4 m,\infty)
+\]
+for a constant \(c_\beta>0\). Each contains exponentially many inputs of its prescribed type. Either type can come first. The same target works for all these sizes and for independent bits of bias bounded away from one. One may choose a target of linear size and logarithmic depth, also in uniform \(\TC\) by separate circuits. At every even length all its Walsh coefficients have equal magnitude.
+
+We count actual trees by sums of nonnegative products. Clipping each product separately lets us control the sign of a test polynomial even when tree counts have no upper bound. An elementary symmetric polynomial over a finite field gives the correlation estimate. Expander walks extend the interval bound to every subexponential size with a shorter length guarantee. The advantage over random guessing may tend to zero.
+
+\note{The lower bounds concern restricted representations. The existence of small DNNF approximations with unrestricted ambiguity remains undecided here.}
+\markpage{Two kinds of acceptance}
+Write a Boolean target as \(T=\{x:f(x)=1\}\) for a sign \(f\) on \(m\) bits. A circuit accepts a set \(U\). We use weak error, the probability of a wrong answer under the input law. All bits are independent and
+\[
+  \varepsilon=\Pr[T\bn U],\qquad u_v=|\E(-1)^{X_v}|\le u<1 .
+\]
+The bound \(u\) is fixed. The biases may vary by coordinate and length. All asymptotic assertions apply for sufficiently large \(m\). We use \(\log\) in base two and \(\ln\) in base \(e\).
+
+\lead{Circuit.}
+A DNNF is a rooted acyclic circuit of AND and OR gates with literals and Boolean constants as leaves. At each AND the sets of variables below distinct input wires are pairwise disjoint. We count gates, including leaves, plus wires. A proof tree starts at the output, takes every wire at each AND and chooses one at each OR. All reached leaves must be true. Each visit to a shared gate unfolds a fresh occurrence. Parallel wires give separate choices. Empty ANDs and ORs are constants.
+
+\lead{Counts.}
+Let \(z(x)\) count such trees. Thus \(U=\{z>0\}\). A positive count receives mark \(+\) at \(x\in U\cap T\) and mark \(-\) at \(x\in U\sm T\). A single count can carry both marks on different inputs.
+
+\lead{Alternation.}
+Given \(A\) and an initial sign \(\sigma\), we seek intervals \(I_1<\cdots<I_N\) in \((A,\infty)\) and mass \(\delta>0\) such that
+\[
+ \Pr[z\in I_i,\ f=\sigma(-1)^{i-1}]\ge\delta .
+\]
+Every element of an earlier interval must be strictly smaller than every element of a later one. Other marks inside the same interval are allowed.
+\markpage{Two explicit target families}
+Put \(L=\lfloor\log m\rfloor\). Let \(S\ge1\) bound DNNF size and suppose \(\varepsilon\le1/3\). All target circuits below are logspace uniform. All interval statements hold for either prescribed initial sign, with the intervals allowed to depend on that sign.
+
+\thm{Theorem A.}
+There is a single family in \(\TC\) for which the following holds. Define
+\[
+  S\le \exp(m/L^{12}),\qquad
+  t_*=\log\frac{m}{\ln(m+S+2)},\qquad \ell=\lfloor t_*/6\rfloor .
+\]
+Then there are alternating intervals as in §1 with
+\[
+  A=\ell^4/256,\quad N\ge\ell^2/40,\quad
+  \delta\ge\exp\big(-C\ell^2\ln(S+2)\big).
+\]
+The family also has fan-in two Boolean circuits of size \(mL^{O(1)}\) and depth \(O(L)\). Here \(\TC\) permits polynomial size, constant depth and unbounded fan-in majority gates.
+
+\thm{Theorem B.}
+A second family has fan-in two Boolean circuits of size \(O(m)\) and depth \(O(\log m)\). For \(S\le\exp(m^{4/5})\), it forces
+\[
+  A=\big((\log m)/16\big)^2,\quad N\ge(\log m)/160,\quad
+  \delta\ge\exp\big(-C(\log m)\ln(S+2)\big).
+\]
+In both theorems \(C\) is an absolute constant. Each required mark occurs on \(\exp(\Omega_u(m))\) inputs in its interval. Indeed \(-\ln\delta=o(m)\) for the stated lower bounds and every atom weighs at most \(((1+u)/2)^m\).
+
+\note{The field construction is in §§16--25 and the sharper depth bound in §§37--41. The walk construction is in §§26--34. Both use the same test from §§10--12.}
+\markpage{What the bounds rule out}
+For fixed \(0<\beta<1\) and \(S=\exp(m^\beta)\), the parameter \(t_*\) in Theorem A is \((1-\beta)\log m+o(1)\). Even at the larger endpoint \(S=\exp(m/L^{12})\), it grows like \(12\log L\).
+
+\thm{Corollary 1.}
+Either of the following promises, by itself, rules out a DNNF in the stated size and error range of either theorem.
+\[
+ \forall x\in U\sm T\quad z(x)\le A,
+ \qquad\lor\qquad
+ \forall x\in U\cap T\quad z(x)\le A.
+\]
+There is no cap on the other class. In fact each class must realize at least \(\lceil N/2\rceil\) distinct counts above \(A\), by choosing it first. Moreover one can delete any set of input mass less than \(\delta\) while retaining a witness of the prescribed type in every interval.
+
+\thm{Theorem C.}
+There is a linear-size target family of logarithmic depth with the following property. For every fixed integer cap \(A\ge1\), length \(N_0\ge1\), error bound \(\varepsilon_0<1/2\) and \(u<1\), some \(c>0\) forces at least \(N_0\) alternating intervals above \(A\) whenever \(S\le\exp(cm)\) and \(\varepsilon\le\varepsilon_0\). See §33.
+
+\hdr{Scope}
+Theorem D (§36) combines the methods in one linear-size family. These statements remain true when counting accepting pairs of witnesses and trees under existential projection (§7). They give necessary conditions. In particular we do not construct small two-sided approximants meeting them, settle their existence without a count restriction, or separate P and NP.
+\markpage{Approximation and ambiguity}
+For a deterministic DNNF, no two inputs of an OR can be simultaneously true on the same assignment. Every accepted input then has exactly one tree. De Colnet and Mengel [1, Theorem 2] gave exponential lower bounds for weak approximation by deterministic DNNFs at every fixed error below \(1/2\) under the uniform law. Our one-sided restrictions allow many proofs and arbitrary overlap among different OR children on one entire class of accepted inputs.
+
+Kuosa [2, §§3--4, Theorems 14 and 26] also counts unfolded traces with distinct OR wires. For binary affine systems, Theorem 14 bounds size in terms of coordinate splits and the mean trace count on false positives under additional code hypotheses. Theorem 26 uses a cap for each individual false positive. The error in [2] is \(|T\bn U|/|T|\). Our targets need not be affine. We measure error under the full input law and study the order of both marks among the counts.
+
+\hdr{From circuits to products}
+Bova et al. [3, Theorem 6] obtain balanced rectangle covers and disjoint ones under determinism. Related developments include adversarial partitions [4, Theorem 5], sums of products balanced on a distinguished subset for smooth decomposable arithmetic circuits [5, Theorem B.1], and lower bounds for exact deterministic DNNFs representing database lineages [6].
+
+A cover recording only which pieces fire can lose multiplicities inside each piece. We give a direct counting argument without smoothing. It identifies exactly what is being summed when further variables are projected away.
+\markpage{Why several cuts enter one estimate}
+One term of the count factors across a cut. Powers of a sum of such terms involve several cuts, which can be different in every monomial. We will need small correlation with products of functions missing different, possibly overlapping, sets of coordinates.
+
+\lead{Related bounds.}
+Raz and Yehudayoff [7, Corollary 1.4] give small discrepancy uniformly over balanced partitions. Ford and Gál [8, §4] study characters of products over a finite field. Chattopadhyay et al. [9, §§2 and 7.1] use groups of sources missed by leakage functions and reduce to smaller products. In their setting the bit length per source enters the bound. Here the original sources are single bits.
+
+Kumar [10, Theorem 3] treats XORs of polynomially many juntas. At reading width \(2n/3\), that bound does not give the exponential decay needed here. We trade the number of factors for such a width. We give each selected group a large binary span using reciprocal columns and the small-bias construction of Alon et al. [11].
+
+\hdr{The common step}
+Both constructions reduce to a mixed difference by repeated Cauchy--Schwarz, as in the multiparty norm method [12]. One difference becomes a field product, the other a sum of disjoint monomials. The transfer to intervals requires more than a bound on a single cut. It uses a different clipping level for each chosen count.
+
+\note{We make no claim of priority for these ingredients. The comparison concerns the hypotheses and conclusions of the cited results.}
+\markpage{One product for each stopping wire}
+Designate \(n\ge2\) of the \(m\) input bits as active. A cut is a partition of the variables into two sets. It is balanced if each side contains at least \(n/3\) active bits. Auxiliary witness bits may also be present. Write \(V_g\) for the full set of variables syntactically below a gate \(g\) and \(v_g\) for the number of active bits there.
+
+\thm{Lemma 2.}
+Before summing over witnesses, the number of trees is a sum of at most \(1+2S\) products of nonnegative integer-valued functions, each on a balanced cut.
+
+\lead{Proof.}
+Replace ANDs of higher fan-in by fixed binary trees. This preserves decomposability and gives a bijection of proof trees, using at most twice the original number of wires. If the root mentions at most \(2n/3\) active bits, keep its variables together, pad this side to balance with unused active bits as needed, and take the other factor to be one.
+
+Otherwise follow one path from the root in each accepting tree. At OR follow the selected wire. At AND follow a child of largest active count, with fixed ties. Stop at the first wire \(p\to g\) with
+\[
+  v_p>2n/3,\qquad v_g\le2n/3.
+\]
+Leaves have active count at most one, so this wire exists. For each such wire fix a side \(D\) with \(V_g\subseteq D\subseteq V_p\). At AND take \(D=V_g\), since \(v_g\ge v_p/2>n/3\). At OR pad with active variables of \(V_p\) if necessary. Both choices give balanced cuts.
+\markpage{A bijection and two ways to remove bits}
+For a fixed stopping wire, cut out the tree rooted at the selected occurrence of \(g\). Retain the hole, the path and every side tree. At an earlier AND every sibling uses variables outside \(V_p\) by decomposability. At a stopping AND every sibling avoids \(D=V_g\). OR contributes no sibling. Hence the number of such contexts depends only on the complement of \(D\). The number of possible fillings depends only on \(D\).
+
+Inserting a filling cannot change the path to the hole. Conversely the finished tree recovers its path and the two pieces. This is a bijection even for repeated occurrences of a gate with empty scope. Summing over the unique stopping wire proves Lemma 2.\done
+
+\lead{Projection.}
+For a circuit \(C(x,y)\) with witnesses \(y\), length \(m\) and error refer to the free bits \(x\). With \(t_C(x,y)\) the tree count, put
+\[
+ U=\{x:\exists y\ C(x,y)=1\},\qquad z(x)=\sum_y t_C(x,y).
+\]
+In each term sum each factor over its own witness bits, including unused ones. The remaining free cuts are balanced and
+\[
+ z(x)=\sum_{i=1}^{s} z_i(x),\qquad
+ z_i=a_i(x_{D_i})b_i(x_{\overline D_i}),\qquad s\le1+2S .
+\]
+Under determinism \(z\) counts distinct accepting witnesses. In general it counts witness-tree pairs. For \(C=x\lor(\neg x\land y)\) at \(x=1\) there are two pairs. Replacing \(y\) by one and dropping that variable gives only one tree.
+
+\lead{Conditioning.}
+The \(m-n\) other free bits remain random. We can fix them temporarily to prove a correlation estimate and then average. They are never summed as witnesses.
+
+\hdr{Why a cover can lose information}
+Two parallel OR wires to a true literal give two trees. An AND with a constant having three proofs gives six trees on the same accepted set.
+\markpage{Clipping without a bound on the factors}
+On a fixed cut with row \(x\) and column \(y\), call a representation of cost at most \(H\) a finite real expansion
+\[
+  \sum_i c_i g_i(x)h_i(y),\qquad
+  |g_i|,|h_i|\le1,\qquad \sum_i|c_i|\le H .
+\]
+We impose no restriction on the number of terms.
+
+\thm{Lemma 3.}
+For nonnegative functions \(a,b\) and any \(v>0\), the function \(\min(a(x)b(y)/v,1)\) has cost at most \(k+1\) if the column side has \(k\) bits.
+
+\lead{Proof.}
+Order the \(2^k\) columns by \(b\). At each positive threshold, the columns passing in any one row form a suffix. Split this suffix into aligned intervals, at most one per length \(2^j\), \(0\le j\le k\). Take the lengths in the binary expansion of the suffix size, placing them from the right in decreasing order. Every previously used length is a multiple of the next.
+
+At scale \(j\), label the blocks by \(k-j\) bits. The chosen label \(r\) depends on the row, the containing label \(s\) on the column. With dot products over \(\F_2\),
+\[
+   \Id_{r=s}=2^{j-k}\sum_{\alpha\in\F_2^{k-j}}
+       (-1)^{\alpha\cdot r}(-1)^{\alpha\cdot s}.
+\]
+Zero the row factors when no block was chosen. Each scale costs at most one. Finally add these threshold matrices weighted by successive increments of the distinct positive values of the clipped function, starting at zero. The weights sum to at most one and reconstruct every entry.\done
+
+\begin{center}
+\begin{tikzpicture}[x=6.7mm,y=5mm,every node/.style={font=\footnotesize\sffamily}]
+\fill[hair!17] (0,0) rectangle (16,1.3);
+\fill[earth!13] (5,0) rectangle (6,1.3);
+\fill[accent!11] (6,0) rectangle (8,1.3);
+\fill[accent!22] (8,0) rectangle (16,1.3);
+\foreach \x in {0,...,16} \draw[white,thin] (\x,0)--(\x,1.3);
+\foreach \x/\v in {0/0,5/5,6/6,8/8,16/16}
+  \node[quiet,below] at (\x,0) {\v};
+\foreach \a/\b/\c/\v in {5/6/earth/1,6/8/accent/2,8/16/accent/8}{
+  \draw[\c,very thick] (\a,1.4)--(\b,1.4);
+  \node[\c,above] at ({(\a+\b)/2},1.42) {\v};
+}
+\end{tikzpicture}
+\end{center}
+\note{Example. The suffix from 5 through 15 uses three blocks of lengths 1, 2 and 8. Labels below are endpoint indices.}
+\markpage{The cost of clipping can grow linearly}
+The bit dependence in Lemma 3 has the right order in the worst case. This matters because a small circuit can have enormous counts. Squaring a positive count at a gate with empty scope is compatible with decomposability. Starting at two, \(j\) such steps give \(2^{2^j}\).
+
+\thm{Proposition 4.}
+For \(M=2^k\), index rows and columns by \(0,\ldots,M-1\). On this cut the matrix \(P_{ij}=\min(2^{i-j},1)\) has cost \(\Omega(k)\).
+
+\lead{Proof.}
+Let \(D_{ij}=\Id_{i\ge j}\). The difference \(P-D\) is a sum of the masks \(\Id_{j=i+t}\), \(1\le t<M\), with coefficients \(2^{-t}\). Each mask costs at most one by the same sign average, with out-of-range rows zeroed. The total is less than one.
+
+The nuclear norm of each bounded rank-one term is at most \(M\), the product bound for the two Euclidean norms. Hence any representation of \(D\) costs at least \(\|D\|_*/M\). The singular values of this triangular matrix are [13, p.~8]
+\[
+ \left(2\sin\frac{(2j-1)\pi}{4M+2}\right)^{-1},
+ \qquad 1\le j\le M .
+\]
+Using \(\sin x\le x\), their sum divided by \(M\) is \(\Omega(\log M)\). Subtracting the cost of the difference proves the claim.\done
+
+\note{This lower bound fixes the cut. Allowing different cuts in a single representation is a separate question.}
+\markpage{A test for alternating intervals}
+Fix the active bits and an integer \(h\ge1\). Suppose that for every product of at most \(h\) balanced terms \(g_i h_i\), with each factor bounded by one in absolute value on its side,
+\[
+  \left|\E f\prod_i g_i h_i\right|\le\xi .
+\]
+Cuts may vary by term. The empty product is included. Always use \(U=\{z>0\}\) in the error. Let \(z=\sum_{i=1}^s z_i\) be as in §7, allowing real nonnegative factors if \(z(x)\in\{0\}\cup[1,\infty)\) for every \(x\). For \(A\ge2\) and an integer \(1\le j\le h\), put
+\[
+ \begin{aligned}
+ C_b&=\sum_i\min(z_i/b,1)\quad(b>0),& W&=2A C_{2A},\\
+ R_j(w)&=\eta T_j\big((A+1-2w)/(A-1)\big),&
+ \eta&=1/T_j\big((A+1)/(A-1)\big).
+ \end{aligned}
+\]
+Here \(T_j\) is the Chebyshev polynomial of the first kind. Define
+\[
+ \begin{gathered}
+  H=s(m+1),\quad B=2(7+16H)^h,\quad B_0=2(7+16s)^h,\\
+  J=(1-\eta)\Pr[T]-(1+\eta)\varepsilon-B\xi .
+ \end{gathered}
+\]
+\thm{Lemma 5.}
+If \(J>0\), there are at least \(h-j+1\) alternating intervals above \(A\), starting with \((-1)^j\), with mass and relative separation
+\[
+ \delta=\frac{J}{2(h+1)(B_0+1)},\qquad
+ \rho=\frac{J}{4B_0},\qquad \inf I_{i+1}\ge (1+\rho)\sup I_i .
+\]
+\lead{Sign control.}
+We have \(C_b=z/b\) for \(z\le b\), and \(1\le C_b\le z/b\) above it. Thus \(W=z\) up to \(A\), and \(W>A\) above it. Also \(R_j(0)=1\), \(|R_j|\le\eta\) on \([1,A]\) and its sign above \(A\) is \((-1)^j\). Using \(T_j(\cosh t)=\cosh(jt)\) gives
+\[
+  \eta\le2e^{-2j/\sqrt A},\qquad
+  \arccosh\frac{A+1}{A-1}=2\arctanh(1/\sqrt A).
+\]
+\markpage{Choosing the roots}
+Scan distinct scores \(z>A\) in increasing order. Seek mark \(\sigma=(-1)^j\). Add the mass of that mark until it first reaches or exceeds \(\delta\). At this score \(b\), close the interval, include \(b\) in a list \(\mathcal B\) and reverse the mark. Resume with mass zero strictly above \((1+\rho)b\). Each interval is open at its starting threshold and closed at its upper end. A tie between marks at the same score cannot start two intervals.
+
+\lead{Assume \(|\mathcal B|\le h-j\).}
+Use the test
+\[
+      P=R_j(W)\prod_{b\in\mathcal B}(1-C_b),\qquad Q=1-P .
+\]
+Then \(Q=0\) at zero and \(|Q-1|\le\eta\) for \(1\le z\le A\). At each selected value \(b\), \(C_b=1\) and \(Q=1\) for either mark.
+
+At an unselected value above \(A\) outside the skipped strips, if \(P\ne0\), the sign of \(P\) is exactly the mark currently sought. Exactly the earlier roots contribute negative factors. Consequently \(fQ\ge f\) unless the input has the sought mark. Before the closing value of each interval that mark has mass less than \(\delta\). This holds also on the unfinished tail.
+
+On a skipped strip \(b<z\le(1+\rho)b\) we have \(|1-C_b|\le\rho\). Hence if the product \(P\), also with any single factor removed from the product, is bounded by \(B_0\), the total loss from all strips is at most \(\rho B_0\). The other exceptions above \(A\) cost at most \((h+1)\delta(B_0+1)\).
+
+\begin{center}
+\begin{tikzpicture}[x=9mm,y=5mm,every node/.style={font=\footnotesize\sffamily}]
+\foreach \x/\y/\m in {0/3/accent,3.8/7.5/earth,9/12/accent}{
+ \fill[\m!9] (\x,-.4) rectangle (\y,1.5);
+ \draw[\m,thick] (\x,0)--(\y,0);
+ \draw[\m] (\x,0) circle (1.7pt);
+ \fill[\m] (\y,0) circle (1.7pt);
+}
+\node[accent] at (1.5,.75) {\( + \)};
+\node[earth] at (5.65,.75) {\( - \)};
+\node[accent] at (10.5,.75) {\( + \)};
+\foreach \x/\v in {0/A,3/b_1,7.5/b_2,12/b_3}
+ \node[below=1.5pt,quiet] at (\x,-.35) {\(\v\)};
+\end{tikzpicture}
+\end{center}
+\note{Schematic for even \(j\). The white gaps are skipped. The sign labels specify which mass is accumulated, allowing either sign within an interval.}
+\markpage{Bounding the test}
+Expand the test as a real combination of products of balanced terms. Add costs when adding and multiply them when multiplying. The empty product represents one. Lemma 3 gives cost at most \(H\) for \(C_b\), using one term per product, regardless of \(b\). Put
+\[
+   Y=\frac{A+1-4A C_{2A}}{A-1},\qquad D=7+16H .
+\]
+Since \(A\ge2\), the cost of \(Y\) is at most \(3+8H\). From \(T_0=1\), \(T_1=Y\) and \(T_{i+1}=2YT_i-T_{i-1}\), induction gives cost at most \(D^i\) at step \(i\), with at most \(i\) terms per product. Indeed \(2(3+8H)+D^{-1}\le D\).
+
+As \(\eta\le1\) and each added factor costs at most \(1+H\), the test \(Q\) costs at most \(B\) and uses at most \(h\) terms per product. Thus \(|\E fQ|\le B\xi\). Pointwise \(0\le C_b\le s\). Repeating the same estimates with \(s\) in place of \(H\) bounds \(|P|\) by \(B_0\), including the omissions in §11.
+
+\lead{Contradiction.}
+The two losses sum to at most \(3J/4\). Since positive scores off \(T\) are precisely the false positives, we obtain
+\[
+ \begin{aligned}
+ \E fQ &\ge (1-\eta)\Pr[T\cap U]-(1+\eta)\Pr[U\sm T]-3J/4\\
+       &\ge (1-\eta)\Pr[T]-(1+\eta)\varepsilon-3J/4\\
+       &= B\xi+J/4>B\xi .
+ \end{aligned}
+\]
+This proves Lemma 5. No largest score enters either estimate.\done
+
+\note{Why clip each summand? At a selected score its clipped sum is exact for every allocation among the pieces. Beyond the score the sum can stay at one. This can only erase a signed contribution and never reverse it. The product representation also survives each clipping operation.}
+\markpage{Integer counts and very small weights}
+\lead{Fixed integer thresholds.}
+For integer counts and integer \(A\ge1\), one can dispense with approximation on the low range. Set \(j=A\) or \(A+1\) according to the desired parity and take
+\[
+  W=(A+2) C_{A+2},\qquad R_j(W)=\prod_{i=1}^{j}(1-W/i).
+\]
+At \(z=0\) the product is one. At \(1\le z\le A\) it vanishes. For \(z>A\) we have \(W\ge A+1\), so the sign is \((-1)^j\) or the product is zero. Its expansion costs at most \((1+(A+2)H)^j\).
+
+Thus Lemma 5 applies with \(\eta=0\), \(B=2(1+(A+2)H)^h\) and \(B_0=2(1+(A+2)s)^h\). The empty product gives \(\Pr[T]\ge(1-\xi)/2\). Thus \(B\xi=o(1)\) suffices for any fixed error bound below one half.
+
+\lead{Without a minimum weight.}
+Allow arbitrary real nonnegative factors with no fixed lower bound on positive scores across instances. For intervals anywhere above zero set \(A=0\) and use only
+\[
+  Q=1-\prod_{b\in\mathcal B}(1-C_b).
+\]
+The proof works with \(j=0,\eta=0\), using the original cost bounds. Take \(U=\{z>0\}\). There is no low positive range to check. For \(J>0\) this gives \(h+1\) intervals starting with \(+\) and, by dropping the first, \(h\) starting with \(-\). They may lie arbitrarily close to zero after rescaling.
+
+\note{The score decomposition also works with nonnegative local tree weights that multiply on assembly. A factor depending on both sides of a cut would require a separate argument.}
+\markpage{A limit of moment tests}
+Can cancellation of moments of order at most \(h\) alone force a threshold much larger than \(h^2\)? A version of the dual polynomial for OR [14, §3] [15, §4.6] gives a useful negative control.
+
+\thm{Example 6.}
+Use increasing nodes \(v_0=0,v_1=1,v_{j+1}=4j^2\) for \(1\le j\le h\). Draw \(v_i\) with probability proportional to \(a_i\) and set sign \(f_i=(-1)^{i+1}\), where
+\[
+ a_i=\prod_{k\ne i}|v_i-v_k|^{-1},\qquad
+ \sum_i f_i a_i P(v_i)=0\quad(\deg P\le h).
+\]
+The identity follows from the leading coefficient in Lagrange interpolation at \(h+2\) nodes. The signs match the denominators up to an overall sign. In particular the two signs have equal mass. Factoring differences of squares gives
+\[
+ \frac{a_{j+1}}{a_0}
+ =\frac{2(h!)^2}{(4j^2-1)(h+j)!(h-j)!}\le\frac{2}{4j^2-1}.
+\]
+The right sides sum to less than one by telescoping. Among the negative nodes, zero therefore outweighs all the others combined. The node at one is positive. Since the negative mass is \(1/2\), the mass at zero exceeds \(1/4\). Accepting every positive count thus has error below \(1/4\).
+
+Choose uniformly a subset of size \(v_i\) among \(4h^2\) positions. Each product of at most \(h\) membership indicators has conditional mean polynomial in \(v_i\) of degree at most \(h\), by sampling without replacement. All these signed moments vanish. No count exceeds \(4h^2\).
+
+\note{This is a distribution on abstract indicators, with no assertion of a product input law or a DNNF realization.}
+\markpage{Duplicating groups of bits}
+We now build targets satisfying the correlation hypothesis of Lemma 5. Each side of a balanced cut omits at least \(n/3\) active bits. It suffices to control products of at most \(K=2h\) real functions of absolute value at most one, each missing at least this many fixed bits. The omitted sets can coincide.
+
+\thm{Lemma 7.}
+Fix all bits outside \(d\) disjoint groups. Suppose each factor ignores one whole group. For the independent group variables \(X_i\), take two independent copies \(X_i^0,X_i^1\). Then for the conditional expectations
+\[
+  \left|\E f(X)\prod_\nu g_\nu(X)\right|^{2^d}
+   \le \E\prod_{\alpha\in\{0,1\}^d}
+        f(X_1^{\alpha_1},\ldots,X_d^{\alpha_d}).
+\]
+\lead{Proof.}
+Assign each factor to a group it misses. At step \(i\), condition on all variables other than group \(i\), including the earlier copies. Remove the factors assigned to \(i\) outside the inner expectation by their absolute bound. Cauchy--Schwarz bounds the squared overall mean by the mean square of the remaining inner expectation. Write this square using the two independent copies of \(X_i\).
+
+Each later factor still misses its assigned group in all copies. After all steps only the displayed product remains. This proves the inequality for any product of group laws [12].\done
+
+For \(f=(-1)^F\), the resulting exponent is the sum modulo two of \(F\) over all corners. Every monomial missing one group cancels in pairs. A bound uniform in the fixed bits passes to the original mean by averaging after taking the root.
+\markpage{One block of the field construction}
+Keep \(L=\lfloor\log m\rfloor\). For each integer in the range
+\[
+  2\lfloor\log L\rfloor-1\le\ell\le\lfloor L/6\rfloor
+\]
+take \(a\) largest coprime to six with \(a\le L-\lceil\log L\rceil-2\ell\). Define
+\[
+ \begin{gathered}
+ n=2^{a+2\ell},\quad q=2^\ell,\quad d=3\ell,\quad
+ h=\lfloor\ell^2/8\rfloor,\quad K=2h,\\
+ E=\F_{2^a},\qquad Q=\F_q,\qquad
+ t=\max\{2\cdot3^j:j\ge0,\ (2\cdot3^j)^2\le2^{2a-\ell}\}.
+ \end{gathered}
+\]
+The two small fields have independent binary polynomial bases. Set
+\[
+   W=E[Y]/(Y^t+Y^{t/2}+1),\qquad r=at .
+\]
+This is a field. For \(t=2\cdot3^j\) the modulus is the cyclotomic polynomial of order \(3^{j+1}\). The order of two modulo \(3^{j+1}\) equals \(t\), since \(4-1\) has valuation one at three and cubing increases the valuation of \(x-1\) by one when \(x\equiv1\bmod3\), \(x>1\). The order of \(2^a\) is the same because \(\gcd(a,t)=1\). Apply the Frobenius criterion [16, Theorem 59]. In particular \(Y^{3t/2}=1\).
+
+Index bits by \(v=(\alpha,y,b)\in E\times Q^2\). Let \(c(y,b)\in E\) have coordinate \(i\) equal to the binary dot product \(\langle b,y^i\rangle_2\) for \(0\le i<a\), taking \(y^0=1\). Let \(\lambda\) take the constant coordinate in both polynomial bases of \(W\) over \(E\) and \(E\) over \(\F_2\). The block sign is
+\[
+ f_\ell=(-1)^{F_\ell},\qquad
+ F_\ell=\lambda\left([Z^d]\prod_v(Y+\alpha+x_v c(y,b)Z)\right).
+\]
+\markpage{Why large subsets span almost all of the field}
+In \(W\) put \(D=\prod_v(Y+\alpha)\), using the first coordinate of each \(v\). All factors are units since \(t>1\). We can use the equivalent form
+\[
+  w_v=\frac{c(y,b)}{Y+\alpha},\quad
+  \lambda'(z)=\lambda(Dz),\quad
+  F_\ell=\lambda'\left([Z^d]\prod_v(1+x_v w_v Z)\right).
+\]
+Here \(\lambda'\) is nonzero and binary linear. No division is needed to evaluate the original formula.
+
+\thm{Lemma 8.}
+For a nonzero binary linear functional \(H\) on \(W\), with uniform averaging over indices,
+\[
+ \left|\E_v(-1)^{H(w_v)}\right|
+ \le\frac{t-1}{2^a}+\frac{a-1}{q}
+ =o(q^{-2/5}).
+\]
+\lead{Proof.}
+Any \(t\) distinct reciprocals \(1/(Y+\alpha)\) are independent over \(E\). Clear denominators in a relation. The resulting polynomial of degree less than \(t\) vanishes modulo the defining polynomial, hence identically. Substitution of each \(\alpha\) kills all but one term. This is the distance argument for Goppa codes [20]. At most \(t-1\) choices of \(\alpha\) can therefore send the entire line \(E/(Y+\alpha)\) into \(\ker H\).
+
+For every other choice the test is \(\langle b,P(y)\rangle_2\) for a nonzero binary polynomial of degree at most \(a-1\). Off its roots the sign averages to zero over \(b\) [11, Construction 3]. This proves the bound, uniformly since \(t/2^a\le q^{-1/2}\) and \(q\ge L^2/8\).\done
+\markpage{Choosing groups inside the omitted sets}
+\lead{Rank consequence.}
+For a binary subspace \(V\subset W\) of codimension \(e\), character orthogonality and Lemma 8 give
+\[
+  \Pr_v[w_v\in V]
+   =2^{-e}\sum_{H\in V^\perp}\E_v(-1)^{H(w_v)}
+   \le 2^{-e}+o(q^{-2/5}).
+\]
+Here \(V^\perp\) denotes the annihilator. Thus any set of at least \(c_0 n q^{-2/5}\) indices, for fixed \(c_0>0\), spans via its columns a space of codimension at most \(2\ell/5+\log(2/c_0)\). This includes possible zero and repeated columns.
+
+\thm{Lemma 9.}
+Given at most \(K\) sets of at least \(n/3\) bits each, we can choose \(d\) disjoint groups of size \(M=\lfloor n q^{-2/5}\rfloor\) such that each set contains a whole group.
+
+\lead{Proof.}
+Put \(p=\lfloor\ell/8\rfloor\). While \(b\ge6p\) sets remain, some \(p\) of them have intersection of size at least \(n6^{-p}\). Indeed the number of sets containing an index averages at least \(b/3\). Discrete convexity of \(i\mapsto\binom i p\) gives the following lower bound on the mean intersection size of a random choice of \(p\) sets.
+\[
+ n\binom{\lfloor b/3\rfloor}p\big/\binom bp
+ =n\prod_{i=0}^{p-1}\frac{\lfloor b/3\rfloor-i}{b-i}\ge n6^{-p}.
+\]
+Remove each batch. Use the remainder singly. There are at most \(K/p+6p=(11/4+o(1))\ell<d\) batches. Pad with unrestricted groups. Choose the groups successively, since \(n6^{-p}>dM\) by \((\log 6)/8<2/5\).\done
+\markpage{From the mixed difference to a pairing}
+Apply Lemma 9 to the omitted sets of at most \(K\) factors. Use Lemma 7 on the resulting groups \(S_1,\ldots,S_d\). Only degree \(d\) monomials with one bit from each group survive. The exponent in the product of signs is
+\[
+  \lambda'(Y_1\cdots Y_d),\qquad
+  Y_i=\sum_{v\in S_i}w_v(X_v^0+X_v^1)\in W .
+\]
+Addition here is in characteristic two. The coefficient of \(Z^d\) chooses unordered subsets. Each surviving subset gives exactly one tuple ordered by groups, even with repeated column values. There is no factor \(d!\).
+
+\lead{Biased bits.}
+Each difference equals in law a fair bit with probability \(1-u_v^2\), and zero otherwise. Choose these masks independently. Except with probability at most \(d\exp(-(1-u^2)M/8)\), at least \((1-u^2)M/2\) positions in each group are fair, by the multiplicative Chernoff bound. Conditional on such masks, the sums are independent and uniform on binary subspaces \(V_i\) of codimension at most
+\[
+ e_0=2\ell/5+\log(8/(1-u^2)),
+\]
+using §18 with \(c_0=(1-u^2)/4\).
+
+\lead{The last two groups.}
+The product \(a'=Y_1\cdots Y_{d-2}\) vanishes with probability at most \((d-2)2^{-r+e_0}\). Otherwise \((y,z)\mapsto\lambda'(a'yz)\) is a perfect binary pairing on \(W\). For nonzero \(y\), multiplication by \(a'y\) is onto. Restricting the two arguments to \(V_{d-1},V_d\) leaves rank at least \(r-2e_0\), since deleting rows and columns loses at most their number.
+\markpage{One target for all allowed sizes}
+A binary pairing of rank \(R\) on two uniform independent spaces has mean sign \(2^{-R}\). Averaging over the second input leaves the indicator of the left kernel. Thus the right side of Lemma 7 is at most
+\[
+ d e^{-(1-u^2)M/8}+(d-2)2^{-r+e_0}+2^{-r+2e_0}
+ \le 2^{-r/2}.
+\]
+Indeed \(a=\Theta(L)\), \(2^{a-\ell/2}/3<t\le2^{a-\ell/2}\), and hence
+\[
+ r=\Theta(Lnq^{-5/2}),\quad
+ M/r=\Omega(q^{21/10}/L),\quad e_0=O_u(\ell)=o(r).
+\]
+These estimates hold uniformly throughout §16. Taking the \(2^d\)-th root costs a factor \(q^3\) in the exponent.
+
+\hdr{Assembly}
+Place one block for each \(\ell\) in increasing order. The gap down to the next integer coprime to six is at most three. Thus \(n=\Theta(m/L)\) for every block and \(n\le m/L\). There are at most \(L\) blocks. Take
+\[
+      f=\prod_\ell f_\ell
+\]
+and ignore the remaining bits. For any one block, designate precisely its \(n\) inputs as active. Condition on all the other bits. The other block signs contribute only a fixed sign, and each balanced term splits into two factors each missing at least \(n/3\) active bits.
+
+Averaging back proves the hypothesis of Lemma 5 for this block, with some absolute \(c>0\) and
+\[
+       \xi=2^{-r/(2q^3)}\le \exp(-c\,m\,2^{-11\ell/2}).
+\]
+\markpage{Choosing the block after seeing the size}
+\lead{Proof of Theorem A, lower bound.}
+For \(1\le S\le\exp(m/L^{12})\) we have
+\[
+ 12\log L-o(1)\le t_*=\log\frac{m}{\ln(m+S+2)}\le L.
+\]
+Thus \(\ell=\lfloor t_*/6\rfloor\) occurs in §16. It selects a block for the proof only. The function itself is independent of \(S\). Use \(h=\lfloor\ell^2/8\rfloor\) and \(s\le1+2S\). In Lemma 5,
+\[
+ \ln B=O\big(\ell^2\ln(m+S+2)\big)
+      =O(\ell^2 m\,2^{-6\ell})=o(-\ln\xi)
+\]
+uniformly by §20. In particular \(B\xi=o(1)\). For \(A=\ell^4/256\), let \(j\) be the largest integer of the required parity satisfying \(j\le\ell^2/10\). Then
+\[
+ \eta\le2e^{-16/5+o(1)}<1/5,\qquad h-j+1\ge\ell^2/40 .
+\]
+Using \(|2\Pr[T]-1|=|\E f|\le\xi\) for the empty product and \(\varepsilon\le1/3\), we have
+\[
+  J\ge(1-5\eta)/6-o(1).
+\]
+This stays bounded away from zero. The formula for \(\delta\) in Lemma 5 proves the asserted mass estimate since \(\ln B_0=O(\ell^2\ln(S+2))\).
+
+\lead{No false positives.}
+If \(U\subseteq T\), the support of each product in §7 lies inside \(T\). Its indicator factors, so its mass is at most \(\xi\). Their union has mass at least \(1/6-o(1)\). Using the smallest block index yields \(S\ge\exp(\Omega(m/L^{11}))\), independently of ambiguity.
+
+\note{For power-size exponents the choice is transparent. With \(S=\exp(m^{4/5})\), one has \(\ell\sim(\log m)/30\). At the larger endpoint of Theorem A the chosen index is asymptotic to \(2\log L\). A different block becomes useful as the size bound changes.}
+\markpage{Evaluation by majority gates}
+\lead{Uniform choices.}
+Use lexicographic order on coordinate vectors and the first monic irreducible polynomial in that order for each small field. Enumeration and trial division suffice in \(O(L)\) space and polynomial time for degrees \(O(L)\). Order triples lexicographically in each block. For the finitely many small lengths with invalid parameters use a constant circuit.
+
+\lead{Interpolation.}
+Treat the product in §16 as a binary polynomial in three formal variables \(V,Y,Z\) before reduction, with \(V\) the basis variable for \(E\). Their degrees are at most \(n(a-1),n,n\). Take the smallest power of two \(R\) with \(R-1>\max(n(a-1),n)\). Evaluate at all triples of nonzero elements of \(\F_R\). For any coefficient within these bounds Fourier inversion gives
+\[
+ [V^iY^jZ^k]P
+ =\sum_{v,y,z\in\F_R^\times}P(v,y,z)v^{-i}y^{-j}z^{-k}.
+\]
+The usual normalization is one in characteristic two. No two exponents alias in any variable.
+
+\lead{Products at grid points.}
+Each factor selects one of two constants by one input bit. Test for any selected zero by OR. Otherwise sum the discrete logarithms of the selected constants to a primitive base. Use a dummy logarithm zero in masked cases. The sum is below \(nR\). All constants, including a generator and logs, can be enumerated in logarithmic space.
+\markpage{Size and depth are separate assertions}
+For each possible integer sum use two adjacent threshold tests to detect equality. The sum is a weighted sum of literals. Copy each literal according to its weight and pad with constants for majority. An output table gives the required power of the generator, masked to zero when needed. Since \(R\) is polynomial in \(m\), all of this uses polynomial size and constant depth. Compare [21, Corollary 6.5] for general arithmetic results.
+
+Extract degree \(d\) in \(Z\). Inversion and reduction are binary linear. Reduce \(V^i\) in \(E\) and reduce the exponent of \(Y\) modulo \(3t/2\), then use
+\[
+   Y^{t+j}=Y^j+Y^{t/2+j}\qquad(0\le j<t/2).
+\]
+The recovered coefficients lie in \(\F_2\), so their constant coordinate suffices. All final parities, including the block combination, use constant depth by summing indicators for odd weights. Gate indices and individual constants require only \(O(L)\) workspace. This proves membership in \(\TC\).
+
+\hdr{A second implementation}
+For quasilinear size, form a binary product tree in \(E[Y,Z]\) modulo \(Z^{d+1}\). At a node covering \(j\) leaves the product has \(Y\)-degree at most \(j\). Use at most \((d+1)^2\) ordinary polynomial products over \(E\), each reduced to at most \(a^2\) binary polynomial products and fixed binary linear maps using the basis of \(E\).
+
+The two size estimates refer to different circuits. The next two sections give the product tree. A power sum method in §§37--41 reduces the depth.
+\markpage{Binary polynomial multiplication}
+Use the additive evaluation and interpolation method of von zur Gathen and Gerhard [17, §2]. For a product of degree at most \(j\), choose the smallest power of two \(N>j\). Work over the binary field \(J_0\) of degree \(L+2\), with basis \(e_0,e_1,\ldots\). Evaluate on the subspace of the first \(\log N\) directions, multiply pointwise, then interpolate. The answer has binary coefficients.
+
+Let \(V_i\) be the span of the first \(i\) directions and let
+\[
+ P_i(X)=\prod_{v\in V_i}(X+v),\qquad
+ P_0=X,\qquad P_{i+1}=P_i^2+P_i(e_i)P_i .
+\]
+The recurrence follows by splitting into two cosets and inducting on additivity. Only powers of two occur as exponents.
+
+\lead{At a node.}
+For a coset \(s+V_{i+1}\) and polynomial \(P\) of degree less than \(2b\), \(b=2^i\), write \(P=B+CP_i\) with \(\deg B,\deg C<b\). This division takes two rounds of parallel cancellation. Cancel every monomial of degree at least \(b\) at once with a shifted multiple of the monic \(P_i\). All its other terms have degree at most \(b/2\) before shifting. The remaining degree is below \(3b/2\) and after repeating is below \(b\).
+
+Send \(B+CP_i(s)\) and \(B+CP_i(s+e_i)\) to the two children. To invert, add their polynomials and divide by \(P_i(e_i)\ne0\) to recover \(C\), then recover \(B\) and \(P\). The recursion stops at single points.
+\markpage{Uniform circuits for the product tree}
+\lead{Space for constants.}
+For any coset representative \(s\), compute \(P_i(s)\) by enumerating the subspace with an \(i\)-bit counter, keeping a running field product. The same works for \(P_i(e_i)\). To compute a coefficient of \(P_i\), enumerate the \(2^i\) paths in the recurrence of §24. Start each path at \(X\). On a square branch double the exponent and square the coefficient. On the other branch multiply the coefficient by the relevant constant. Sum contributions at the desired exponent. Squaring is additive.
+
+Representatives are specified by prefix bits on the higher basis directions. All indices for positions, paths, stages and wires occupy \(O(L)\) space. Enumeration costs polynomial time. At no point must the generator store an element in the full basis of the large field \(W\).
+
+\lead{Gate count.}
+Each transform level has \(O(N)\) positions. Each position combines \(L^{O(1)}\) bits because the \(P_i\) are sparse. Products in \(J_0\) and sums of \(L^{O(1)}\) such products take depth \(O(\log L)\) by schoolbook multiplication, binary linear reduction and balanced parity trees. Thus one binary convolution has size \(NL^{O(1)}\) and depth \(O(L\log L)\).
+
+On each product level the node lengths sum to \(n\), and \(N\le2(j+1)\). By §23 each \(Y\)-monomial contributes at most two terms after reduction. Thus the \(O(L)\) levels, final linear reduction and parity over all blocks give size \(mL^{O(1)}\) and depth \(O(L^2\log L)\). The faster evaluation in §§37--41 completes Theorem A.\done
+\markpage{A walk construction with linear circuit size}
+For \(K\ge2\) take \(d\) least with \((3/2)^d\ge8K\) and put
+\[
+  p=8\lceil\log(32d)\rceil,\qquad D_0=8^p,\qquad D=D_0^2 .
+\]
+On the torus \((\Z/b\Z)^2\) use the Margulis--Gabber--Galil graph. Take the four maps below and their inverses, retaining all eight labels even for coincident endpoints.
+\[
+  (x,y)\mapsto (x+2y+i,y),\qquad
+  (x,y)\mapsto (x,y+2x+i),\quad i=0,1 .
+\]
+The normalized transition \(B\) has norm at most \(5\sqrt2/8\) on the orthogonal complement of the constants [18, §2.4 and Theorem 8.2] [19]. Replace each vertex by \(D_0\) copies. For the all-ones matrix \(J_{D_0}\) define
+\[
+  P=B^p\otimes(J_{D_0}/D_0),\qquad N=b^2D_0,\qquad n=dN .
+\]
+Each of the \(N\) new vertices has \(D\) labelled successors and predecessors. A forward label selects a word of \(p\) moves and a destination copy. The norm on mean-zero vectors is at most \(\rho=1/(32d)\), because \((5\sqrt2/8)^8<1/2\) and the copy operator kills all within-vertex fluctuations.
+
+Use \(d\) layers of \(N\) bits. Let \(\mathcal E\) consist of all distinct tuples of layer vertices following the support of \(P\). The walk sign is
+\[
+ f=(-1)^F,\qquad F=\bigoplus_{(v_1,\ldots,v_d)\in\mathcal E}
+                \prod_{i=1}^{d} x_{i,v_i}.
+\]
+
+\note{The degree is exactly \(d\) since the support has a walk, the variables in different layers are distinct, and the tuples give different square-free monomials. The labels specify the sampling law in §28. They do not appear in the sum defining \(F\).}
+\markpage{Computing each tuple just once}
+Write a layer vertex as \((v,c)\), with \(v\) a torus point and \(c\) its copy index. Put \(y_{1,v,c}=x_{1,v,c}\). At layer \(i>1\) compute
+\[
+  U_w=\bigoplus_{c'} y_{i-1,w,c'},\qquad
+  V_v=\bigoplus_{w:(B^p)_{wv}>0} U_w,\qquad
+  y_{i,v,c}=x_{i,v,c}\land V_v .
+\]
+Take the XOR of all final values. Induction shows that each \(y\) is the parity of the active prefixes ending there. Distinct predecessors suffice because the simple tuple records only the successive vertices. For a fixed pair of connected torus points all pairs of copies are allowed. Thus every copy at the destination can reuse \(V_v\).
+
+\lead{Cost.}
+There are at most \(D_0\) different predecessors per torus point. Each of the three operations costs \(O(b^2D_0)\) gates and wires per layer. With balanced fan-in two trees and constant-size implementations of XOR, the size and depth are
+\[
+          O(n),\qquad O(d\log D_0+\log n).
+\]
+To list distinct predecessors, enumerate inverse words and replace every repeated endpoint by a zero leaf. Test first occurrence by a second word counter. In the regimes below \(K=O(\log m)\), so \(D_0=d^{O(1)}\) and logarithmic space suffices.
+
+\note{Counting labels instead would change the function. At torus side two with no extra copies and a single move per transition, this mistake changes 1,400 of 4,096 outputs at three layers. See §48.}
+
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5mm,every node/.style={font=\small\sffamily}]
+\foreach \x/\y in {0/1,0/2.5,0/4,3.8/1,3.8/2.5,3.8/4,10/1,10/2.5,10/4}
+ \fill[accent] (\x,\y) circle (2.1pt);
+\foreach \y in {1,2.5,4}{
+ \foreach \z in {1,2.5,4} \draw[hair,thin] (.1,\y)--(3.7,\z);
+ \draw[accent,-{Stealth[length=2mm]}] (8,2.5)--(9.8,\y);
+ \draw[hair] (6,\y)--(7.6,2.5);
+ \fill[accent] (6,\y) circle (2.1pt);
+}
+\node[accent,fill=white,inner sep=2pt] at (7.7,2.5) {\(\oplus\)};
+\node[below,quiet] at (1.9,.75) {all pairs};
+\node[below,quiet] at (8,.75) {shared parity};
+\end{tikzpicture}
+\end{center}
+\markpage{Hitting all the omitted sets}
+Start a random walk uniformly and use the transition \(P\) between layers. Labels count with multiplicity in this sampling step. There are \(N\Delta\) equally likely labelled walks, where \(\Delta=D^{d-1}\). Exactly \(\Delta\) go through any given layer vertex by regularity in both directions.
+
+Consider \(k\le K\) omitted sets of at least \(n/3\) active bits each. For one of them let \(b_i\) be the fraction of vertices outside that set at layer \(i\). Let \(Q_i\) project onto these outside vertices. Splitting \(P\) into the projection onto constants and the remainder gives
+\[
+  \|Q_i P Q_{i+1}\|
+    \le\sqrt{b_i b_{i+1}}+\rho
+    \le\sqrt{(b_i+\rho)(b_{i+1}+\rho)} .
+\]
+The first term comes from the two restricted constant vectors. The second inequality follows by squaring. For the unit constant vector \(e\), the avoidance probability is
+\[
+ \begin{aligned}
+ \langle e,Q_1 P Q_2 P\cdots P Q_d e\rangle
+ &\le\sqrt{b_1b_d}\prod_{i=1}^{d-1}\|Q_i P Q_{i+1}\|\\
+ &\le\prod_{i=1}^d(b_i+\rho)
+ \le(2/3+\rho)^d .
+ \end{aligned}
+\]
+Here \(Q_i^2=Q_i\), and the last bound uses the arithmetic and geometric means. Since \(\rho=1/(32d)\), the probability of missing any one of the \(k\) sets is at most
+\[
+     K e^{3/64}(2/3)^d\le e^{3/64}/8<1/4 .
+\]
+\markpage{Assigning one layer to each factor}
+For a set of density \(\alpha\ge1/3\) let \(R\) be the fraction of layers at which the walk visits it. Then \(\E R=\alpha\). For any two visit indicators at distance \(a\), center them on their respective layers. Their covariance is an inner product through \(P^a\). Each centered vector has norm at most \(1/2\) under the uniform law. Hence
+\[
+ |\Cov|\le\rho^a/4,\qquad
+ \Var R\le\frac{1+\rho}{4d(1-\rho)}\le \frac1d .
+\]
+A walk can visit a set rarely even if it hits it. Control the loss by
+\[
+ Z=\left[\ln\frac{\alpha}{\max(R,1/d)}\right]_+
+ \le\frac{\ln d}{\alpha-1/d}(\alpha-R)_+
+ \le 6\ln d\,(\alpha-R)_+ .
+\]
+The secant of \(-\ln x\) from \(1/d\) to \(\alpha\) proves the first inequality and \(d\ge6\) gives the second. Thus \(\E Z\le6\ln d/\sqrt d\). Define \(\epsilon_d=24\ln d/\sqrt d\). Markov's inequality and §28 give walks of total probability at least \(1/2\) that hit all sets and satisfy
+\[
+ \prod_{i=1}^{k} R_i\ \ge\ G,\qquad
+ G=e^{-K\epsilon_d}\prod_{i=1}^{k}\alpha_i.
+\]
+Indeed the total loss exceeds \(K\epsilon_d\) with probability at most \(1/4\). Choose a uniform independent layer for each factor. Each good walk hits every omitted set in its assigned layer with probability at least \(G\). Some single assignment therefore retains at least \(G N\Delta/2\) labelled walks. Multiple factors may use the same layer.
+\markpage{Isolating monomials}
+View each distinct walk tuple as a hyperedge joining its \(d\) bits. Its layer positions distinguish repeated visits to the same vertex. We need an induced matching in this entire simple hypergraph, including edges from walks discarded in §29.
+
+\thm{Lemma 10.}
+Among the retained walks one can select at least \(M_0\) disjoint edges whose union contains no other edge, where
+\[
+           M_0=\frac{Gn}{2d^3\Delta}.
+\]
+\lead{Proof.}
+Choose a retained labelled walk. For every one of its vertices inspect every incident edge in the full hypergraph. Delete every candidate touching a vertex of any inspected edge. At most
+\[
+       d\cdot\Delta\cdot d\cdot\Delta
+\]
+labelled candidates are removed, including all copies of the chosen tuple. This uses the incidence count of §28 twice. Iteration yields at least \((G N\Delta/2)/(d^2\Delta^2)=M_0\) edges. No edge can touch two chosen ones. An edge contained in just one chosen edge is that edge itself, since all have size \(d\).\done
+
+\hdr{The remaining phase}
+Fix all bits outside the chosen edges. Each original factor misses all retained bits in its assigned layer. Every unchosen monomial vanishes or loses at least one layer, since a fixed bit either kills it or removes one of its variables. Its sign can be treated as another factor missing a layer.
+
+There is no bound on the number of these additional factors. The cap \(K\) was used to find the layers. Lemma 7 only needs each factor to miss one of them.
+\markpage{The correlation exponent for walks}
+Let \(M'\ge M_0\) be the number of selected edges. Write the remaining bits as \(X_{ij}\), with layer \(i\) and edge \(j\). The unabsorbed sign is the generalized inner product
+\[
+   (-1)^{\sum_{j=1}^{M'}\prod_{i=1}^{d}X_{ij}}.
+\]
+Use Lemma 7 with the layers as groups. Modulo two the sum of each monomial over the corners factors as \(\prod_i(X_{ij}^0+X_{ij}^1)\). Independence across edges gives the conditional bound
+\[
+ \left|\E f\prod_{\nu=1}^k g_\nu\right|^{2^d}
+ \le\prod_{j=1}^{M'}\left(1-2\prod_{i=1}^d
+              \Pr[X_{ij}^0\ne X_{ij}^1]\right)
+ \le (1-2\tau^d)^{M'},
+ \quad \tau=(1-u^2)/2 .
+\]
+Each difference probability lies in \([\tau,1/2]\), so every factor on the right is nonnegative. Taking roots and averaging back yields
+\[
+       \xi=e^{-\Lambda},\qquad
+       \Lambda=\frac{nG}{d^3\Delta}\,(\tau/2)^d .
+\]
+\lead{Two choices of \(G\).}
+For arbitrary \(k\le K\) factors one can take \(G=e^{-K\epsilon_d}3^{-K}\). For at most \(h\) balanced terms, \(K=2h\), use the complementary omitted sets of each pair. The two densities are \(b,1-b\) with \(1/3\le b\le2/3\). Thus \(b(1-b)\ge2/9\) and we may take
+\[
+                 G=e^{-2h\epsilon_d}(2/9)^h .
+\]
+Both bounds include the empty product. The second choice improves the exponent at growing \(h\).
+\markpage{Growing counts at linear circuit size}
+\lead{Proof of Theorem B.}
+Take \(h=\lfloor(\log m)/12\rfloor\), \(K=2h\). With the parameters of §26 set \(b=\lfloor\sqrt{m/(dD_0)}\rfloor\), ignoring unused bits. Then \(n=d b^2D_0\sim m\). Uniformity does not require evaluating real logarithms. For instance \(h\) is largest with \(2^{12h}\le m\). All size choices can be made by integer comparisons.
+
+Since \(d=O(\log\log m)\) and \(D_0=d^{O(1)}\), the circuit of §27 has size \(O(m)\) and depth \(O(\log m)\). For fixed \(u<1\),
+\[
+  \ln\Delta=O(d\ln d),\qquad
+  d^3\Delta(2/\tau)^d e^{2h\epsilon_d}=m^{o(1)} .
+\]
+Thus the balanced choice in §31 gives
+\[
+  \Lambda\ge m^{1-\log(9/2)/12-o(1)} .
+\]
+The limiting exponent exceeds \(4/5\) because \((9/2)^5<2^{12}\). Hence \(\ln B=O(m^{4/5}\log m)=o(\Lambda)\) for \(S\le\exp(m^{4/5})\), and \(B\xi=o(1)\).
+
+In Lemma 5 use \(A=((\log m)/16)^2\) and take \(j\) largest of the desired parity with \(j\le(\log m)/13\). Then
+\[
+   \eta\le2e^{-32/13+o(1)}<1/5,\quad
+   h-j+1\ge(\log m)/156 .
+\]
+As in §21, \(J\) stays bounded away from zero. The mass estimate follows from \(\ln B_0=O((\log m)\ln(S+2))\). This proves the claimed length with a little room.\done
+\markpage{One family for every fixed count restriction}
+\lead{Proof of Theorem C.}
+Use blocks indexed by \(h=1,\ldots,L\). Allocate \(\lfloor m/2^h\rfloor\) bits to block \(h\), set \(K=2h\) and take the largest torus side fitting the block as in §32. Skip any block too small for one vertex with its copies and layers. Combine the block signs by multiplication.
+
+By §27 the size is linear with an absolute constant, since the total allocation is at most \(m\). All depths are \(O(\log m)\), uniformly even for the last blocks because \(d=O(\log L)\). A final balanced parity tree preserves this bound. This family makes no use of the desired threshold, length, error or bias.
+
+\hdr{Select a fixed block}
+Now fix \(A,N_0,\varepsilon_0,u\) as in §3. Choose \(h=A+N_0\), so either \(j=A\) or \(j=A+1\) gives \(h-j+1\ge N_0\). For all sufficiently large \(m\), this block is present and \(n\sim m/2^h\). Every factor in \(\Lambda/n\) in §31 is now fixed and positive. As in §20, conditioning on other blocks gives
+\[
+          \xi\le e^{-c_1m}\quad(c_1>0).
+\]
+Use the integer version in §13. For \(S\le e^{cm}\), its \(\ln B\) is at most \(hcm+O_{A,h}(\ln m)\). Choose \(0<c<c_1/(2h)\). The empty product gives \(\Pr[T]\ge(1-\xi)/2\). Hence \(J\ge1/2-\varepsilon_0-o(1)>0\), proving the claim.\done
+
+\note{For instance, take \(A=1\) and \(N_0=2\). The block \(h=3\) permits test degrees \(j=1,2\). Even if every true positive has arbitrarily many trees, the cap of one on false positives already excludes a sufficiently small exponential size. The constant in that size bound can depend strongly on the fixed parameters.}
+\markpage{How small can the degree be?}
+The walk polynomial has binary degree \(d\le\log_{3/2}K+O(1)\). We compare this with the degree required to beat products of \(K\) arbitrary functions each missing \(n/3\) bits. Here we count individual factors.
+
+\thm{Proposition 11.}
+For \(d\ge2\) and \(n\ge2d^6\), the sign of any multilinear binary polynomial of degree at most \(d\) is a product of \(O(d\ln(2d)(3/2)^d)\) signs each reading at most \(2n/3\) bits.
+
+\lead{Proof.}
+Split the variables as equally as possible into \(B=d^3\) bins. A choice of \(b=\lfloor2B/3\rfloor-1\) bins has at most \(b(n/B+1)\le2n/3\) variables. A uniformly random choice covers a fixed set of \(d\) bins with probability
+\[
+  p=\binom bd\big/\binom Bd
+    =\prod_{i=0}^{d-1}\frac{b-i}{B-i}
+    =(2/3)^d \exp(O(1/d)).
+\]
+Indeed the logarithmic correction is \(O(\sum_{i<d}(i+1)/B)\). After \(\lceil(1+\ln\binom Bd)/p\rceil\) independent choices the expected number of uncovered sets is below one. Some collection covers every set of size at most \(d\). Assign each monomial to one covering choice and sum within choices modulo two. Taking signs proves the bound.\done
+
+Beating every such product thus requires \(d\ge\log_{3/2}K-O(\log\log K)\) in this range. This comparison concerns the active bits and this product test only. It gives no minimum degree for a DNNF lower bound.
+\markpage{Adaptive questions and a failed extension}
+\lead{Adaptive questions.}
+For a block as in §20 or §31, allow a decision tree to ask any Boolean question that ignores at least \(n/3\) of its active bits. The omitted set is fixed at the node but can vary with the earlier answers. There is no computational restriction on a single question. Let \(D\) denote the sign at the leaf. At depth at most \(K\),
+\[
+        |\E fD|\le2^K\xi,\qquad
+        \Pr[f=D]\le(1+2^K\xi)/2 .
+\]
+Each leaf indicator is a product of at most \(K\) bounded functions. Sum over the at most \(2^K\) leaves. For walks use the arbitrary-factor choice of \(G\). Independent randomness is allowed by conditioning on the coins. For the field family take \(\ell=\lfloor L/7\rfloor\) to reach depth \(\Omega(\log^2m)\) with correlation at most \(\exp(-\Omega(m^{3/14}))\).
+
+\hdr{Why a factor bound is essential}
+If an expression uses \(s\) summands with up to \(r\) bounded local factors each, a polynomial of degree \(j\) in the sum can require \(rj\) factors per product. The correlation bound applies directly only when \(rj\le K\). Counting summands alone would give a false statement.
+
+For example, split the walk monomials into batches using at most \(2n/3\) variables each. Singletons already suffice when \(d\le2n/3\). The walk sign is one product of the batch signs. Its correlation with itself is one.
+\markpage{One target with flat spectrum}
+The two methods combine. We now use \(m\) for the full input length and put \(L=\lfloor\log m\rfloor\) as before.
+
+\thm{Theorem D.}
+There is one logspace-uniform family with fan-in two size \(O(m)\) and depth \(O(\log m)\), also in \(\TC\) by separate circuits. At even lengths the sign is bent, i.e. all normalized Walsh coefficients have magnitude \(2^{-m/2}\). For DNNFs as in §1 the following hold with either initial mark.
+
+\lead{Fixed powers.}
+For each fixed \(0<\beta<1\), if \(S\le\exp(m^\beta)\) and \(\varepsilon\le1/3\), one has
+\[
+ A=c_\beta\log^4m,\quad N\ge c_\beta\log^2m,\quad
+ \delta\ge\exp(-C_\beta\log^2m\ln(S+2)).
+\]
+\lead{All subexponential sizes.}
+For every sequence \(S=S(m)\) with \(\ln S=o(m)\) the bounds hold eventually, depending on the sequence and \(u\). For \(\varepsilon\le1/3\) set \(t_*=\log(m/\ln(m+S+2))\). Then \(t_*\to\infty\) and
+\[
+ A=c t_*^2,\quad N\ge c t_*,\quad
+ \delta\ge\exp(-C t_*\ln(S+2)).
+\]
+The constants are positive. Each required type in either conclusion occurs on \(\exp(\Omega_u(m))\) inputs per interval.
+
+\lead{Exponential range.}
+Theorem C holds for this same family. In particular with no false positives and error at most \(1/3\), the size is \(\exp(\Omega_u(m))\) or larger. The bounds include the projected counts of §7. Theorem E (§47) treats vanishing advantage.
+\markpage{Only a small numerator needs interpolation}
+\thm{Lemma 12.}
+The field target of §20 has logspace-uniform fan-in two circuits of size \(mL^{O(1)}\) and depth \(O(L)\).
+
+\lead{Proof.}
+This strengthens §25. Work in a block of §16. Write \(M=2^a\), \(E=\F_M\) and index the \(q^2\) pairs within each group \(\alpha\in E\) by \(i\). Use \(e_d\) for the elementary symmetric polynomial of degree \(d\). Before reduction in \(Y\) we want
+\[
+ \begin{aligned}
+ P(Y)&=[Z^d]\prod_{\alpha,i}(Y+\alpha+x_{\alpha i}c_iZ)
+      =R^{q^2-d}H(Y),\\
+ R&=\prod_{\alpha\in E}(Y+\alpha)=Y^M+Y,\\
+ H(Y)&=R^d e_d\left(\frac{x_{\alpha i}c_i}{Y+\alpha}:\alpha,i\right).
+ \end{aligned}
+\]
+Every denominator divides \(R^d\), even for a repeated value of \(\alpha\). Thus \(\deg H\le d(M-1)<dM\). We have \(d<M\) and \(d\le q^2\) throughout our range for large \(m\).
+
+\lead{Evaluation set.}
+As \(a\) is odd, \(3\nmid M-1\). Adjoin a root \(\theta\) of \(X^2+X+1\) to \(E\) to obtain the quadratic field extension \(J_1\). Then \(\theta^M=\theta+1\). Take the first \(d\) nonzero \(b\in E\) in bit order. Evaluate at
+\[
+     p=b\theta+z,\qquad z\in E,\qquad R(p)=b .
+\]
+These \(dM\) points are distinct and avoid all poles. We next evaluate \(e_d\) at all points at once. Section 41 recovers the required bit.
+\markpage{Lifting the weights}
+At \(p=b\theta+z\) put \(k_b(h)=1/(b\theta+h)\). The weights are \(x_{\alpha i}c_i k_b(z+\alpha)\). We need their elementary symmetric function in characteristic two. Reducing the ordinary power sums modulo two too early would lose information. The empty list and the list \(1,1\) agree in all positive power sums but disagree in \(e_2\).
+
+\lead{Kronecker substitution [22,23].}
+Use the binary coordinates of \(v\in J_1\) to form an integer polynomial \(v(V,U)\) with coefficients zero or one in positions \(V^iU^j\), \(0\le i<a,\ 0\le j<2\). Here \(V\) represents the basis generator of \(E\) and \(U\) represents \(\theta\). Set
+\[
+ \begin{gathered}
+ D=d!,\quad G=D^d,\quad B=32(L+1)^4,\quad T=2d(a-1)+1,\\
+ \lambda_0(v)=v(2^B,2^{BT}),\qquad
+ w_{\alpha i}=x_{\alpha i}\lambda_0(c_i)\lambda_0(k_b(z+\alpha)).
+ \end{gathered}
+\]
+These are ordinary integer products. Before substitution the polynomial \(G e_d\) of the lifted weights has degrees \(<T\) in \(V\) and \(\le d\) in \(U\), since \(c_i\in E\). Its coefficients are nonnegative and at most
+\[
+        G n^d(2a)^{2d}<2^B
+\]
+by \(a,d\le L\), \(n\le m\) and \(\log G\le d^2\log d\). Thus there is no carry between these digits. For \(\nu=v_2(G)\), bit \(B(jT+i)+\nu\) of \(G e_d(w)\), numbered from zero, gives the original coefficient parity before scaling since \(G/2^\nu\) is odd. Reduce these bits in the two bases to obtain \(e_d\) in \(J_1\).
+\markpage{Clearing the denominators}
+For \(1\le s\le d\), define \(\sigma_s(z)=\sum_{\alpha,i} w_{\alpha i}^{s}\) at fixed \(b\). Take formal logarithms of \(\prod_{\alpha,i}(1+w_{\alpha i}X)\) over the rationals. Through degree \(d\) the logarithm is
+\[
+  \sum_{s=1}^d (-1)^{s+1}\sigma_s(z)X^s/s .
+\]
+Exponentiate and multiply each of the \(d\) series by \(D\). This gives an integral expression
+\[
+ G e_d(w)=[X^d]\prod_{s=1}^d
+  \sum_{j=0}^{\lfloor d/s\rfloor}
+   \frac{D}{s^j j!}\big((-1)^{s+1}\sigma_s(z)\big)^j X^{sj}.
+\]
+Indeed \(s^j j!\) is the product of the distinct factors \(s,2s,\ldots,js\) of \(d!\), since \(sj\le d\). A product tree on the remaining factors gives the constant.
+
+\lead{Local cost.}
+Use arithmetic modulo \(2^W\), now writing \(W=2^{16}(L+1)^{12}\) for a word length. The largest bit position read in §38 is below \(B(d+1)T<W\). Thus the integral formula, including its negative terms, works modulo this power of two. There is no need to divide in this ring.
+
+After receiving the sums, use schoolbook multiplication, parallel prefix addition and balanced product trees for integers and truncated polynomials. There are \(L^{O(1)}\) gates per point and depth \((\log L)^{O(1)}=o(L)\). Even the \(O(\log L)\) levels of polynomial products fit this bound.
+\markpage{All the power sums in parallel}
+The separated lifts in §38 give an XOR convolution. For fixed \(s,b\), calculate
+\[
+ \begin{aligned}
+ U_s(\alpha)&=\sum_i x_{\alpha i}\lambda_0(c_i)^s,\qquad
+ V_{b,s}(h)=\lambda_0(k_b(h))^s,\\
+ \sigma_s(z)&=\sum_{\alpha\in E}U_s(\alpha)V_{b,s}(z+\alpha).
+ \end{aligned}
+\]
+Form powers of the packed bases by local multiplication trees as in §39. Let \(H_0\) be the Walsh matrix with entries \((-1)^{\langle i,j\rangle_2}\) on \(a\)-bit vectors. Orthogonality gives
+\[
+  H_0((H_0 U_s)\odot(H_0 V_{b,s}))=M\sigma_s
+\]
+with coordinatewise product. This integral identity remains true modulo \(2^W\). The result is the actual nonnegative integer in each coordinate, since \(\lambda_0(v)<2^{B(T+a)}\) and
+\[
+   M\sigma_s(z)\le M n\,2^{2dB(T+a)}<2^W .
+\]
+Thus a shift by \(a\) bits recovers the sum.
+
+\lead{Depth.}
+Represent a residue by two words giving it in sum. Reduce three words to two in constant depth by bitwise XOR and bitwise majority shifted left by one, dropping overflow. This adds two pairs in constant depth. For subtraction, complement both words being subtracted and add two.
+
+The sum over \(i\) uses \(O(\log q)\) such levels. Each Walsh transform uses \(a\) levels of pairwise sums and differences, one per coordinate. Normalize by ordinary addition only before the coordinatewise product and before the final shift. Thus \(O(d^2)\) transforms in parallel and the local work have total size \(nL^{O(1)}\) and depth \(O(L)\).
+\markpage{Recovering just one bit}
+For \(p=b\theta+z\) in §37 its Lagrange polynomial is
+\[
+ L_p(Y)=
+ \left(1+\sum_{i=0}^{M-1}Y^i p^{M-1-i}\right)
+ \prod_{b'\ne b}\frac{R(Y)+b'}{b+b'} .
+\]
+The first factor equals \((R(Y)+b)/(Y+p)\). It is one at \(p\) by \(R'=1\) and zero at all other points in the same coset. The product eliminates all the other cosets. Since \(\deg L_p<dM\), interpolation yields
+\[
+ P(Y)=\sum_p e_d\left(\frac{x_{\alpha i}c_i}{p+\alpha}:\alpha,i\right)
+                 b^d L_p(Y)R(Y)^{q^2-d}.
+\]
+This polynomial lies in \(E[Y]\) by §37. After reduction in \(Y\) the required bit is a binary linear function of the coordinates of the \(dM\) field outputs. Apply a balanced parity tree.
+
+\lead{Generating each weight.}
+Use one basis element at one point. Expand the first factor into \(M+1\) terms and the other numerators in at most \(3^{d-1}\) ways. Factor the last power of \(R\) into powers indexed by the set bits of \(q^2-d\). By Frobenius each has two terms, giving at most \(q^2\) choices in all.
+
+Enumeration is polynomial in \(m\). Keep a running field element of \(J_1\) and a power of \(Y\), reduced as in §23. Sum the desired binary coordinate. All counters and field elements use \(O(L)\) space. The same holds for the indices of §§38--40, individual bits of lifts, omitted factorial factors and \(\nu\). The circuit forms long constants. Combining all blocks with parity proves Lemma 12.\done
+\markpage{Combining the two targets}
+\lead{Proof of Theorem D.}
+Write \(m=2k\) or \(2k+1\). On \(x,y\) of length \(k\) use the sign
+\[
+  f(x,y)=(-1)^{g(x)+x\cdot y}.
+\]
+On these \(2k\) bits this is the Maiorana--McFarland construction [24, (6.9)]. Its normalized Walsh coefficient at \((u',v')\) is \(2^{-k}(-1)^{g(v')+u'\cdot v'}\), by summing first over \(y\). Moreover the exponent difference under translation by \((h,j)\) is
+\[
+    g(x+h)+g(x)+h\cdot y+j\cdot x+h\cdot j .
+\]
+Each nonzero shift in these \(2k\) bits is balanced. Average over \(y\) if \(h\ne0\), else \(x\). At odd lengths multiply by the sign of the extra bit. Flipping it reverses every value. Walsh coefficients then have magnitude zero or \(2^{-k}\) as the last frequency bit is zero or one.
+
+\lead{Choice of \(g\).}
+Take an integer \(c_0\ge1\) larger than the fixed size exponent of \(L\) in Lemma 12. On the first \(m_0=\lfloor m/L^{c_0}\rfloor\) bits of \(x\) use the field exponent of §20 at length \(m_0\). Add modulo two the exponent from §33 on the remaining \(w=k-m_0\sim m/2\) bits. Use \(g=0\) at invalid small lengths. This gives linear size and logarithmic depth.
+
+For \(\TC\) use §23. Each walk block has \(N\Delta\le m^{1+o(1)}\) labelled walks since \(d=O(\log L)\). Enumerate these in logarithmic space, keeping a tuple only at its first label sequence by a second counter. Two sequences can be compared vertex by vertex. AND per tuple and parity by majority suffice.
+\markpage{Why the added bits preserve the bounds}
+Choose an active block inside either part of \(x\). When proving the correlation bound, fix all other free bits. This fixes \(y\). On the active bits the new exponent differs from the original one by an affine function. A mixed difference on \(d\ge2\) groups annihilates it. This applies both to §19 and to §31 after the extra restrictions in §30. The same product bounds follow after averaging.
+
+In particular we only use the error under the full measure. We never assume a small error after restriction. The decomposition in §7 and the cost \(H=s(m+1)\) use the full free length.
+
+\lead{Fixed powers.}
+For \(0<\beta<1\) set \(\gamma=(1+\beta)/2\). Use §21 at length \(m_0\) with size bound \(S'=\exp(m_0^\gamma)\). Then \(S'\ge\exp(m^\beta)\) eventually and the selected index is asymptotic to \((1-\gamma)(\log m)/6\). The correlation exponent still dominates \(\ln B\), since
+\[
+  \ln(m+S+2)=O(\ln(m_0+S'+2)).
+\]
+Keep the original \(S\) in \(B_0\). Lemma 5 now gives the first mass and interval bounds in §36.
+
+\lead{Fixed counts.}
+For the last assertion of §36 use the fixed block of §33 at length \(w\). Since \(w\sim m/2\), the correlation is still at most \(\exp(-c_1m)\) for some \(c_1>0\). The rest of §33 applies. A single forced interval starting with a false positive proves the special case without false positives.
+\markpage{The full subexponential range}
+If \(\ln S=o(m)\), then \(t_*\to\infty\). Use \(h=\lfloor t_*/4\rfloor\) in the walk part of length \(w\). This block of §33 is present, because \(2^h\le m^{1/4}\) and \(dD_0=(\log(2+h))^{O(1)}\). Rounding the side of the torus gives
+\[
+   n\sim w\,2^{-h},\qquad \ln(d^3\Delta(2/\tau)^d)=O_u(d\ln d)=o(h).
+\]
+Since \(\epsilon_d=o(1)\), the paired bound of §31 yields, for an absolute \(c'>0\),
+\[
+ \Lambda\ge c'm\,2^{-h}(2/9)^h e^{-o(h)}
+       =c'm\,2^{-h\log 9-o(h)} .
+\]
+In the test of Lemma 5 we have
+\[
+ \ln B=O(h\ln(m+S+2))=O(hm\,2^{-t_*})=o(\Lambda),
+\]
+since \(\log 9<4\). Take \(A=h^2/16\) and \(j\) largest of the desired parity with \(j\le h/2\). Then
+\[
+       \eta\le2e^{-4+o(1)}<1/5,\qquad h-j+1\ge h/2 .
+\]
+The empty product and \(\varepsilon\le1/3\) again bound \(J\) away from zero. The bound for \(B_0\) gives \(-\ln\delta=O(h\ln(S+2))=o(m)\) since \(t_*2^{-t_*}\to0\). Apply the atom estimate in §2 to both cases of §36. This proves Theorem D.\done
+
+\note{Flat spectrum alone would not give these bounds. At \(g=0\) each pair of bits can be processed independently. A deterministic DNNF combines the two possible parities of a prefix with the next pair in constant work per pair.}
+\markpage{When the advantage tends to zero}
+One can go much closer to error \(1/2\) for the same target. The key is that tree counts are integers. The small-error degree scale for OR is classical [25,26]. We adapt the shifted Chebyshev factors of Sherstov [27, Lemma 4.4 and Theorem 4.5]. Here we also need a fixed sign beyond the entire approximation interval and control of the cost in §12.
+
+\thm{Lemma 13.}
+Take the correlation hypothesis and score decomposition of §10 with integer scores and \(h\ge40\). For \(0<\gamma\le1/2\) suppose
+\[
+  \varepsilon\le1/2-\gamma,\qquad B\xi\le\gamma/8 .
+\]
+Then either initial mark can be prescribed for at least \(h/2\) alternating intervals with
+\[
+ \begin{gathered}
+ A\ge c\big(h+h^2/\ln(2/\gamma)\big),\\
+ \delta\ge\frac{\gamma}{4(h+1)(B_0+1)},\qquad
+ \rho\ge\frac{\gamma}{8B_0}
+ \end{gathered}
+\]
+for an absolute \(c>0\).
+
+\lead{Proof.}
+It suffices to get either degree parity with \(j\le h/2\), the sign condition of §10 and low-range error \(\eta\le\gamma/4\) on the integers, at the same costs. Indeed the empty product and §12 give
+\[
+ J\ge\gamma-\eta-\xi/2-B\xi\ge\gamma/2 .
+\]
+Put \(r=\lceil\ln(4/\gamma)/2\rceil\). For \(r>h/20\) take \(A=\lfloor h/2\rfloor-1\) and use §13 with \(j=A\) or \(A+1\). Here \(\ln(2/\gamma)=\Omega(h)\). For \(j=A+1\) only the attainable \(W\ge A+1\) matter above \(A\), allowing zero. For \(X=H\) or \(s\) the cost is at most
+\[
+ \prod_{i=1}^{j}\left(1+\frac{(A+2)X}{i}\right)
+ \le\frac{[j(1+3X)]^j}{j!}\le(7+16X)^j .
+\]
+\markpage{Putting roots at small counts}
+Suppose \(r\le h/20\). Choose \(A=h^2/(144r)\ge2r\) and \(W=2A C_{2A}\). For \(1\le i\le r\) define
+\[
+ \begin{aligned}
+ k_i&=\left\lceil2\sqrt{A/i}\right\rceil,\quad
+ t_i=\sin^2\frac{\pi}{4k_i},\quad a_i=\frac{i-At_i}{1-t_i},\\
+ Y_i(w)&=\frac{A+a_i-2w}{A-a_i},\qquad
+ R_i(w)=\frac{T_{k_i}(Y_i(w))}{T_{k_i}(Y_i(0))}.
+ \end{aligned}
+\]
+As \(t_i\le\pi^2 i/(64A)<i/(4A)\), we have \(3i/4\le a_i\le i\le A/2\). The formula fixes the right endpoint \(Y_i(A)=-1\) and sends \(i\) to \(\cos(\pi/(2k_i))\). Thus \(R_i(i)=0\), \(R_i(0)=1\) and above \(A\) its sign is \((-1)^{k_i}\). On \([r,A]\) one has
+\[
+ |R_i(w)|\le\frac{1}{\cosh(2k_i\arctanh\sqrt{a_i/A})}
+       \le 2e^{-2\sqrt3}< e^{-2}.
+\]
+\lead{The product.}
+The factors are residual polynomials [29, (1)]. In the OR construction of [28, §4.2.1], \(1-R_i^2\) can play the role of \(p_i\). We use \(\prod_i R_i\) directly. Its error on integers from one to \(A\) is at most \(e^{-2r}\le\gamma/4\). Its degree is at most
+\[
+  2\sqrt A\sum_{i=1}^{r} i^{-1/2}+r\le4\sqrt{Ar}+r\le5\sqrt{Ar}=5h/12.
+\]
+To reverse parity multiply by \(1-w/A\). The degree stays at most \(h/2\). Since \(a_i\le A/2\), the cost of \(Y_i(W)\) is at most \(3+8H\) and that of the extra factor at most \(1+2H\). As in §12 the resulting cost is at most \((7+16H)^j\), with the pointwise analogue using \(s\). Here \(W=z\) up to \(A\) and \(W>A\) above it. This proves Lemma 13.\done
+\markpage{A size and error tradeoff}
+\thm{Theorem E.}
+For the family of Theorem D let \(0<\gamma\le1/2\) vary with length and \(\varepsilon\le1/2-\gamma\). Put
+\[
+ V=\ln(m+S+2)+\ln(1/\gamma),\qquad t=\log(m/V).
+\]
+If \(V=o(m)\), take \(H_1=t\). If for fixed \(0<\beta<1\) both \(S\le\exp(m^\beta)\) and \(\gamma\ge\exp(-m^\beta)\), one may instead take \(H_1=\log^2m\). Then for either initial mark there are alternating intervals with
+\[
+ \begin{aligned}
+ N&\ge cH_1,\qquad A\ge c\left(H_1+\frac{H_1^2}{\ln(2/\gamma)}\right),\\
+ \delta&\ge \gamma\exp(-C H_1\ln(S+2)).
+ \end{aligned}
+\]
+The positive constants may depend on \(\beta\) in the second case. Each required type occurs on exponentially many inputs in its interval. The projection convention of §7 applies.
+
+\lead{Proof.}
+In the first case choose \(h=\lfloor t/4\rfloor\) as in §44. The estimates there give \(hV=o(\Lambda)\), since \(V=m2^{-t}\) and \(\log 9<4\). Thus \(\ln B+\ln(8/\gamma)=o(-\ln\xi)\). In the second case repeat §43 with \((1+\beta)/2\) as the auxiliary exponent. The same estimate follows because \(V=O(m^\beta)=o(m_0^{(1+\beta)/2})\). In both cases \(h=\Theta(H_1)\). Apply Lemma 13. The log loss in mass is \(o(m)\) in either case. Now use §2.\done
+
+\note{At \(S\le\exp(m^\beta)\) a fixed advantage gives a fourth power of the logarithm in the threshold. An advantage \(1/m\) still gives a third power. Even at \(\exp(-m^\beta)\) a second power remains.}
+\markpage{Finite checks and a counting error}
+The archive \texttt{ProofTrees\_checks.zip} contains Python scripts, reference output and checksums. Extract into one directory and run with assertions enabled. The checks use only the standard library.
+\begin{center}\ttfamily python -B Verify.py\end{center}
+\lead{Walks.}
+Take the original eight moves on a torus of side two, one move per transition and one copy per vertex. We compared the direct parity of distinct tuples with the layered recurrence at every input. Both agreed. The last column gives the number of wrong outputs if each label sequence contributes separately.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+Layers&Labels&Tuples&Inputs&Wrong\\\midrule
+3&256&36&4\,096&1\,400\\
+4&2\,048&108&65\,536&18\,168\\\bottomrule
+\end{tabular}
+\end{center}
+In these instances the erroneous rule returns zero everywhere for the binary polynomial. For three layers we also checked all \(122\,760\) unordered pairs with repetition of four-element omitted sets among twelve positions. The best common layer choices retain at least \(16\) of the \(256\) labelled walks in each case.
+
+\lead{Counting.}
+The circuit in \texttt{Certificates.py} uses six active bits and one witness. Across the \(128\) full inputs it has \(1\,336\) proof trees, six stopping products and fourteen distinct input counts. The script checks rank one for every nonzero stopping table before and after projection. A separate constant factor with \(65\,537\) binary digits preserves the support.
+\markpage{Checks of the algebra and the signs}
+\lead{Field arithmetic.}
+In \texttt{Rational.py}, take \(|E|=32\), \(t=2\), \(q=16\) as a reduced instance of Lemma 8. Among the \(1\,023\) nontrivial binary characters the largest absolute mean was \(1\,440/8\,192\), below \(9/32\). At \(t=6\) the script separately computes the products of linear factors and the normalized products using inverses, and compares all coefficients through degree \(d\) after restoring the denominator.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+Bits&\(q\)&\(d\)&Tests&Disagreements\\\midrule
+512&4&6&6&0\\
+2\,048&8&9&6&0\\\bottomrule
+\end{tabular}
+\end{center}
+\texttt{Additive.py} compares polynomial evaluation with direct substitution, recovers the coefficients and checks binary convolution against schoolbook products. Each comparison spans \(2\,047\) entries over eleven grid sizes through \(1\,024\).
+
+\lead{Root selection.}
+For six scores we tested \(8\,192\) label sequences with prescribed starting sign, including ties and absent scores. With no mass threshold the greedy subsequence always attained the optimum found by exhaustive recursion. A second check covered \(25\,000\) weighted lists for the mass selection without skipped strips. The signed moment test checked \(2\,144\) identities in Example 6.
+
+\texttt{Separation.py} tested an additional \(7\,776\) cases with skipped strips. Its copied-vertex tests compared the recurrence with all distinct triples, up to \(191\,102\,976\) triples on \(48\) inputs in parallel.
+
+\note{These small cases test specific identities and implementations. They do not establish the asymptotic claims. The optional auxiliary field example uses different columns from §16.}
+\markpage{Checks of the shorter circuit}
+\lead{Arithmetic.}
+The script \texttt{Powers.py} checks both signs of every two-row addition and subtraction for word lengths one through four, covering \(69\,904\) butterflies. For reduced instances of §§37--41 it uses the smallest digit width implied by the stated coefficient estimate, and a word size sufficient for each convolution. It compares all power sums with direct sums.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}\toprule
+\(a\)&\(q\)&\(d\)&\(t\)&Inputs&Sums&Points\\\midrule
+3&2&1&2&6&48&48\\
+3&2&2&2&262&8\,384&4\,192\\
+3&2&3&2&6&432&144\\
+3&2&4&2&6&768&192\\
+5&4&3&6&5&1\,440&480\\
+5&4&6&6&1&1\,152&192\\\bottomrule
+\end{tabular}
+\end{center}
+Each of the \(5\,248\) point comparisons also checked the scaled integer identity against direct elementary symmetric products and the extracted parity against arithmetic in \(J_1\). After interpolation all \(596\) coordinates of the remainders agreed with the original product of linear factors. The second row includes all settings of eight selected bits with the others zero. These are counts of tests, with repeats allowed.
+
+\lead{Spectrum.}
+For all \(256\) functions on three bits, \texttt{Affine.py} checked the \(16\,384\) Walsh coefficients after the six-bit extension and all \(16\,128\) nontrivial translation tests. Another \(589\,824\) comparisons verified invariance of mixed differences under affine perturbations on three bits. All agreed.
+
+\lead{Shifted roots.}
+For \(h=40,61,96,127,160\), \texttt{Margin.py} checked \(76\) root enclosures, \(2\,420\) integer grid evaluations and \(228\) exterior signs with outward rounding. It brackets \(\cos(\pi/(2k))\) by bisection on \([1-2/k^2,1]\), inside the last monotone branch of \(T_k\).
+\markpage{References on representation and correlation}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[1]}{A. de Colnet, S. Mengel. \href{https://arxiv.org/abs/2011.13721v1}{Lower Bounds for Approximate Knowledge Compilation}. arXiv:2011.13721v1 (2020), Theorem 2.}
+\report{[2]}{N. Kuosa (contributor). \href{https://hexagonmath.org/2612.02143v1}{When Does Approximation Save Space in DNNFs for Affine Systems?} Hexagon 2612.02143v1 (14 December 2026), §4.2 and Theorems 14 and 26. The record identifies the text as primarily AI-generated.}
+\report{[3]}{S. Bova, F. Capelli, S. Mengel, F. Slivovsky. \href{https://www.ijcai.org/Proceedings/16/Papers/147.pdf}{Knowledge Compilation Meets Communication Complexity}. IJCAI 2016, Theorem 6.}
+\report{[4]}{A. de Colnet, S. Mengel. \href{https://doi.org/10.1613/jair.1.13521}{Characterizing Tseitin-Formulas with Short Regular Resolution Refutations}. Journal of Artificial Intelligence Research 76 (2023), 265--286, Theorem 5.}
+\report{[5]}{L. Loconte, S. Mengel, A. Vergari. \href{https://arxiv.org/abs/2408.11778v3}{Sum of Squares Circuits}. arXiv:2408.11778v3 (2025), Theorem B.1.}
+\report{[6]}{S. Mengel, H. Vinall-Smeeth. \href{https://arxiv.org/abs/2612.18629v1}{New Compilation Lower Bounds for Lineages}. arXiv:2612.18629v1 (2026), §§3--5.}
+\report{[7]}{R. Raz, A. Yehudayoff. \href{https://www.wisdom.weizmann.ac.il/~/ranraz/publications/POrthoMulFo.pdf}{Multilinear Formulas, Maximal-Partition Discrepancy and Mixed-Sources Extractors}. Author manuscript, Corollary 1.4 and §2.1.}
+\endgroup
+\markpage{Products, signs and polynomial tests}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[8]}{J. Ford, A. Gál. \href{https://doi.org/10.4230/DagSemProc.06111.9}{Hadamard Tensors and Lower Bounds on Multiparty Communication Complexity}. Dagstuhl Seminar Proceedings 06111 (2006), Theorems 4.9 and 4.11.}
+\report{[9]}{E. Chattopadhyay, J. Goodman, V. Goyal, X. Li. \href{https://eccc.weizmann.ac.il/report/2020/060/}{Leakage-Resilient Extractors and Secret-Sharing against Bounded Collusion Protocols}. ECCC TR20-060 (2020), §§2 and 7.1, Definition 10 and Lemma 11.}
+\report{[10]}{V. M. Kumar. \href{https://doi.org/10.4230/LIPIcs.ITCS.2025.68}{New Pseudorandom Generators and Correlation Bounds Using Extractors}. ITCS 2025, LIPIcs 325, Article 68, Theorem 3.}
+\report{[11]}{N. Alon, O. Goldreich, J. Håstad, R. Peralta. \href{https://www.cs.tau.ac.il/~nogaa/PDFS/aghp4.pdf}{Simple Constructions of Almost \(k\)-wise Independent Random Variables}. Author version of 22 February 2002, Construction 3 and Proposition 3.}
+\report{[12]}{E. Viola, A. Wigderson. \href{https://theoryofcomputing.org/articles/v004a007/}{Norms, XOR Lemmas, and Lower Bounds for Polynomials and Protocols}. Theory of Computing 4 (2008), 137--168, §3.}
+\report{[13]}{J. Matoušek, A. Nikolov. \href{https://doi.org/10.4230/LIPIcs.SOCG.2015.1}{Combinatorial Discrepancy for Boxes via the \(\gamma_2\) Norm}. SoCG 2015, LIPIcs 34, pp.~7--8.}
+\report{[14]}{R. Špalek. \href{https://arxiv.org/abs/0803.4516}{A Dual Polynomial for OR}. arXiv:0803.4516 (2008), §3.}
+\report{[15]}{M. Bun, J. Thaler. \href{https://arxiv.org/abs/1302.6191v3}{Dual Lower Bounds for Approximate Degree and Markov-Bernstein Inequalities}. arXiv:1302.6191v3 (2014), §4.6.}
+\endgroup
+\markpage{Fields, expanders and computation}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[16]}{M. Waldschmidt. \href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/FiniteFields.pdf}{An Introduction to the Theory of Finite Fields}. 16 June 2024, §4.5, Theorem 59 and Exercise 62.}
+\report{[17]}{J. von zur Gathen, J. Gerhard. \href{https://cosec.bit.uni-bonn.de/fileadmin/user_upload/publications/pubs/gatger96a.pdf}{Arithmetic and Factorization of Polynomials over \(\F_2\)}. ISSAC 1996, Algorithms 2.4 and 2.6.}
+\report{[18]}{S. Hoory, N. Linial, A. Wigderson. \href{https://www.cs.huji.ac.il/~nati/PAPERS/expander_survey.pdf}{Expander Graphs and their Applications}. Bulletin of the American Mathematical Society 43 (2006), 439--561, §2.4, Construction 8.1 and Theorem 8.2.}
+\report{[19]}{E. Karayel. \href{https://isa-afp.org/browser_info/current/AFP/Expander_Graphs/document.pdf}{Expander Graphs}. Archive of Formal Proofs, 26 October 2026, \texttt{mgg-numerical-radius}, pp.~112--113.}
+\report{[20]}{H. C. A. van Tilborg. \href{https://hyperelliptic.org/tanja/teaching/CCI11/CODING.pdf}{Coding Theory, a First Course}. §4.4, Theorem 4.4.3.}
+\report{[21]}{W. Hesse, E. Allender, D. A. Mix Barrington. \href{https://people.cs.rutgers.edu/~allender/papers/division.pdf}{Uniform Constant-Depth Threshold Circuits for Division and Iterated Multiplication}. Author manuscript, Corollary 6.5.}
+\endgroup
+\markpage{Integer lifts, bent functions and small errors}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[22]}{D. Harvey. \href{https://arxiv.org/abs/0712.4046}{Faster Polynomial Multiplication via Multipoint Kronecker Substitution}. arXiv:0712.4046, §§1--3.}
+\report{[23]}{J.-G. Dumas, L. Fousse, B. Salvy. \href{https://arxiv.org/abs/0809.0063v1}{Simultaneous Modular Reduction and Kronecker Substitution for Small Finite Fields}. arXiv:0809.0063v1, equation (1), p.~2.}
+\report{[24]}{C. Carlet. \href{https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf}{Boolean Functions for Cryptography and Coding Theory}. §6.1, pp.~233--234, equations (6.9) and (6.10).}
+\report{[25]}{H. Buhrman, R. Cleve, R. de Wolf, C. Zalka. \href{https://arxiv.org/abs/cs/9904019v2}{Bounds for Small-Error and Zero-Error Quantum Algorithms}. arXiv:cs/9904019v2, Theorem 3.}
+\report{[26]}{R. de Wolf. \href{https://arxiv.org/abs/0802.1816v2}{A Note on Quantum Algorithms and the Minimal Degree of \(\epsilon\)-Error Polynomials for Symmetric Functions}. arXiv:0802.1816v2, Theorem 1 and p.~7.}
+\report{[27]}{A. A. Sherstov. \href{https://arxiv.org/abs/1801.04607v1}{Algorithmic Polynomials}. arXiv:1801.04607v1, §4.2, Lemma 4.4 and Theorem 4.5.}
+\report{[28]}{M. Bun, J. Thaler. \href{https://cs-people.bu.edu/mbun/files/adeg_survey.pdf}{Approximate Degree in Classical and Quantum Computing}. 16 May 2023, §4.2.1, equation (10).}
+\report{[29]}{M. H. Gutknecht, S. Röllin. \href{https://people.math.ethz.ch/~mhg/pub/Cheby-02ParComp.pdf}{The Chebyshev iteration revisited}. Parallel Computing 28 (2002), 263--283, equation (1).}
+\endgroup
+
+\hdr{Research and verification}
+AI systems contributed to the literature search, mathematical arguments, computation, drafting, translation and typesetting. Separate model instances examined the arguments. These are internal checks. Independent scholarly review is pending. The formal document in [19] is a source for the expander bound. We have not formally verified this paper.
+
+\note{Preprint v0.1. Text and original computations released under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{document}

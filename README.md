@@ -126,6 +126,7 @@ Classified by the SGE taxonomy from the Zeta Zoo. These instantiate Pattern A on
 | [**CM Hodge lattices**](fst-mathematics/hodge/cm-lattices/) | v0.1 | Integral divisor generation and Smith factors for products of CM elliptic curves | General Hodge conjecture | [10.5281/zenodo.25227104](https://doi.org/10.5281/zenodo.25227104) |
 | [**Fermat varieties of degree 68 via six curves**](fst-mathematics/hodge/fermat-68/) | v0.1 | Rational Hodge classes on products of Fermat hypersurfaces of degrees supported on 2 and 17 | General Hodge conjecture, integral cycle classes | [10.5281/zenodo.25271437](https://doi.org/10.5281/zenodo.25271437) |
 | [**P vs NP**](fst-mathematics/p-vs-np/) | v1.5 | Reformulation | Uniformity Bridge | [10.5281/zenodo.19056809](https://doi.org/10.5281/zenodo.19056809) |
+| [**Alternating proof counts**](fst-mathematics/p-vs-np/dnnf-proof-counts/) | v0.1 | Fixed one-sided proof-count caps force exponential DNNF size for an explicit family at fixed advantage | Unrestricted ambiguity, P vs NP | [10.5281/zenodo.25288417](https://doi.org/10.5281/zenodo.25288417) |
 
 ### FST-Physics
 
