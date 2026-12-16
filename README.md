@@ -123,6 +123,7 @@ Classified by the SGE taxonomy from the Zeta Zoo. These instantiate Pattern A on
 | [**Selmer groups and lifts**](fst-mathematics/bsd/selmer-lift/) | v0.1 | Sharp image bounds in a matrix class and the Selmer groups of three curves at all powers of five | General BSD conjecture | [10.5281/zenodo.25261912](https://doi.org/10.5281/zenodo.25261912) |
 | [**Hodge**](fst-mathematics/hodge/) | v1.3 local · [v1.6 archive](https://doi.org/10.5281/zenodo.24487363) | Easy Direction + AP=AbsHodge | Hard Direction beyond Deligne | [10.5281/zenodo.19087439](https://doi.org/10.5281/zenodo.19087439) |
 | [**CM Hodge lattices**](fst-mathematics/hodge/cm-lattices/) | v0.1 | Integral divisor generation and Smith factors for products of CM elliptic curves | General Hodge conjecture | [10.5281/zenodo.25227104](https://doi.org/10.5281/zenodo.25227104) |
+| [**Fermat varieties of degree 68 via six curves**](fst-mathematics/hodge/fermat-68/) | v0.1 | Rational Hodge classes on products of Fermat hypersurfaces of degrees supported on 2 and 17 | General Hodge conjecture, integral cycle classes | [10.5281/zenodo.25271437](https://doi.org/10.5281/zenodo.25271437) |
 | [**P vs NP**](fst-mathematics/p-vs-np/) | v1.5 | Reformulation | Uniformity Bridge | [10.5281/zenodo.19056809](https://doi.org/10.5281/zenodo.19056809) |
 
 ### FST-Physics
