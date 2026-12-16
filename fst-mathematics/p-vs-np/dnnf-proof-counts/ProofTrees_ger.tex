@@ -1,0 +1,1136 @@
+\documentclass[12pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,margin=36mm,top=27mm,bottom=26mm,headheight=25pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{xcolor,booktabs,enumitem,ragged2e,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{xurl,hyperref,bookmark}
+\definecolor{ink}{HTML}{192C41}
+\definecolor{accent}{HTML}{224F77}
+\definecolor{quiet}{HTML}{3E5869}
+\definecolor{earth}{HTML}{87411B}
+\definecolor{hair}{HTML}{B5C9DA}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,bookmarksopen=true,
+pdfauthor={Lukas Geiger},
+pdftitle={Wechselnde Beweisbaumzahlen bei der Approximation durch DNNFs},
+pdfsubject={Einseitige Schranken für die Mehrdeutigkeit zerlegbarer Schaltungen},
+pdfkeywords={DNNF, knowledge compilation, ambiguity, communication complexity, correlation bounds},
+pdflang={de},pdfdisplaydoctitle=true}
+\linespread{1.24}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{accent}DNNF\quad{\normalfont\sffamily\color{quiet}Beweisbäume zählen}}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}16. Dezember 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Lukas Geiger\quad\textperiodcentered\quad Preprint v0.1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt plus 1pt minus .8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16.9}{20}\selectfont\RaggedRight}{\color{accent}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\newcommand{\lead}[1]{\par\noindent\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\hdr}[1]{\par\smallskip\textcolor{accent}{\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\snum}[1]{\needspace{7\baselineskip}\section{#1}}
+\newcommand{\thm}[1]{\needspace{5\baselineskip}\lead{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\mc}{\mathcal}
+\newcommand{\note}[1]{\par\smallskip{\small\color{quiet}#1\par}}
+\newcommand{\TC}{\mathrm{TC}^0}
+\newcommand{\NC}{\mathrm{NC}^1}
+\newcommand{\Xor}{\mathop{\bigoplus}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\arctanh}{\operatorname{artanh}}
+\newcommand{\arccosh}{\operatorname{arcosh}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\bn}{\mathbin{\triangle}}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\report}[2]{\par\smallskip\noindent\hangindent=1.45em\hangafter=1\textcolor{accent}{\textsf{\textbf{#1}}}\enspace #2\par}
+\newcommand{\markpage}[1]{\clearpage\snum{#1}}
+\newcommand{\drawtitle}[1]{\par\smallskip{\sffamily\small\color{quiet}#1\par}\smallskip}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\pdfbookmark[1]{Zusammenfassung}{opening}
+{\sffamily\bfseries\fontsize{22.0}{25.6}\selectfont\RaggedRight
+Wechselnde Beweisbaumzahlen bei der\\Approximation durch DNNFs\par}
+\smallskip
+\textbf{Lukas Geiger}\quad Bernau, Deutschland\quad
+\href{https://orcid.org/0009-0005-7296-1534}{\small ORCID 0009-0005-7296-1534}
+
+\lead{Zusammenfassung.}
+Wir sortieren die von einer Schaltung akzeptierten Eingaben nach der Zahl ihrer akzeptierenden Beweisbäume. Jede Eingabe erhält eine Marke für richtige oder falsche Annahme. Wir konstruieren eine boolesche Funktion, für die jede hinreichend kleine zerlegbare Schaltung in Negationsnormalform (DNNF) mit Fehler höchstens \(1/3\) sogar weit oben in der Liste eine lange Teilfolge wechselnder Marken aufweisen muss.
+
+\hdr{Eine quantitative Aussage}
+Sei \(m\) die Eingabelänge. Bei festem \(0<\beta<1\) und Größe höchstens \(\exp(m^\beta)\) finden wir disjunkte Intervalle von Baumzahlen
+\[
+  N\ge c_\beta\log^2 m,\qquad
+  I_1<\cdots<I_N,\qquad
+  I_i\subset(c_\beta\log^4 m,\infty)
+\]
+für eine Konstante \(c_\beta>0\). Jedes enthält exponentiell viele Eingaben des geforderten Typs. Beide Anfangstypen sind möglich. Dieselbe Zielfunktion gilt für alle diese Größen und für unabhängige Bits mit gleichmäßig von eins getrennter absoluter Verzerrung. Ein solches Ziel hat lineare Größe und logarithmische Tiefe. Gesonderte uniforme Schaltungen zeigen die Zugehörigkeit zu \(\TC\). Bei gerader Länge sind alle Walsh-Koeffizienten betragsgleich.
+
+Wir zählen die Bäume durch Summen nichtnegativer Produkte. Indem wir jedes Produkt getrennt abschneiden, kontrollieren wir das Vorzeichen eines Testpolynoms auch ohne Obergrenze für die Baumzahlen. Ein elementarsymmetrisches Polynom über einem endlichen Körper liefert die Korrelationsabschätzung. Gänge auf Expandern liefern eine kürzere Folge für alle subexponentiellen Größen. Der Vorsprung vor zufälligem Raten darf gegen null gehen.
+
+\note{Die unteren Schranken betreffen eingeschränkte Darstellungen. Ob es kleine DNNF-Approximationen mit unbeschränkter Mehrdeutigkeit gibt, bleibt hier offen.}
+\markpage{Zwei Arten der Annahme}
+Wir schreiben eine boolesche Zielmenge als \(T=\{x:f(x)=1\}\) für ein Vorzeichen \(f\) auf \(m\) Bits. Eine Schaltung akzeptiert eine Menge \(U\). Wir verwenden den schwachen Fehler, also die Wahrscheinlichkeit einer falschen Antwort unter dem Eingabemaß. Alle Bits sind unabhängig und
+\[
+  \varepsilon=\Pr[T\bn U],\qquad u_v=|\E(-1)^{X_v}|\le u<1 .
+\]
+Die Schranke \(u\) ist fest. Die Verzerrungen dürfen von der Koordinate und der Länge abhängen. Alle asymptotischen Aussagen gelten für hinreichend große \(m\). Wir verwenden \(\log\) zur Basis zwei und \(\ln\) zur Basis \(e\).
+
+\lead{Schaltung.}
+Eine DNNF ist eine azyklische Schaltung mit einer Wurzel, UND- und ODER-Gattern sowie Literalen und booleschen Konstanten an den Blättern. Bei jedem UND sind die Variablenmengen unter verschiedenen Eingangsdrähten paarweise disjunkt. Wir zählen Gatter einschließlich Blättern und dazu die Drähte. Ein Beweisbaum beginnt am Ausgang, verfolgt bei jedem UND alle Drähte und wählt bei jedem ODER einen aus. Alle erreichten Blätter müssen wahr sein. Jeder Besuch eines gemeinsam genutzten Gatters entfaltet ein eigenes Vorkommen. Parallele Drähte ergeben getrennte Möglichkeiten. Leere UND und ODER sind Konstanten.
+
+\lead{Anzahlen.}
+Sei \(z(x)\) die Anzahl dieser Bäume. Dann ist \(U=\{z>0\}\). Eine positive Zahl erhält bei \(x\in U\cap T\) die Marke \(+\) und bei \(x\in U\sm T\) die Marke \(-\). Eine Zahl kann auf verschiedenen Eingaben beide Marken tragen.
+
+\lead{Wechsel.}
+Zu \(A\) und einem Anfangsvorzeichen \(\sigma\) suchen wir Intervalle \(I_1<\cdots<I_N\) in \((A,\infty)\) und eine Masse \(\delta>0\) mit
+\[
+ \Pr[z\in I_i,\ f=\sigma(-1)^{i-1}]\ge\delta .
+\]
+Jeder Wert eines früheren Intervalls muss strikt kleiner als jeder Wert eines späteren sein. Weitere Marken im selben Intervall sind erlaubt.
+\markpage{Zwei explizite Zielfamilien}
+Sei \(L=\lfloor\log m\rfloor\). Die DNNF habe Größe höchstens \(S\ge1\) und es gelte \(\varepsilon\le1/3\). Alle folgenden Zielschaltungen sind logarithmisch platzuniform. Die Intervalle existieren für jedes vorgegebene Anfangsvorzeichen und dürfen davon abhängen.
+
+\thm{Satz A.}
+Es gibt eine gemeinsame Familie in \(\TC\) mit der folgenden Eigenschaft. Wir setzen
+\[
+  S\le \exp(m/L^{12}),\qquad
+  t_*=\log\frac{m}{\ln(m+S+2)},\qquad \ell=\lfloor t_*/6\rfloor .
+\]
+Dann gibt es wechselnde Intervalle wie in §1 mit
+\[
+  A=\ell^4/256,\quad N\ge\ell^2/40,\quad
+  \delta\ge\exp\big(-C\ell^2\ln(S+2)\big).
+\]
+Die Familie hat auch boolesche Schaltungen mit höchstens zwei Eingängen je Gatter, Größe \(mL^{O(1)}\) und Tiefe \(O(L)\). Dabei erlaubt \(\TC\) polynomiale Größe, konstante Tiefe und Mehrheitsgatter mit beliebig vielen Eingängen.
+
+\thm{Satz B.}
+Eine zweite Familie hat boolesche Schaltungen mit höchstens zwei Eingängen je Gatter, Größe \(O(m)\) und Tiefe \(O(\log m)\). Für \(S\le\exp(m^{4/5})\) erzwingt sie
+\[
+  A=\big((\log m)/16\big)^2,\quad N\ge(\log m)/160,\quad
+  \delta\ge\exp\big(-C(\log m)\ln(S+2)\big).
+\]
+In beiden Sätzen ist \(C\) eine absolute Konstante. Jede geforderte Marke tritt in ihrem Intervall auf \(\exp(\Omega_u(m))\) Eingaben auf. Denn für die angegebenen unteren Schranken ist \(-\ln\delta=o(m)\), und jedes Atom hat höchstens die Masse \(((1+u)/2)^m\).
+
+\note{Die Körperkonstruktion steht in §§16--25, die schärfere Tiefenschranke in §§37--41 und die Gangkonstruktion in §§26--34. Beide verwenden den Test aus §§10--12.}
+\markpage{Welche Darstellungen ausscheiden}
+Für festes \(0<\beta<1\) und \(S=\exp(m^\beta)\) gilt in Satz A für den Parameter \(t_*\) die Formel \((1-\beta)\log m+o(1)\). Selbst am höheren Rand \(S=\exp(m/L^{12})\) wächst er wie \(12\log L\).
+
+\thm{Korollar 1.}
+Jede der folgenden Zusicherungen schließt für sich allein eine DNNF im Größen- und Fehlerbereich des jeweiligen Satzes aus.
+\[
+ \forall x\in U\sm T\quad z(x)\le A,
+ \qquad\lor\qquad
+ \forall x\in U\cap T\quad z(x)\le A.
+\]
+Die jeweils andere Klasse bleibt unbeschränkt. Tatsächlich muss jede Klasse mindestens \(\lceil N/2\rceil\) verschiedene Werte oberhalb von \(A\) annehmen, da man sie zuerst wählen kann. Auch nach Entfernen einer beliebigen Menge von Eingaben der Masse kleiner als \(\delta\) bleibt in jedem Intervall ein Zeuge des geforderten Typs.
+
+\thm{Satz C.}
+Es gibt eine Zielfamilie linearer Größe und logarithmischer Tiefe mit folgender Eigenschaft. Zu jeder festen ganzzahligen Schranke \(A\ge1\), Länge \(N_0\ge1\), Fehlergrenze \(\varepsilon_0<1/2\) und jedem \(u<1\) gibt es ein \(c>0\), sodass für \(S\le\exp(cm)\) und \(\varepsilon\le\varepsilon_0\) mindestens \(N_0\) wechselnde Intervalle oberhalb von \(A\) erzwungen werden. Siehe §33.
+
+\hdr{Geltungsbereich}
+Satz D (§36) verbindet die Methoden in einer Familie linearer Größe. Die Aussagen gelten auch für die Anzahl akzeptierender Paare aus Zeugen und Bäumen unter existenzieller Projektion (§7). Sie liefern notwendige Bedingungen. Wir konstruieren keine kleinen zweiseitigen Approximationen, die sie erfüllen. Ihre Existenz ohne Zählbeschränkung und die Frage P gegen NP bleiben offen.
+\markpage{Approximation und Mehrdeutigkeit}
+In einer deterministischen DNNF können bei derselben Belegung nie zwei Eingänge eines ODER zugleich wahr sein. Dann hat jede akzeptierte Eingabe genau einen Baum. De Colnet und Mengel [1, Satz 2] bewiesen exponentielle untere Schranken für die schwache Approximation durch deterministische DNNFs unter Gleichverteilung bei jedem festen Fehler unter \(1/2\). Unsere einseitigen Bedingungen lassen viele Beweise und auf einer ganzen Klasse akzeptierter Eingaben beliebige Überlappungen der ODER-Kinder zu.
+
+Auch Kuosa [2, §§3--4, Sätze 14 und 26] zählt entfaltete Spuren mit unterscheidbaren ODER-Drähten. Für binäre affine Systeme liefert Satz 14 unter weiteren Codevoraussetzungen eine Größenschranke über Koordinatenzerlegungen und die mittlere Spurzahl bei falschen Annahmen. Satz 26 setzt eine Obergrenze für jede einzelne falsche Annahme voraus. Das Fehlermaß in [2] ist \(|T\bn U|/|T|\). Unsere Ziele müssen nicht affin sein. Wir messen den Fehler unter dem gesamten Eingabemaß und untersuchen die Reihenfolge beider Marken unter den Baumzahlen.
+
+\hdr{Von Schaltungen zu Produkten}
+Bova et al. [3, Satz 6] erhalten ausgewogene Rechtecküberdeckungen und bei Determinismus disjunkte Überdeckungen. Verwandte Entwicklungen umfassen gegnerisch gewählte Schnitte [4, Satz 5], auf einer ausgezeichneten Teilmenge ausgewogene Produktsummen für glatte zerlegbare arithmetische Schaltungen [5, Satz B.1] und untere Schranken für exakte deterministische DNNFs, die die Herkunft von Datenbankantworten beschreiben [6].
+
+Eine Überdeckung, die nur die aktiven Teile vermerkt, kann deren innere Vielfachheiten verlieren. Wir zählen direkt ohne Glättung. Dadurch steht auch bei Projektion zusätzlicher Variablen fest, was summiert wird.
+\markpage{Warum mehrere Schnitte zugleich zählen}
+Ein Summand der Baumzahl zerfällt entlang eines Schnitts. Potenzen einer solchen Summe enthalten mehrere Schnitte, die sich von Monom zu Monom ändern können. Wir brauchen geringe Korrelation mit Produkten von Funktionen, die verschiedene, möglicherweise überlappende Koordinatenmengen auslassen.
+
+\lead{Verwandte Schranken.}
+Raz und Yehudayoff [7, Korollar 1.4] erhalten geringe Diskrepanz gleichmäßig über ausgewogene Partitionen. Ford und Gál [8, §4] untersuchen Charaktere von Produkten über einem endlichen Körper. Chattopadhyay et al. [9, §§2 und 7.1] verwenden Gruppen von Quellen, die von Informationsabfragen ausgelassen werden, und reduzieren auf kleinere Produkte. In ihre Schranken geht die Bitlänge je Quelle ein. Hier sind die ursprünglichen Quellen einzelne Bits.
+
+Kumar [10, Satz 3] behandelt das XOR polynomial vieler Juntas. Bei einer Lesebreite von \(2n/3\) ergibt jene Schranke nicht den hier benötigten exponentiellen Abfall. Wir begrenzen die Anzahl der Faktoren, um diese Breite zuzulassen. Kehrwertspalten und die Konstruktion von Alon et al. [11] für kleine Verzerrung sichern jeder gewählten Gruppe einen großen binären Spann.
+
+\hdr{Der gemeinsame Schritt}
+Beide Konstruktionen führen durch wiederholtes Cauchy--Schwarz wie bei der Normmethode für Mehrparteienprotokolle [12] zu einer gemischten Differenz. Bei der einen entsteht ein Körperprodukt, bei der anderen eine Summe disjunkter Monome. Für die Übertragung auf Intervalle reicht die Schranke für einen einzelnen Schnitt nicht. Jede ausgewählte Baumzahl gibt eine eigene Abschneidehöhe vor.
+
+\note{Wir beanspruchen keine Priorität für diese Bestandteile. Der Vergleich betrifft Voraussetzungen und Folgerungen der zitierten Ergebnisse.}
+\markpage{Ein Produkt je Stoppdraht}
+Wir zeichnen \(n\ge2\) der \(m\) Eingabebits als aktiv aus. Ein Schnitt teilt die Variablen in zwei Mengen. Er ist ausgewogen, wenn jede Seite mindestens \(n/3\) aktive Bits enthält. Zusätzliche Zeugenbits sind erlaubt. Sei \(V_g\) die volle Menge der syntaktisch unter einem Gatter \(g\) auftretenden Variablen und \(v_g\) die Zahl ihrer aktiven Bits.
+
+\thm{Lemma 2.}
+Vor dem Summieren über Zeugen ist die Baumzahl eine Summe von höchstens \(1+2S\) Produkten nichtnegativer ganzzahliger Funktionen, jeweils auf einem ausgewogenen Schnitt.
+
+\lead{Beweis.}
+Wir ersetzen UND-Gatter höheren Eingangsgrades durch feste Binärbäume. Das erhält die Zerlegbarkeit und ergibt eine Bijektion der Beweisbäume bei höchstens doppelter Drahtzahl. Enthält die Wurzel höchstens \(2n/3\) aktive Bits, behalten wir ihre Variablen zusammen, füllen diese Seite gegebenenfalls mit unbenutzten aktiven Bits bis zum Gleichgewicht auf und setzen den anderen Faktor gleich eins.
+
+Sonst verfolgen wir in jedem akzeptierenden Baum einen Weg ab der Wurzel. Bei ODER folgen wir dem gewählten Draht, bei UND einem Kind mit größter aktiver Anzahl, bei Gleichstand nach fester Ordnung. Wir stoppen beim ersten Draht \(p\to g\) mit
+\[
+  v_p>2n/3,\qquad v_g\le2n/3.
+\]
+Blätter haben höchstens ein aktives Bit, also existiert dieser Draht. Wir wählen für jeden solchen Draht eine Seite \(D\) mit \(V_g\subseteq D\subseteq V_p\). Bei UND nehmen wir \(D=V_g\), da \(v_g\ge v_p/2>n/3\). Bei ODER füllen wir bei Bedarf mit aktiven Variablen aus \(V_p\) auf. Beide Wahlen sind ausgewogen.
+\markpage{Zählen, projizieren und fixieren}
+Für einen festen Stoppdraht schneiden wir den Baum am gewählten Vorkommen von \(g\) aus. Wir behalten das Loch, den Weg und alle Seitenbäume. Bei früheren UND verwenden alle Geschwister wegen der Zerlegbarkeit Variablen außerhalb von \(V_p\). Beim letzten UND meiden die Geschwister \(D=V_g\). ODER liefert keine Geschwister. Die Zahl solcher Umgebungen hängt daher nur vom Komplement von \(D\) ab. Die Zahl der möglichen Füllungen hängt nur von \(D\) ab.
+
+Einsetzen einer Füllung kann den Weg zum Loch nicht ändern. Umgekehrt gewinnt man aus dem fertigen Baum den Weg und beide Teile zurück. Diese Bijektion gilt auch bei wiederholtem Auftreten eines Gatters ohne Variablen. Summation über den eindeutigen Stoppdraht beweist Lemma 2.\done
+
+\lead{Projektion.}
+Bei einer Schaltung \(C(x,y)\) mit Zeugen \(y\) beziehen sich Länge \(m\) und Fehler auf die freien Bits \(x\). Mit der Baumzahl \(t_C(x,y)\) setzen wir
+\[
+ U=\{x:\exists y\ C(x,y)=1\},\qquad z(x)=\sum_y t_C(x,y).
+\]
+In jedem Term summieren wir jeden Faktor über seine eigenen Zeugenbits, auch unbenutzte. Die verbleibenden freien Schnitte sind ausgewogen und
+\[
+ z(x)=\sum_{i=1}^{s} z_i(x),\qquad
+ z_i=a_i(x_{D_i})b_i(x_{\overline D_i}),\qquad s\le1+2S .
+\]
+Bei Determinismus zählt \(z\) verschiedene akzeptierende Zeugen, allgemein Paare aus Zeuge und Baum. Für \(C=x\lor(\neg x\land y)\) bei \(x=1\) gibt es zwei Paare. Ersetzt man \(y\) durch eins und entfernt diese Variable, bleibt nur ein Baum.
+
+\lead{Bedingte Auswertung.}
+Die übrigen \(m-n\) freien Bits bleiben zufällig. Wir können sie für eine Korrelationsabschätzung vorübergehend festhalten und dann mitteln. Sie gehen nie als Zeugen in die Summe ein.
+
+\hdr{Welche Information eine Überdeckung verliert}
+Zwei parallele ODER-Drähte zu einem wahren Literal geben zwei Bäume. Ein UND mit einer auf drei Arten bewiesenen Konstanten eins ergibt sechs Bäume bei gleicher Annahmemenge.
+\markpage{Abschneiden ohne Schranke für die Faktoren}
+Für einen festen Schnitt mit Zeile \(x\) und Spalte \(y\) bezeichnen wir als Darstellung mit Kosten höchstens \(H\) eine endliche reelle Entwicklung
+\[
+  \sum_i c_i g_i(x)h_i(y),\qquad
+  |g_i|,|h_i|\le1,\qquad \sum_i|c_i|\le H .
+\]
+Wir beschränken die Zahl der Terme nicht.
+
+\thm{Lemma 3.}
+Für nichtnegative Funktionen \(a,b\) und jedes \(v>0\) hat die Funktion \(\min(a(x)b(y)/v,1)\) Kosten höchstens \(k+1\), wenn die Spaltenseite \(k\) Bits hat.
+
+\lead{Beweis.}
+Wir ordnen die \(2^k\) Spalten nach \(b\). Bei jeder positiven Schwelle bilden die darüber oder darauf liegenden Spalten einer Zeile eine Endstrecke. Wir zerlegen diese in ausgerichtete Intervalle, höchstens eines je Länge \(2^j\), \(0\le j\le k\). Die Zweierpotenzen aus der Binärdarstellung der Länge legen wir absteigend von rechts an. Jede schon benutzte Länge ist ein Vielfaches der nächsten.
+
+Auf Stufe \(j\) kennzeichnen \(k-j\) Bits die Blöcke. Die gewählte Kennung \(r\) hängt von der Zeile ab, die der Spalte zugehörige Kennung \(s\) von der Spalte. Mit Skalarprodukten über \(\F_2\) gilt
+\[
+   \Id_{r=s}=2^{j-k}\sum_{\alpha\in\F_2^{k-j}}
+       (-1)^{\alpha\cdot r}(-1)^{\alpha\cdot s}.
+\]
+Bei fehlendem Block setzen wir die Zeilenfaktoren auf null. Jede Stufe kostet höchstens eins. Schließlich addieren wir die Schwellenmatrizen mit den aufeinanderfolgenden Zuwächsen der verschiedenen positiven Funktionswerte ab null als Gewichten. Die Gewichte summieren sich auf höchstens eins und rekonstruieren jeden Eintrag.\done
+
+\begin{center}
+\begin{tikzpicture}[x=6.7mm,y=5mm,every node/.style={font=\footnotesize\sffamily}]
+\fill[hair!17] (0,0) rectangle (16,1.3);
+\fill[earth!13] (5,0) rectangle (6,1.3);
+\fill[accent!11] (6,0) rectangle (8,1.3);
+\fill[accent!22] (8,0) rectangle (16,1.3);
+\foreach \x in {0,...,16} \draw[white,thin] (\x,0)--(\x,1.3);
+\foreach \x/\v in {0/0,5/5,6/6,8/8,16/16}
+  \node[quiet,below] at (\x,0) {\v};
+\foreach \a/\b/\c/\v in {5/6/earth/1,6/8/accent/2,8/16/accent/8}{
+  \draw[\c,very thick] (\a,1.4)--(\b,1.4);
+  \node[\c,above] at ({(\a+\b)/2},1.42) {\v};
+}
+\end{tikzpicture}
+\end{center}
+\note{Beispiel. Die Endstrecke von 5 bis 15 nutzt drei Blöcke der Längen 1, 2 und 8. Unten stehen die Indizes der Intervallgrenzen.}
+\markpage{Abschneiden kann linear viel kosten}
+Die Abhängigkeit von der Bitzahl in Lemma 3 hat im ungünstigsten Fall die richtige Größenordnung. Das ist wichtig, weil eine kleine Schaltung enorme Anzahlen erzeugen kann. An einem Gatter ohne Variablen ist Quadrieren einer positiven Anzahl mit der Zerlegbarkeit vereinbar. Ausgehend von zwei erhält man nach \(j\) Schritten \(2^{2^j}\).
+
+\thm{Proposition 4.}
+Für \(M=2^k\) seien Zeilen und Spalten durch \(0,\ldots,M-1\) indiziert. Auf diesem Schnitt hat die Matrix \(P_{ij}=\min(2^{i-j},1)\) Kosten \(\Omega(k)\).
+
+\lead{Beweis.}
+Sei \(D_{ij}=\Id_{i\ge j}\). Die Differenz \(P-D\) ist eine Summe der Masken \(\Id_{j=i+t}\), \(1\le t<M\), mit Koeffizienten \(2^{-t}\). Durch dieselbe Vorzeichenmittelung kostet jede Maske höchstens eins, wobei wir Zeilen außerhalb des Bereichs null setzen. Die Gesamtkosten liegen unter eins.
+
+Die Spurnorm jedes beschränkten Rang-eins-Terms beträgt höchstens \(M\), die Produktschranke für die beiden euklidischen Normen. Jede Darstellung von \(D\) kostet also mindestens \(\|D\|_*/M\). Die Singulärwerte dieser Dreiecksmatrix sind nach [13, S.~8]
+\[
+ \left(2\sin\frac{(2j-1)\pi}{4M+2}\right)^{-1},
+ \qquad 1\le j\le M .
+\]
+Wegen \(\sin x\le x\) hat ihre durch \(M\) geteilte Summe die untere Schranke \(\Omega(\log M)\). Abzug der Differenzkosten beweist die Behauptung.\done
+
+\note{Diese untere Schranke hält den Schnitt fest. Verschiedene Schnitte in einer einzigen Darstellung sind eine eigene Frage.}
+\markpage{Ein Test für wechselnde Intervalle}
+Wir wählen die aktiven Bits und eine ganze Zahl \(h\ge1\). Für jedes Produkt aus höchstens \(h\) ausgewogenen Termen \(g_i h_i\), deren Faktoren auf ihrer Seite jeweils Betrag höchstens eins haben, gelte
+\[
+  \left|\E f\prod_i g_i h_i\right|\le\xi .
+\]
+Die Schnitte dürfen von Term zu Term wechseln. Das leere Produkt ist eingeschlossen. Beim Fehler gilt stets \(U=\{z>0\}\). Sei \(z=\sum_{i=1}^s z_i\) wie in §7. Wir lassen reelle nichtnegative Faktoren zu, sofern für jedes \(x\) gilt \(z(x)\in\{0\}\cup[1,\infty)\). Für \(A\ge2\) und ganzzahliges \(1\le j\le h\) setzen wir
+\[
+ \begin{aligned}
+ C_b&=\sum_i\min(z_i/b,1)\quad(b>0),& W&=2A C_{2A},\\
+ R_j(w)&=\eta T_j\big((A+1-2w)/(A-1)\big),&
+ \eta&=1/T_j\big((A+1)/(A-1)\big).
+ \end{aligned}
+\]
+Dabei ist \(T_j\) das Tschebyscheff-Polynom erster Art. Wir definieren
+\[
+ \begin{gathered}
+  H=s(m+1),\quad B=2(7+16H)^h,\quad B_0=2(7+16s)^h,\\
+  J=(1-\eta)\Pr[T]-(1+\eta)\varepsilon-B\xi .
+ \end{gathered}
+\]
+\thm{Lemma 5.}
+Ist \(J>0\), so gibt es mindestens \(h-j+1\) wechselnde Intervalle oberhalb von \(A\), beginnend mit \((-1)^j\), mit Masse und relativem Abstand
+\[
+ \delta=\frac{J}{2(h+1)(B_0+1)},\qquad
+ \rho=\frac{J}{4B_0},\qquad \inf I_{i+1}\ge (1+\rho)\sup I_i .
+\]
+\lead{Vorzeichen.}
+Für \(z\le b\) gilt \(C_b=z/b\), darüber \(1\le C_b\le z/b\). Also ist \(W=z\) bis \(A\) und \(W>A\) darüber. Ferner gilt \(R_j(0)=1\), auf \([1,A]\) ist \(|R_j|\le\eta\) und oberhalb von \(A\) hat es Vorzeichen \((-1)^j\). Mit \(T_j(\cosh t)=\cosh(jt)\) folgt
+\[
+  \eta\le2e^{-2j/\sqrt A},\qquad
+  \arccosh\frac{A+1}{A-1}=2\arctanh(1/\sqrt A).
+\]
+\markpage{Wahl der Nullstellen}
+Wir durchlaufen die verschiedenen Werte \(z>A\) aufsteigend. Gesucht ist zunächst die Marke \(\sigma=(-1)^j\). Wir addieren ihre Masse, bis sie erstmals \(\delta\) erreicht oder übersteigt. Bei diesem Wert \(b\) schließen wir ein Intervall ab, nehmen \(b\) in eine Liste \(\mathcal B\) auf und wechseln die Marke. Strikt oberhalb von \((1+\rho)b\) beginnen wir wieder bei Masse null. Jedes Intervall ist an seiner Anfangsschwelle offen und am oberen Ende geschlossen. Zwei Marken beim selben Wert können keine zwei Intervalle begründen.
+
+\lead{Annahme \(|\mathcal B|\le h-j\).}
+Wir verwenden den Test
+\[
+      P=R_j(W)\prod_{b\in\mathcal B}(1-C_b),\qquad Q=1-P .
+\]
+Dann gilt \(Q=0\) bei null und \(|Q-1|\le\eta\) für \(1\le z\le A\). Bei jedem gewählten Wert \(b\) ist \(C_b=1\) und damit \(Q=1\) für beide Marken.
+
+Bei einem nicht gewählten Wert oberhalb von \(A\) außerhalb der übersprungenen Streifen hat \(P\) im Fall \(P\ne0\) genau die gerade gesuchte Marke als Vorzeichen. Nur die früheren Nullstellen liefern negative Faktoren. Also gilt \(fQ\ge f\), außer möglicherweise bei der gesuchten Marke. Vor dem Schlusswert jedes Intervalls hat diese Marke Masse kleiner als \(\delta\). Das gilt auch im unvollendeten Rest.
+
+Auf einem übersprungenen Streifen \(b<z\le(1+\rho)b\) gilt \(|1-C_b|\le\rho\). Ist \(P\) auch nach Weglassen eines beliebigen einzelnen Produktfaktors durch \(B_0\) beschränkt, so kosten alle Streifen zusammen höchstens \(\rho B_0\). Die übrigen Ausnahmen oberhalb von \(A\) kosten höchstens \((h+1)\delta(B_0+1)\).
+
+\begin{center}
+\begin{tikzpicture}[x=9mm,y=5mm,every node/.style={font=\footnotesize\sffamily}]
+\foreach \x/\y/\m in {0/3/accent,3.8/7.5/earth,9/12/accent}{
+ \fill[\m!9] (\x,-.4) rectangle (\y,1.5);
+ \draw[\m,thick] (\x,0)--(\y,0);
+ \draw[\m] (\x,0) circle (1.7pt);
+ \fill[\m] (\y,0) circle (1.7pt);
+}
+\node[accent] at (1.5,.75) {\( + \)};
+\node[earth] at (5.65,.75) {\( - \)};
+\node[accent] at (10.5,.75) {\( + \)};
+\foreach \x/\v in {0/A,3/b_1,7.5/b_2,12/b_3}
+ \node[below=1.5pt,quiet] at (\x,-.35) {\(\v\)};
+\end{tikzpicture}
+\end{center}
+\note{Schema für gerades \(j\). Die weißen Lücken werden übersprungen. Die Vorzeichen bestimmen, welche Masse gesammelt wird. Im Intervall sind beide Vorzeichen möglich.}
+\markpage{Abschätzung des Tests}
+Wir entwickeln den Test als reelle Linearkombination von Produkten ausgewogener Terme. Bei Addition addieren wir die Kosten, bei Multiplikation multiplizieren wir sie. Das leere Produkt steht für eins. Nach Lemma 3 hat \(C_b\) unabhängig von \(b\) Kosten höchstens \(H\) mit einem Term je Produkt. Wir setzen
+\[
+   Y=\frac{A+1-4A C_{2A}}{A-1},\qquad D=7+16H .
+\]
+Wegen \(A\ge2\) kostet \(Y\) höchstens \(3+8H\). Aus \(T_0=1\), \(T_1=Y\) und \(T_{i+1}=2YT_i-T_{i-1}\) folgen induktiv Kosten höchstens \(D^i\) im Schritt \(i\), mit höchstens \(i\) Termen je Produkt. Denn \(2(3+8H)+D^{-1}\le D\).
+
+Da \(\eta\le1\) und jeder zusätzliche Faktor höchstens \(1+H\) kostet, hat der Test \(Q\) Kosten höchstens \(B\) mit höchstens \(h\) Termen je Produkt. Damit ist \(|\E fQ|\le B\xi\). Punktweise gilt \(0\le C_b\le s\). Dieselben Abschätzungen mit \(s\) anstelle von \(H\) beschränken \(|P|\) durch \(B_0\), auch bei den Auslassungen aus §11.
+
+\lead{Widerspruch.}
+Beide Verluste summieren sich auf höchstens \(3J/4\). Genau die positiven Werte außerhalb von \(T\) sind falsche Annahmen. Damit erhalten wir
+\[
+ \begin{aligned}
+ \E fQ &\ge (1-\eta)\Pr[T\cap U]-(1+\eta)\Pr[U\sm T]-3J/4\\
+       &\ge (1-\eta)\Pr[T]-(1+\eta)\varepsilon-3J/4\\
+       &= B\xi+J/4>B\xi .
+ \end{aligned}
+\]
+Damit ist Lemma 5 bewiesen. In keine der beiden Abschätzungen geht ein größter Wert ein.\done
+
+\note{Warum jeden Summanden einzeln abschneiden? Beim gewählten Wert stimmt die gekappte Summe für jede Verteilung auf die Teile exakt. Oberhalb davon kann die Summe bei eins bleiben. Dann entfällt ein Beitrag, ohne dass sein Vorzeichen kippt. Die Produktentwicklung bleibt beim Abschneiden ebenfalls verfügbar.}
+\markpage{Ganze Anzahlen und sehr kleine Gewichte}
+\lead{Feste ganzzahlige Schwellen.}
+Für ganzzahlige Anzahlen und ganzzahliges \(A\ge1\) lässt sich der untere Bereich exakt behandeln. Je nach gewünschter Parität wählen wir \(j=A\) oder \(A+1\) und setzen
+\[
+  W=(A+2) C_{A+2},\qquad R_j(W)=\prod_{i=1}^{j}(1-W/i).
+\]
+Bei \(z=0\) ist das Produkt eins. Für \(1\le z\le A\) verschwindet es. Für \(z>A\) gilt \(W\ge A+1\), also hat es Vorzeichen \((-1)^j\) oder verschwindet. Seine Entwicklung kostet höchstens \((1+(A+2)H)^j\).
+
+Damit gilt Lemma 5 mit \(\eta=0\), \(B=2(1+(A+2)H)^h\) und \(B_0=2(1+(A+2)s)^h\). Das leere Produkt liefert \(\Pr[T]\ge(1-\xi)/2\). Also genügt \(B\xi=o(1)\) für jede feste Fehlergrenze unter einem Halb.
+
+\lead{Ohne Mindestgewicht.}
+Wir lassen beliebige reelle nichtnegative Faktoren ohne gemeinsame untere Schranke für positive Werte über alle Instanzen zu. Für Intervalle oberhalb von null setzen wir \(A=0\) und verwenden nur
+\[
+  Q=1-\prod_{b\in\mathcal B}(1-C_b).
+\]
+Der Beweis gilt mit \(j=0,\eta=0\) und den ursprünglichen Kostenschranken. Mit \(U=\{z>0\}\) entfällt der untere positive Bereich. Für \(J>0\) folgen \(h+1\) Intervalle beginnend mit \(+\) und nach Weglassen des ersten \(h\) beginnend mit \(-\). Nach Skalierung können sie beliebig nahe bei null liegen.
+
+\note{Die Zerlegung gilt auch für nichtnegative lokale Baumgewichte, die sich beim Zusammensetzen multiplizieren. Ein von beiden Seiten abhängiger Faktor bedürfte einer eigenen Begründung.}
+\markpage{Eine Grenze von Momententests}
+Kann das Verschwinden der Momente bis zur Ordnung \(h\) allein eine wesentlich größere Schwelle als \(h^2\) erzwingen? Eine Variante des dualen Polynoms für ODER [14, §3] [15, §4.6] liefert eine nützliche Gegenprobe.
+
+\thm{Beispiel 6.}
+Wir verwenden die aufsteigenden Stützstellen \(v_0=0,v_1=1,v_{j+1}=4j^2\) für \(1\le j\le h\). Wir ziehen \(v_i\) mit Wahrscheinlichkeit proportional zu \(a_i\) und setzen \(f_i=(-1)^{i+1}\) mit
+\[
+ a_i=\prod_{k\ne i}|v_i-v_k|^{-1},\qquad
+ \sum_i f_i a_i P(v_i)=0\quad(\deg P\le h).
+\]
+Die Identität folgt aus dem höchsten Koeffizienten der Lagrange-Interpolation an \(h+2\) Stellen. Die Vorzeichen entsprechen bis auf einen gemeinsamen Faktor denen der Nenner. Insbesondere haben beide Marken gleiche Masse. Zerlegung der Differenzen von Quadraten ergibt
+\[
+ \frac{a_{j+1}}{a_0}
+ =\frac{2(h!)^2}{(4j^2-1)(h+j)!(h-j)!}\le\frac{2}{4j^2-1}.
+\]
+Die rechten Seiten summieren sich durch Teleskopieren auf weniger als eins. Unter den negativ markierten Stellen wiegt null daher mehr als alle übrigen zusammen. Die Stelle eins ist positiv markiert. Da die negative Masse \(1/2\) beträgt, liegt die Masse bei null über \(1/4\). Wer jeden positiven Wert annimmt, hat also einen Fehler unter \(1/4\).
+
+Wir wählen gleichverteilt eine Teilmenge der Größe \(v_i\) unter \(4h^2\) Stellen. Bei jedem Produkt von höchstens \(h\) Zugehörigkeitsindikatoren ist der bedingte Mittelwert durch Ziehen ohne Zurücklegen ein Polynom in \(v_i\) vom Grad höchstens \(h\). Alle diese vorzeichenbehafteten Momente verschwinden. Kein Wert übersteigt \(4h^2\).
+
+\note{Das ist eine Verteilung auf abstrakten Indikatoren. Wir behaupten weder ein Produktmaß auf den Eingaben noch eine Realisierung durch eine DNNF.}
+\markpage{Verdopplung von Bitgruppen}
+Wir konstruieren nun Zielfunktionen mit der Korrelationseigenschaft aus Lemma 5. Jede Seite eines ausgewogenen Schnitts lässt mindestens \(n/3\) aktive Bits aus. Es genügt, Produkte aus höchstens \(K=2h\) reellen Funktionen vom Betrag höchstens eins zu kontrollieren, die jeweils mindestens so viele feste Bits auslassen. Die ausgelassenen Mengen dürfen übereinstimmen.
+
+\thm{Lemma 7.}
+Wir fixieren alle Bits außerhalb von \(d\) disjunkten Gruppen. Jeder Faktor möge eine ganze Gruppe auslassen. Für die unabhängigen Gruppenvariablen \(X_i\) nehmen wir zwei unabhängige Kopien \(X_i^0,X_i^1\). Dann gilt für die bedingten Erwartungswerte
+\[
+  \left|\E f(X)\prod_\nu g_\nu(X)\right|^{2^d}
+   \le \E\prod_{\alpha\in\{0,1\}^d}
+        f(X_1^{\alpha_1},\ldots,X_d^{\alpha_d}).
+\]
+\lead{Beweis.}
+Wir ordnen jeden Faktor einer ausgelassenen Gruppe zu. In Schritt \(i\) bedingen wir auf alle Variablen außer Gruppe \(i\), auch auf die früheren Kopien. Die \(i\) zugeordneten Faktoren entfernen wir vor dem inneren Erwartungswert mittels ihrer Betragsschranke. Cauchy--Schwarz beschränkt das Quadrat des Gesamtmittels durch das Mittel des quadrierten verbleibenden inneren Erwartungswerts. Wir schreiben das Quadrat mithilfe der beiden unabhängigen Kopien von \(X_i\).
+
+Jeder spätere Faktor lässt seine Gruppe weiterhin in allen Kopien aus. Nach allen Schritten bleibt nur das angegebene Produkt. Damit gilt die Ungleichung für beliebige Produktmaße der Gruppen [12].\done
+
+Für \(f=(-1)^F\) ist der Exponent die Summe von \(F\) über alle Ecken modulo zwei. Jedes Monom, dem eine Gruppe fehlt, fällt paarweise weg. Eine in den fixierten Bits gleichmäßige Schranke geht nach Wurzelziehen durch Mitteln auf das ursprüngliche Mittel über.
+\markpage{Ein Block der Körperkonstruktion}
+Weiterhin sei \(L=\lfloor\log m\rfloor\). Für jede ganze Zahl im Bereich
+\[
+  2\lfloor\log L\rfloor-1\le\ell\le\lfloor L/6\rfloor
+\]
+wählen wir \(a\) maximal unter den zu sechs teilerfremden Zahlen mit \(a\le L-\lceil\log L\rceil-2\ell\). Wir setzen
+\[
+ \begin{gathered}
+ n=2^{a+2\ell},\quad q=2^\ell,\quad d=3\ell,\quad
+ h=\lfloor\ell^2/8\rfloor,\quad K=2h,\\
+ E=\F_{2^a},\qquad Q=\F_q,\qquad
+ t=\max\{2\cdot3^j:j\ge0,\ (2\cdot3^j)^2\le2^{2a-\ell}\}.
+ \end{gathered}
+\]
+Die beiden kleinen Körper haben voneinander unabhängige binäre Polynombasen. Sei
+\[
+   W=E[Y]/(Y^t+Y^{t/2}+1),\qquad r=at .
+\]
+Dies ist ein Körper. Für \(t=2\cdot3^j\) ist der Modul das Kreisteilungspolynom zur Ordnung \(3^{j+1}\). Die Ordnung von zwei modulo \(3^{j+1}\) ist \(t\), da \(4-1\) die Dreierbewertung eins hat und Kubieren für \(x\equiv1\bmod3\), \(x>1\) die Bewertung von \(x-1\) um eins erhöht. Wegen \(\gcd(a,t)=1\) hat \(2^a\) dieselbe Ordnung. Nun greift das Frobenius-Kriterium [16, Satz 59]. Insbesondere gilt \(Y^{3t/2}=1\).
+
+Die Bits tragen Indizes \(v=(\alpha,y,b)\in E\times Q^2\). Für \(0\le i<a\) sei die Koordinate \(i\) von \(c(y,b)\in E\) das binäre Skalarprodukt \(\langle b,y^i\rangle_2\) mit \(y^0=1\). Die Abbildung \(\lambda\) nimmt die konstante Koordinate in beiden Polynombasen von \(W\) über \(E\) und \(E\) über \(\F_2\). Das Blockvorzeichen ist
+\[
+ f_\ell=(-1)^{F_\ell},\qquad
+ F_\ell=\lambda\left([Z^d]\prod_v(Y+\alpha+x_v c(y,b)Z)\right).
+\]
+\markpage{Der Rang großer Teilmengen}
+In \(W\) sei \(D=\prod_v(Y+\alpha)\) mit der ersten Koordinate jedes \(v\). Wegen \(t>1\) sind alle Faktoren Einheiten. Wir können die äquivalente Form verwenden
+\[
+  w_v=\frac{c(y,b)}{Y+\alpha},\quad
+  \lambda'(z)=\lambda(Dz),\quad
+  F_\ell=\lambda'\left([Z^d]\prod_v(1+x_v w_v Z)\right).
+\]
+Dabei ist \(\lambda'\) von null verschieden und binär linear. Die ursprüngliche Formel benötigt zur Auswertung keine Division.
+
+\thm{Lemma 8.}
+Für ein von null verschiedenes binär lineares Funktional \(H\) auf \(W\) gilt bei gleichmäßiger Mittelung über die Indizes
+\[
+ \left|\E_v(-1)^{H(w_v)}\right|
+ \le\frac{t-1}{2^a}+\frac{a-1}{q}
+ =o(q^{-2/5}).
+\]
+\lead{Beweis.}
+Je \(t\) verschiedene Kehrwerte \(1/(Y+\alpha)\) sind über \(E\) unabhängig. Wir beseitigen die Nenner einer Relation. Das entstehende Polynom vom Grad kleiner als \(t\) verschwindet modulo dem definierenden Polynom und damit identisch. Einsetzen jedes \(\alpha\) entfernt alle bis auf einen Term. Dies ist das Distanzargument für Goppa-Codes [20]. Höchstens \(t-1\) Werte von \(\alpha\) können also die ganze Gerade \(E/(Y+\alpha)\) in \(\ker H\) legen.
+
+Sonst ist der Test \(\langle b,P(y)\rangle_2\) für ein nicht verschwindendes binäres Polynom vom Grad höchstens \(a-1\). Außerhalb seiner Nullstellen ist das Vorzeichenmittel über \(b\) null [11, Konstruktion 3]. Das beweist die Schranke gleichmäßig, da \(t/2^a\le q^{-1/2}\) und \(q\ge L^2/8\).\done
+\markpage{Gruppen innerhalb der ausgelassenen Mengen}
+\lead{Folgerung für den Rang.}
+Für einen binären Unterraum \(V\subset W\) der Kodimension \(e\) ergeben Charakterorthogonalität und Lemma 8
+\[
+  \Pr_v[w_v\in V]
+   =2^{-e}\sum_{H\in V^\perp}\E_v(-1)^{H(w_v)}
+   \le 2^{-e}+o(q^{-2/5}).
+\]
+Dabei ist \(V^\perp\) der Annihilator. Bei festem \(c_0>0\) spannen die Spalten jeder Menge von mindestens \(c_0 n q^{-2/5}\) Indizes also einen Raum der Kodimension höchstens \(2\ell/5+\log(2/c_0)\) auf. Nullspalten und Wiederholungen sind eingeschlossen.
+
+\thm{Lemma 9.}
+Zu höchstens \(K\) Mengen von jeweils mindestens \(n/3\) Bits können wir \(d\) disjunkte Gruppen der Größe \(M=\lfloor n q^{-2/5}\rfloor\) so wählen, dass jede Menge eine ganze Gruppe enthält.
+
+\lead{Beweis.}
+Sei \(p=\lfloor\ell/8\rfloor\). Solange \(b\ge6p\) Mengen übrig sind, haben gewisse \(p\) davon einen Schnitt der Größe mindestens \(n6^{-p}\). Denn ein Index liegt im Mittel in mindestens \(b/3\) Mengen. Diskrete Konvexität von \(i\mapsto\binom i p\) ergibt die folgende untere Schranke für die mittlere Schnittgröße einer Zufallsauswahl von \(p\) Mengen.
+\[
+ n\binom{\lfloor b/3\rfloor}p\big/\binom bp
+ =n\prod_{i=0}^{p-1}\frac{\lfloor b/3\rfloor-i}{b-i}\ge n6^{-p}.
+\]
+Wir entfernen jedes Paket und nutzen den Rest einzeln. Es gibt höchstens \(K/p+6p=(11/4+o(1))\ell<d\) Pakete. Wir füllen mit freien Gruppen auf. Wegen \((\log 6)/8<2/5\) gilt \(n6^{-p}>dM\), sodass die Gruppen nacheinander wählbar sind.\done
+\markpage{Von der gemischten Differenz zur Paarung}
+Wir wenden Lemma 9 auf die ausgelassenen Mengen von höchstens \(K\) Faktoren an und Lemma 7 auf die Gruppen \(S_1,\ldots,S_d\). Nur Monome vom Grad \(d\) mit einem Bit je Gruppe bleiben übrig. Der Exponent im Produkt der Vorzeichen ist
+\[
+  \lambda'(Y_1\cdots Y_d),\qquad
+  Y_i=\sum_{v\in S_i}w_v(X_v^0+X_v^1)\in W .
+\]
+Die Addition erfolgt in Charakteristik zwei. Der Koeffizient von \(Z^d\) wählt ungeordnete Teilmengen. Jede verbleibende Menge ergibt genau ein nach Gruppen geordnetes Tupel, auch bei gleichen Spaltenwerten. Ein Faktor \(d!\) tritt nicht auf.
+
+\lead{Verzerrte Bits.}
+Jede Differenz ist in Verteilung mit Wahrscheinlichkeit \(1-u_v^2\) ein faires Bit und sonst null. Wir wählen die Masken unabhängig. Nach der multiplikativen Chernoff-Schranke sind bis auf Wahrscheinlichkeit höchstens \(d\exp(-(1-u^2)M/8)\) in jeder Gruppe mindestens \((1-u^2)M/2\) Stellen fair. Bedingt auf solche Masken sind die Summen unabhängig und gleichverteilt auf binären Unterräumen \(V_i\) der Kodimension höchstens
+\[
+ e_0=2\ell/5+\log(8/(1-u^2)),
+\]
+nach §18 mit \(c_0=(1-u^2)/4\).
+
+\lead{Die letzten beiden Gruppen.}
+Das Produkt \(a'=Y_1\cdots Y_{d-2}\) verschwindet mit Wahrscheinlichkeit höchstens \((d-2)2^{-r+e_0}\). Sonst ist \((y,z)\mapsto\lambda'(a'yz)\) eine perfekte binäre Paarung auf \(W\). Für \(y\) ungleich null ist die Multiplikation mit \(a'y\) surjektiv. Einschränkung auf \(V_{d-1},V_d\) lässt Rang mindestens \(r-2e_0\), da Streichen von Zeilen und Spalten höchstens deren Anzahl kostet.
+\markpage{Eine Zielfunktion für alle zulässigen Größen}
+Für eine binäre Paarung vom Rang \(R\) auf zwei unabhängigen gleichverteilten Räumen ist das Vorzeichenmittel \(2^{-R}\). Mitteln über das zweite Argument ergibt den Indikator des linken Kerns. Die rechte Seite von Lemma 7 ist also höchstens
+\[
+ d e^{-(1-u^2)M/8}+(d-2)2^{-r+e_0}+2^{-r+2e_0}
+ \le 2^{-r/2}.
+\]
+Denn \(a=\Theta(L)\), \(2^{a-\ell/2}/3<t\le2^{a-\ell/2}\), und daher
+\[
+ r=\Theta(Lnq^{-5/2}),\quad
+ M/r=\Omega(q^{21/10}/L),\quad e_0=O_u(\ell)=o(r).
+\]
+Diese Abschätzungen gelten gleichmäßig im Bereich von §16. Die \(2^d\)-te Wurzel kostet einen Faktor \(q^3\) im Exponenten.
+
+\hdr{Zusammensetzung}
+Wir legen für jedes \(\ell\) einen Block in aufsteigender Reihenfolge an. Bis zur nächsten nach unten zu sechs teilerfremden Zahl sind es höchstens drei Schritte. Daher gilt in jedem Block \(n=\Theta(m/L)\) und \(n\le m/L\). Es gibt höchstens \(L\) Blöcke. Wir setzen
+\[
+      f=\prod_\ell f_\ell
+\]
+und ignorieren die übrigen Bits. Wir zeichnen für einen beliebigen Block genau seine \(n\) Eingaben als aktiv aus und bedingen auf alle anderen Bits. Die übrigen Blöcke liefern nur ein festes Vorzeichen. Jeder ausgewogene Term zerfällt in zwei Faktoren, die je mindestens \(n/3\) aktive Bits auslassen.
+
+Rückmitteln beweist für diesen Block die Voraussetzung von Lemma 5 mit einem absoluten \(c>0\) und
+\[
+       \xi=2^{-r/(2q^3)}\le \exp(-c\,m\,2^{-11\ell/2}).
+\]
+\markpage{Blockwahl nach der Schaltungsgröße}
+\lead{Beweis von Satz A, untere Schranke.}
+Für \(1\le S\le\exp(m/L^{12})\) gilt
+\[
+ 12\log L-o(1)\le t_*=\log\frac{m}{\ln(m+S+2)}\le L.
+\]
+Also kommt \(\ell=\lfloor t_*/6\rfloor\) in §16 vor. Es wählt nur für den Beweis einen Block aus. Die Funktion selbst ist unabhängig von \(S\). Wir verwenden \(h=\lfloor\ell^2/8\rfloor\) und \(s\le1+2S\). In Lemma 5 gilt
+\[
+ \ln B=O\big(\ell^2\ln(m+S+2)\big)
+      =O(\ell^2 m\,2^{-6\ell})=o(-\ln\xi)
+\]
+gleichmäßig nach §20. Insbesondere ist \(B\xi=o(1)\). Für \(A=\ell^4/256\) sei \(j\) die größte ganze Zahl der verlangten Parität mit \(j\le\ell^2/10\). Dann gilt
+\[
+ \eta\le2e^{-16/5+o(1)}<1/5,\qquad h-j+1\ge\ell^2/40 .
+\]
+Mit \(|2\Pr[T]-1|=|\E f|\le\xi\) für das leere Produkt und \(\varepsilon\le1/3\) gilt
+\[
+  J\ge(1-5\eta)/6-o(1).
+\]
+Dieser Ausdruck bleibt von null getrennt. Die Formel für \(\delta\) in Lemma 5 beweist die behauptete Massenschranke wegen \(\ln B_0=O(\ell^2\ln(S+2))\).
+
+\lead{Ohne falsche Annahmen.}
+Für \(U\subseteq T\) liegt der Träger jedes Produkts aus §7 in \(T\). Sein Indikator zerfällt als Produkt, seine Masse ist also höchstens \(\xi\). Die Vereinigung hat Masse mindestens \(1/6-o(1)\). Der kleinste Blockindex liefert \(S\ge\exp(\Omega(m/L^{11}))\), unabhängig von der Mehrdeutigkeit.
+
+\note{Bei einer Potenz im Exponenten wird die Wahl anschaulich. Für \(S=\exp(m^{4/5})\) gilt \(\ell\sim(\log m)/30\). Am höheren Rand aus Satz A ist der gewählte Index asymptotisch \(2\log L\). Mit der Größenschranke ändert sich der nutzbare Block.}
+\markpage{Auswertung mit Mehrheitsgattern}
+\lead{Einheitliche Auswahl.}
+Wir verwenden die lexikographische Ordnung auf Koordinatenvektoren und für jeden kleinen Körper das erste normierte irreduzible Polynom in dieser Ordnung. Bei Graden \(O(L)\) genügen Aufzählung und Probedivision in \(O(L)\) Platz und polynomialer Zeit. Die Tripel jedes Blocks ordnen wir lexikographisch. Bei den endlich vielen kleinen Längen mit ungültigen Parametern verwenden wir eine konstante Schaltung.
+
+\lead{Interpolation.}
+Vor der Reduktion behandeln wir das Produkt aus §16 als binäres Polynom in drei formalen Variablen \(V,Y,Z\), mit der Basisvariablen \(V\) von \(E\). Die Grade sind höchstens \(n(a-1),n,n\). Wir wählen die kleinste Zweierpotenz \(R\) mit \(R-1>\max(n(a-1),n)\) und werten auf allen Tripeln von Nichtnullelementen aus \(\F_R\) aus. Für jeden Koeffizienten innerhalb dieser Grenzen liefert die Fourier-Inversion
+\[
+ [V^iY^jZ^k]P
+ =\sum_{v,y,z\in\F_R^\times}P(v,y,z)v^{-i}y^{-j}z^{-k}.
+\]
+Die übliche Normierung ist eins in Charakteristik zwei. Bei keiner Variablen fallen verschiedene Exponenten zusammen.
+
+\lead{Produkte an Gitterpunkten.}
+Jeder Faktor wählt durch ein Eingabebit eine von zwei Konstanten. Ein ODER prüft, ob irgendwo null gewählt wird. Sonst summieren wir die diskreten Logarithmen der ausgewählten Konstanten zu einer primitiven Basis. Im ausgeblendeten Nullfall verwenden wir ersatzweise den Logarithmuswert null. Die Summe ist kleiner als \(nR\). Alle Konstanten einschließlich Erzeuger und Logarithmen sind mit logarithmischem Platz aufzählbar.
+\markpage{Größe und Tiefe sind getrennte Aussagen}
+Für jeden möglichen ganzzahligen Summenwert erkennen zwei benachbarte Schwellentests die Gleichheit. Die Summe ist eine gewichtete Summe von Literalen. Wir vervielfachen die Literale gemäß ihrem Gewicht und ergänzen Konstanten für die Mehrheit. Eine Ausgabetabelle liefert die benötigte Potenz des Erzeugers, bei Bedarf auf null gesetzt. Da \(R\) polynomial in \(m\) ist, genügen polynomiale Größe und konstante Tiefe. Allgemeine arithmetische Ergebnisse gibt [21, Korollar 6.5].
+
+Wir extrahieren Grad \(d\) in \(Z\). Inversion und Reduktion sind binär linear. Wir reduzieren \(V^i\) in \(E\) und den Exponenten von \(Y\) modulo \(3t/2\), dann verwenden wir
+\[
+   Y^{t+j}=Y^j+Y^{t/2+j}\qquad(0\le j<t/2).
+\]
+Die zurückgewonnenen Koeffizienten liegen in \(\F_2\), daher genügt ihre konstante Koordinate. Für alle abschließenden Paritäten einschließlich der Blockverknüpfung genügt konstante Tiefe durch Zusammenfassung der Indikatoren ungerader Gewichte. Gatterindizes und einzelne Konstanten benötigen nur \(O(L)\) Arbeitsraum. Damit ist die Zugehörigkeit zu \(\TC\) bewiesen.
+
+\hdr{Eine zweite Umsetzung}
+Für quasilineare Größe bilden wir einen binären Produktbaum in \(E[Y,Z]\) modulo \(Z^{d+1}\). An einem Knoten für \(j\) Blätter hat das Produkt in \(Y\) Grad höchstens \(j\). Wir verwenden höchstens \((d+1)^2\) gewöhnliche Polynomprodukte über \(E\), jedes zurückgeführt auf höchstens \(a^2\) binäre Polynomprodukte und feste binär lineare Abbildungen mittels der Basis von \(E\).
+
+Die beiden Größenschranken beziehen sich auf verschiedene Schaltungen. Die nächsten beiden Abschnitte behandeln den Produktbaum. Eine Methode mit Potenzsummen in §§37--41 senkt die Tiefe.
+\markpage{Multiplikation binärer Polynome}
+Wir folgen bei der additiven Auswertung und Interpolation dem Verfahren aus [17, §2]. Für Produktgrad höchstens \(j\) wählen wir die kleinste Zweierpotenz \(N>j\). Wir rechnen im binären Körper \(J_0\) vom Grad \(L+2\) mit Basis \(e_0,e_1,\ldots\). Auf dem Unterraum der ersten \(\log N\) Richtungen werten wir aus, multiplizieren punktweise und interpolieren. Das Ergebnis hat binäre Koeffizienten.
+
+Sei \(V_i\) der Spann der ersten \(i\) Richtungen und sei
+\[
+ P_i(X)=\prod_{v\in V_i}(X+v),\qquad
+ P_0=X,\qquad P_{i+1}=P_i^2+P_i(e_i)P_i .
+\]
+Die Rekursion folgt durch Zerlegung in zwei Nebenklassen und Induktion über die Additivität. Als Exponenten treten nur Zweierpotenzen auf.
+
+\lead{An einem Knoten.}
+Für eine Nebenklasse \(s+V_{i+1}\) und ein Polynom \(P\) vom Grad kleiner als \(2b\), \(b=2^i\), schreiben wir \(P=B+CP_i\) mit \(\deg B,\deg C<b\). Die Division braucht zwei parallele Eliminationsrunden. Alle Monome ab Grad \(b\) werden zugleich durch verschobene Vielfache des normierten \(P_i\) entfernt. Seine übrigen Terme haben vor Verschiebung Grad höchstens \(b/2\). Der Restgrad liegt unter \(3b/2\), nach Wiederholung unter \(b\).
+
+Wir geben \(B+CP_i(s)\) und \(B+CP_i(s+e_i)\) an die beiden Kinder. Umgekehrt gewinnt man \(C\) durch Addition ihrer Polynome und Division durch \(P_i(e_i)\ne0\), dann \(B\) und \(P\). Die Rekursion endet an Einzelpunkten.
+\markpage{Uniforme Schaltungen für den Produktbaum}
+\lead{Platz für Konstanten.}
+Für jeden Nebenklassenvertreter \(s\) berechnen wir \(P_i(s)\) durch Aufzählung des Unterraums mit einem \(i\)-Bit-Zähler und fortlaufendem Körperprodukt. Ebenso verfahren wir mit \(P_i(e_i)\). Für einen Koeffizienten von \(P_i\) zählen wir die \(2^i\) Wege in der Rekursion aus §24 auf. Jeder Weg beginnt bei \(X\). Beim Quadrieren verdoppeln wir den Exponenten und quadrieren den Koeffizienten. Im anderen Zweig multiplizieren wir den Koeffizienten mit der zugehörigen Konstanten. Wir summieren die Beiträge zum gesuchten Exponenten. Quadrieren ist additiv.
+
+Präfixbits an den höheren Basisrichtungen beschreiben die Vertreter. Alle Indizes für Positionen, Wege, Stufen und Drähte belegen \(O(L)\) Platz. Aufzählung kostet polynomiale Zeit. Der Erzeuger muss nie ein Element in der vollen Basis des großen Körpers \(W\) speichern.
+
+\lead{Gatterzahl.}
+Jede Transformationsstufe hat \(O(N)\) Positionen. Jede verknüpft \(L^{O(1)}\) Bits, da die \(P_i\) dünn besetzt sind. Produkte in \(J_0\) und Summen von \(L^{O(1)}\) solchen Produkten benötigen Tiefe \(O(\log L)\) durch Schulmultiplikation, binär lineare Reduktion und balancierte Paritätsbäume. Eine binäre Faltung hat also Größe \(NL^{O(1)}\) und Tiefe \(O(L\log L)\).
+
+Je Produktstufe summieren sich die Knotenlängen auf \(n\), und \(N\le2(j+1)\). Nach §23 liefert jedes \(Y\)-Monom bei der Reduktion höchstens zwei Beiträge. Damit ergeben die \(O(L)\) Stufen, die lineare Endreduktion und die Parität über alle Blöcke Größe \(mL^{O(1)}\) und Tiefe \(O(L^2\log L)\). Die schnellere Auswertung in §§37--41 schließt den Beweis von Satz A ab.\done
+\markpage{Gänge und lineare Schaltungsgröße}
+Für \(K\ge2\) wählen wir \(d\) minimal mit \((3/2)^d\ge8K\) und setzen
+\[
+  p=8\lceil\log(32d)\rceil,\qquad D_0=8^p,\qquad D=D_0^2 .
+\]
+Auf dem Torus \((\Z/b\Z)^2\) verwenden wir den Margulis--Gabber--Galil-Graphen. Wir nehmen die folgenden vier Abbildungen und ihre Inversen und behalten auch bei gleichen Endpunkten alle acht Markierungen.
+\[
+  (x,y)\mapsto (x+2y+i,y),\qquad
+  (x,y)\mapsto (x,y+2x+i),\quad i=0,1 .
+\]
+Der normierte Übergang \(B\) hat auf dem Orthogonalraum der Konstanten Norm höchstens \(5\sqrt2/8\) [18, §2.4 und Satz 8.2] [19]. Wir ersetzen jeden Knoten durch \(D_0\) Kopien. Für die Einsmatrix \(J_{D_0}\) sei
+\[
+  P=B^p\otimes(J_{D_0}/D_0),\qquad N=b^2D_0,\qquad n=dN .
+\]
+Jeder der \(N\) neuen Knoten hat \(D\) markierte Nachfolger und Vorgänger. Eine Vorwärtsmarkierung wählt ein Wort von \(p\) Schritten und eine Zielkopie. Auf Vektoren mit Mittel null beträgt die Norm höchstens \(\rho=1/(32d)\), denn \((5\sqrt2/8)^8<1/2\) und die Mittelung über die Kopien löscht alle Schwankungen innerhalb eines Knotens.
+
+Wir verwenden \(d\) Schichten zu \(N\) Bits. Die Menge \(\mathcal E\) umfasst alle verschiedenen Tupel von Schichtknoten, die dem Träger von \(P\) folgen. Das Gangvorzeichen ist
+\[
+ f=(-1)^F,\qquad F=\bigoplus_{(v_1,\ldots,v_d)\in\mathcal E}
+                \prod_{i=1}^{d} x_{i,v_i}.
+\]
+
+\note{Der Grad ist genau \(d\). Der Träger enthält einen Gang, die Variablen verschiedener Schichten sind verschieden und die Tupel liefern verschiedene quadratfreie Monome. Die Markierungen bestimmen das Stichprobenmaß in §28. In der Summe für \(F\) kommen sie nicht vor.}
+\markpage{Jedes Tupel genau einmal berechnen}
+Wir schreiben einen Schichtknoten als \((v,c)\) mit Toruspunkt \(v\) und Kopienindex \(c\). Sei \(y_{1,v,c}=x_{1,v,c}\). Für Schicht \(i>1\) berechnen wir
+\[
+  U_w=\bigoplus_{c'} y_{i-1,w,c'},\qquad
+  V_v=\bigoplus_{w:(B^p)_{wv}>0} U_w,\qquad
+  y_{i,v,c}=x_{i,v,c}\land V_v .
+\]
+Wir verknüpfen die letzten Werte durch XOR. Nach Induktion ist jedes \(y\) die Parität der dort endenden aktiven Präfixe. Verschiedene Vorgänger genügen, weil das einfache Tupel nur die aufeinanderfolgenden Knoten vermerkt. Bei verbundenen Toruspunkten sind alle Kopienpaare erlaubt. Daher kann jede Zielkopie denselben Wert \(V_v\) verwenden.
+
+\lead{Aufwand.}
+Je Toruspunkt gibt es höchstens \(D_0\) verschiedene Vorgänger. Jede der drei Operationen kostet je Schicht \(O(b^2D_0)\) Gatter und Drähte. Mit balancierten Binärbäumen und XOR-Bausteinen konstanter Größe ergeben sich Größe und Tiefe
+\[
+          O(n),\qquad O(d\log D_0+\log n).
+\]
+Für verschiedene Vorgänger zählen wir die inversen Wörter auf und ersetzen jeden wiederholten Endpunkt durch ein Nullblatt. Ein zweiter Wortzähler prüft das erste Auftreten. Im Folgenden ist \(K=O(\log m)\), also \(D_0=d^{O(1)}\), und logarithmischer Platz genügt.
+
+\note{Das Zählen der Markierungen würde die Funktion ändern. Bei Torusseite zwei ohne Zusatzkopien und einem Schritt je Übergang ändert dieser Fehler bei drei Schichten 1.400 von 4.096 Ausgaben. Siehe §48.}
+
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=5mm,every node/.style={font=\small\sffamily}]
+\foreach \x/\y in {0/1,0/2.5,0/4,3.8/1,3.8/2.5,3.8/4,10/1,10/2.5,10/4}
+ \fill[accent] (\x,\y) circle (2.1pt);
+\foreach \y in {1,2.5,4}{
+ \foreach \z in {1,2.5,4} \draw[hair,thin] (.1,\y)--(3.7,\z);
+ \draw[accent,-{Stealth[length=2mm]}] (8,2.5)--(9.8,\y);
+ \draw[hair] (6,\y)--(7.6,2.5);
+ \fill[accent] (6,\y) circle (2.1pt);
+}
+\node[accent,fill=white,inner sep=2pt] at (7.7,2.5) {\(\oplus\)};
+\node[below,quiet] at (1.9,.75) {alle Paare};
+\node[below,quiet] at (8,.75) {gemeinsame Parität};
+\end{tikzpicture}
+\end{center}
+\markpage{Alle ausgelassenen Mengen treffen}
+Wir starten einen Gang gleichverteilt und verwenden zwischen den Schichten den Übergang \(P\). Bei dieser Stichprobe zählen Markierungen mit Vielfachheiten. Es gibt \(N\Delta\) gleich wahrscheinliche markierte Gänge mit \(\Delta=D^{d-1}\). Wegen der Regularität in beiden Richtungen verlaufen genau \(\Delta\) durch jeden vorgegebenen Schichtknoten.
+
+Wir betrachten \(k\le K\) ausgelassene Mengen von je mindestens \(n/3\) aktiven Bits. Für eine davon sei \(b_i\) der Anteil der außerhalb liegenden Knoten in Schicht \(i\). Sei \(Q_i\) die Projektion auf diese äußeren Knoten. Die Zerlegung von \(P\) in die Projektion auf die Konstanten und den Rest ergibt
+\[
+  \|Q_i P Q_{i+1}\|
+    \le\sqrt{b_i b_{i+1}}+\rho
+    \le\sqrt{(b_i+\rho)(b_{i+1}+\rho)} .
+\]
+Der erste Term stammt von den beiden eingeschränkten konstanten Vektoren. Die zweite Ungleichung folgt durch Quadrieren. Mit dem konstanten Einheitsvektor \(e\) ist die Wahrscheinlichkeit des Verfehlens
+\[
+ \begin{aligned}
+ \langle e,Q_1 P Q_2 P\cdots P Q_d e\rangle
+ &\le\sqrt{b_1b_d}\prod_{i=1}^{d-1}\|Q_i P Q_{i+1}\|\\
+ &\le\prod_{i=1}^d(b_i+\rho)
+ \le(2/3+\rho)^d .
+ \end{aligned}
+\]
+Hier ist \(Q_i^2=Q_i\), und die letzte Schranke verwendet arithmetisches und geometrisches Mittel. Wegen \(\rho=1/(32d)\) beträgt die Wahrscheinlichkeit, mindestens eine der \(k\) Mengen zu verfehlen, höchstens
+\[
+     K e^{3/64}(2/3)^d\le e^{3/64}/8<1/4 .
+\]
+\markpage{Jedem Faktor eine Schicht zuordnen}
+Für eine Menge der Dichte \(\alpha\ge1/3\) sei \(R\) der Anteil der Schichten, in denen der Gang sie besucht. Dann gilt \(\E R=\alpha\). Zwei Besuchsindikatoren im Abstand \(a\) zentrieren wir in ihren jeweiligen Schichten. Ihre Kovarianz ist ein Skalarprodukt über \(P^a\). Jeder zentrierte Vektor hat unter Gleichverteilung Norm höchstens \(1/2\). Somit
+\[
+ |\Cov|\le\rho^a/4,\qquad
+ \Var R\le\frac{1+\rho}{4d(1-\rho)}\le \frac1d .
+\]
+Ein Gang kann eine getroffene Menge dennoch selten besuchen. Wir kontrollieren den Verlust durch
+\[
+ Z=\left[\ln\frac{\alpha}{\max(R,1/d)}\right]_+
+ \le\frac{\ln d}{\alpha-1/d}(\alpha-R)_+
+ \le 6\ln d\,(\alpha-R)_+ .
+\]
+Die Sekante von \(-\ln x\) zwischen \(1/d\) und \(\alpha\) ergibt die erste Ungleichung, \(d\ge6\) die zweite. Also ist \(\E Z\le6\ln d/\sqrt d\). Sei \(\epsilon_d=24\ln d/\sqrt d\). Die Markow-Ungleichung und §28 liefern Gänge mit Gesamtwahrscheinlichkeit mindestens \(1/2\), die alle Mengen treffen und für die gilt
+\[
+ \prod_{i=1}^{k} R_i\ \ge\ G,\qquad
+ G=e^{-K\epsilon_d}\prod_{i=1}^{k}\alpha_i.
+\]
+Denn mit Wahrscheinlichkeit höchstens \(1/4\) übersteigt der Gesamtverlust \(K\epsilon_d\). Wir wählen je Faktor unabhängig eine gleichverteilte Schicht. Jeder gute Gang trifft alle ausgelassenen Mengen in ihrer zugewiesenen Schicht mit Wahrscheinlichkeit mindestens \(G\). Eine feste Zuordnung erhält somit mindestens \(G N\Delta/2\) markierte Gänge. Mehrere Faktoren dürfen dieselbe Schicht nutzen.
+\markpage{Monome isolieren}
+Jedes verschiedene Gangtupel bildet eine Hyperkante, die seine \(d\) Bits verbindet. Die Schichtpositionen unterscheiden wiederholte Besuche desselben Knotens. Wir brauchen ein induziertes Matching im gesamten einfachen Hypergraphen, einschließlich der Kanten von in §29 verworfenen Gängen.
+
+\thm{Lemma 10.}
+Unter den erhaltenen Gängen lassen sich mindestens \(M_0\) disjunkte Kanten auswählen, deren Vereinigung keine weitere Kante enthält, mit
+\[
+           M_0=\frac{Gn}{2d^3\Delta}.
+\]
+\lead{Beweis.}
+Wir wählen einen erhaltenen markierten Gang. Für jeden seiner Knoten betrachten wir sämtliche anliegenden Kanten im vollen Hypergraphen. Wir entfernen jeden Kandidaten, der einen Knoten einer betrachteten Kante berührt. Dabei entfallen höchstens
+\[
+       d\cdot\Delta\cdot d\cdot\Delta
+\]
+markierte Kandidaten einschließlich aller Kopien des gewählten Tupels. Hier verwenden wir zweimal die Inzidenzzahl aus §28. Wiederholung liefert mindestens \((G N\Delta/2)/(d^2\Delta^2)=M_0\) Kanten. Keine Kante kann zwei ausgewählte berühren. Eine in nur einer gewählten Kante enthaltene Kante ist diese selbst, da alle Größe \(d\) haben.\done
+
+\hdr{Die verbleibende Phase}
+Wir fixieren alle Bits außerhalb der gewählten Kanten. Jeder ursprüngliche Faktor lässt alle verbliebenen Bits seiner zugewiesenen Schicht aus. Jedes nicht gewählte Monom verschwindet oder verliert mindestens eine Schicht, da ein festes Bit das Monom beseitigt oder eine Variable entfernt. Sein Vorzeichen kann als weiterer Faktor mit fehlender Schicht gelten.
+
+Die Zahl dieser zusätzlichen Faktoren ist unbeschränkt. Die Grenze \(K\) diente der Schichtauswahl. Lemma 7 verlangt nur, dass jeder Faktor eine Schicht auslässt.
+\markpage{Der Korrelationsexponent für Gänge}
+Sei \(M'\ge M_0\) die Anzahl ausgewählter Kanten. Wir schreiben die übrigen Bits als \(X_{ij}\) mit Schicht \(i\) und Kante \(j\). Das verbleibende Vorzeichen ist das verallgemeinerte innere Produkt
+\[
+   (-1)^{\sum_{j=1}^{M'}\prod_{i=1}^{d}X_{ij}}.
+\]
+Wir verwenden Lemma 7 mit den Schichten als Gruppen. Modulo zwei zerfällt die Summe jedes Monoms über die Ecken als \(\prod_i(X_{ij}^0+X_{ij}^1)\). Unabhängigkeit zwischen den Kanten ergibt die bedingte Schranke
+\[
+ \left|\E f\prod_{\nu=1}^k g_\nu\right|^{2^d}
+ \le\prod_{j=1}^{M'}\left(1-2\prod_{i=1}^d
+              \Pr[X_{ij}^0\ne X_{ij}^1]\right)
+ \le (1-2\tau^d)^{M'},
+ \quad \tau=(1-u^2)/2 .
+\]
+Jede Differenzwahrscheinlichkeit liegt in \([\tau,1/2]\). Alle Faktoren rechts sind also nichtnegativ. Wurzelziehen und Rückmitteln liefern
+\[
+       \xi=e^{-\Lambda},\qquad
+       \Lambda=\frac{nG}{d^3\Delta}\,(\tau/2)^d .
+\]
+\lead{Zwei Wahlen von \(G\).}
+Für beliebige \(k\le K\) Faktoren genügt \(G=e^{-K\epsilon_d}3^{-K}\). Bei höchstens \(h\) ausgewogenen Termen und \(K=2h\) nutzen wir die komplementären ausgelassenen Mengen jedes Paares. Ihre Dichten sind \(b,1-b\) mit \(1/3\le b\le2/3\). Daher ist \(b(1-b)\ge2/9\), und es genügt
+\[
+                 G=e^{-2h\epsilon_d}(2/9)^h .
+\]
+Beide Schranken schließen das leere Produkt ein. Die zweite Wahl verbessert den Exponenten bei wachsendem \(h\).
+\markpage{Viele Anzahlen bei linearer Größe}
+\lead{Beweis von Satz B.}
+Sei \(h=\lfloor(\log m)/12\rfloor\), \(K=2h\). Mit den Parametern aus §26 wählen wir \(b=\lfloor\sqrt{m/(dD_0)}\rfloor\) und ignorieren unbenutzte Bits. Dann ist \(n=d b^2D_0\sim m\). Für die Uniformität brauchen wir keine reellen Logarithmen auszuwerten. Beispielsweise ist \(h\) maximal mit \(2^{12h}\le m\). Alle Größen lassen sich durch ganzzahlige Vergleiche wählen.
+
+Wegen \(d=O(\log\log m)\) und \(D_0=d^{O(1)}\) hat die Schaltung aus §27 Größe \(O(m)\) und Tiefe \(O(\log m)\). Für festes \(u<1\) gilt
+\[
+  \ln\Delta=O(d\ln d),\qquad
+  d^3\Delta(2/\tau)^d e^{2h\epsilon_d}=m^{o(1)} .
+\]
+Also liefert die ausgewogene Wahl aus §31
+\[
+  \Lambda\ge m^{1-\log(9/2)/12-o(1)} .
+\]
+Der Grenzexponent übersteigt \(4/5\), da \((9/2)^5<2^{12}\). Somit ist \(\ln B=O(m^{4/5}\log m)=o(\Lambda)\) für \(S\le\exp(m^{4/5})\), und \(B\xi=o(1)\).
+
+In Lemma 5 nehmen wir \(A=((\log m)/16)^2\) und wählen \(j\) maximal von der gewünschten Parität mit \(j\le(\log m)/13\). Dann
+\[
+   \eta\le2e^{-32/13+o(1)}<1/5,\quad
+   h-j+1\ge(\log m)/156 .
+\]
+Wie in §21 bleibt \(J\) von null getrennt. Die Massenschranke folgt aus \(\ln B_0=O((\log m)\ln(S+2))\). Das beweist die behauptete Länge mit etwas Spielraum.\done
+\markpage{Eine Familie für jede feste Zählbeschränkung}
+\lead{Beweis von Satz C.}
+Wir verwenden Blöcke mit Indizes \(h=1,\ldots,L\). Block \(h\) erhält \(\lfloor m/2^h\rfloor\) Bits. Wir setzen \(K=2h\) und wählen wie in §32 die größte passende Torusseite. Blöcke, die für einen Knoten mit seinen Kopien und Schichten zu klein sind, entfallen. Die Blockvorzeichen werden multipliziert.
+
+Nach §27 ist die Größe mit einer absoluten Konstanten linear, denn insgesamt werden höchstens \(m\) Bits zugewiesen. Wegen \(d=O(\log L)\) sind die Tiefen auch für die letzten Blöcke gleichmäßig \(O(\log m)\). Ein abschließender balancierter Paritätsbaum erhält diese Schranke. Schwelle, Länge, Fehler und Verzerrung gehen nicht in die Familie ein.
+
+\hdr{Wahl eines festen Blocks}
+Jetzt fixieren wir \(A,N_0,\varepsilon_0,u\) wie in §3. Wir wählen \(h=A+N_0\), sodass sowohl \(j=A\) als auch \(j=A+1\) die Schranke \(h-j+1\ge N_0\) ergibt. Für hinreichend große \(m\) ist der Block vorhanden und \(n\sim m/2^h\). Jeder Faktor in \(\Lambda/n\) aus §31 ist nun fest und positiv. Wie in §20 erhalten wir durch Bedingen auf die anderen Blöcke
+\[
+          \xi\le e^{-c_1m}\quad(c_1>0).
+\]
+Wir verwenden die ganzzahlige Variante aus §13. Für \(S\le e^{cm}\) beträgt ihr \(\ln B\) höchstens \(hcm+O_{A,h}(\ln m)\). Wir wählen \(0<c<c_1/(2h)\). Das leere Produkt liefert \(\Pr[T]\ge(1-\xi)/2\). Es folgt \(J\ge1/2-\varepsilon_0-o(1)>0\), wie behauptet.\done
+
+\note{Zum Beispiel wählen wir \(A=1\) und \(N_0=2\). Der Block \(h=3\) erlaubt die Testgrade \(j=1,2\). Selbst wenn die richtigen Annahmen beliebig viele Bäume haben dürfen, schließt die Grenze von einem Baum bei falschen Annahmen bereits eine hinreichend kleine exponentielle Größe aus. Die Konstante der Größenschranke kann stark von den festen Parametern abhängen.}
+\markpage{Wie klein kann der Grad sein?}
+Das Gangpolynom hat binären Grad \(d\le\log_{3/2}K+O(1)\). Wir vergleichen ihn mit dem Grad, der zum Ausschluss von Produkten aus \(K\) beliebigen Funktionen nötig ist, die je \(n/3\) Bits auslassen. Hier zählen wir einzelne Faktoren.
+
+\thm{Proposition 11.}
+Für \(d\ge2\) und \(n\ge2d^6\) ist das Vorzeichen jedes multilinearen binären Polynoms vom Grad höchstens \(d\) ein Produkt von \(O(d\ln(2d)(3/2)^d)\) Vorzeichen, die je höchstens \(2n/3\) Bits lesen.
+
+\lead{Beweis.}
+Wir verteilen die Variablen möglichst gleichmäßig auf \(B=d^3\) Behälter. Eine Auswahl von \(b=\lfloor2B/3\rfloor-1\) Behältern umfasst höchstens \(b(n/B+1)\le2n/3\) Variablen. Eine gleichverteilte Zufallsauswahl überdeckt eine feste Menge von \(d\) Behältern mit Wahrscheinlichkeit
+\[
+  p=\binom bd\big/\binom Bd
+    =\prod_{i=0}^{d-1}\frac{b-i}{B-i}
+    =(2/3)^d \exp(O(1/d)).
+\]
+Denn die logarithmische Korrektur ist \(O(\sum_{i<d}(i+1)/B)\). Nach \(\lceil(1+\ln\binom Bd)/p\rceil\) unabhängigen Auswahlen liegt die erwartete Zahl unbedeckter Mengen unter eins. Eine Familie überdeckt also jede Menge der Größe höchstens \(d\). Wir ordnen jedes Monom einer überdeckenden Auswahl zu und summieren darin modulo zwei. Der Übergang zu Vorzeichen beweist die Schranke.\done
+
+Um jedes solche Produkt auszuschließen, braucht man in diesem Bereich also \(d\ge\log_{3/2}K-O(\log\log K)\). Der Vergleich betrifft nur die aktiven Bits und diesen Produkttest. Er gibt keinen Mindestgrad für eine DNNF-Schranke an.
+\markpage{Adaptive Fragen und ihre Grenzen}
+\lead{Adaptive Fragen.}
+Für einen Block wie in §20 oder §31 erlauben wir einem Entscheidungsbaum jede boolesche Frage, die mindestens \(n/3\) seiner aktiven Bits auslässt. Die ausgelassene Menge steht am jeweiligen Knoten fest, darf aber von früheren Antworten abhängen. Die Berechnung einer einzelnen Frage ist unbeschränkt. Sei \(D\) das Vorzeichen am Blatt. Bei Tiefe höchstens \(K\) gilt
+\[
+        |\E fD|\le2^K\xi,\qquad
+        \Pr[f=D]\le(1+2^K\xi)/2 .
+\]
+Jeder Blattindikator ist ein Produkt aus höchstens \(K\) beschränkten Funktionen. Wir summieren über die höchstens \(2^K\) Blätter. Für Gänge verwenden wir \(G\) für beliebige Faktoren. Unabhängige Zufälligkeit ist durch Bedingen auf die Münzwürfe erlaubt. Bei der Körperfamilie liefert \(\ell=\lfloor L/7\rfloor\) Tiefe \(\Omega(\log^2m)\) mit Korrelation höchstens \(\exp(-\Omega(m^{3/14}))\).
+
+\hdr{Warum die Faktorzahl beschränkt sein muss}
+Bei \(s\) Summanden mit je bis zu \(r\) beschränkten lokalen Faktoren kann ein Polynom vom Grad \(j\) in der Summe je Produkt \(rj\) Faktoren benötigen. Die Korrelationsschranke greift unmittelbar nur bei \(rj\le K\). Allein die Summanden zu zählen ergäbe eine falsche Aussage.
+
+Beispielsweise zerlegen wir die Gangmonome in Pakete mit jeweils höchstens \(2n/3\) Variablen. Für \(d\le2n/3\) genügen schon Einzelpakete. Das Gangvorzeichen ist ein einziges Produkt der Paketvorzeichen. Seine Korrelation mit sich selbst ist eins.
+\markpage{Ein gemeinsames Ziel mit flachem Spektrum}
+Die beiden Methoden lassen sich verbinden. Wir nehmen \(m\) für die volle Eingabelänge und setzen wie bisher \(L=\lfloor\log m\rfloor\).
+
+\thm{Satz D.}
+Es gibt eine gemeinsame logarithmisch platzuniforme Familie mit höchstens zwei Eingängen je Gatter, Größe \(O(m)\) und Tiefe \(O(\log m)\). Gesonderte Schaltungen zeigen die Zugehörigkeit zu \(\TC\). Bei geraden Längen ist das Vorzeichen eine Bent-Funktion, also haben alle normierten Walsh-Koeffizienten Betrag \(2^{-m/2}\). Für DNNFs wie in §1 gilt mit jeder Anfangsmarke Folgendes.
+
+\lead{Feste Potenzen.}
+Für jedes feste \(0<\beta<1\) gilt bei \(S\le\exp(m^\beta)\) und \(\varepsilon\le1/3\)
+\[
+ A=c_\beta\log^4m,\quad N\ge c_\beta\log^2m,\quad
+ \delta\ge\exp(-C_\beta\log^2m\ln(S+2)).
+\]
+\lead{Alle subexponentiellen Größen.}
+Für jede Folge \(S=S(m)\) mit \(\ln S=o(m)\) gelten die Schranken ab einer Länge, die von der Folge und \(u\) abhängen darf. Bei \(\varepsilon\le1/3\) setze \(t_*=\log(m/\ln(m+S+2))\). Dann gilt \(t_*\to\infty\) und
+\[
+ A=c t_*^2,\quad N\ge c t_*,\quad
+ \delta\ge\exp(-C t_*\ln(S+2)).
+\]
+Die Konstanten sind positiv. In beiden Aussagen kommt jeder geforderte Typ je Intervall bei \(\exp(\Omega_u(m))\) Eingaben vor.
+
+\lead{Exponentieller Bereich.}
+Satz C gilt für dieselbe Familie. Insbesondere ist die Größe ohne falsche Annahmen bei Fehler höchstens \(1/3\) mindestens \(\exp(\Omega_u(m))\). Dies gilt auch für die projizierten Anzahlen aus §7. Satz E (§47) behandelt schwindenden Vorsprung.
+\markpage{Nur der kleine Zähler braucht Interpolation}
+\thm{Lemma 12.}
+Das Körperziel aus §20 hat logarithmisch platzuniforme Schaltungen mit höchstens zwei Eingängen je Gatter, Größe \(mL^{O(1)}\) und Tiefe \(O(L)\).
+
+\lead{Beweis.}
+Dies verschärft §25. Wir arbeiten in einem Block aus §16. Sei \(M=2^a\), \(E=\F_M\). Der Index \(i\) bezeichnet die \(q^2\) Paare in jeder Gruppe \(\alpha\in E\). Mit \(e_d\) für das elementarsymmetrische Polynom vom Grad \(d\) suchen wir vor der Reduktion in \(Y\)
+\[
+ \begin{aligned}
+ P(Y)&=[Z^d]\prod_{\alpha,i}(Y+\alpha+x_{\alpha i}c_iZ)
+      =R^{q^2-d}H(Y),\\
+ R&=\prod_{\alpha\in E}(Y+\alpha)=Y^M+Y,\\
+ H(Y)&=R^d e_d\left(\frac{x_{\alpha i}c_i}{Y+\alpha}:\alpha,i\right).
+ \end{aligned}
+\]
+Jeder Nenner teilt \(R^d\), selbst bei mehrfacher Wahl von \(\alpha\). Also gilt \(\deg H\le d(M-1)<dM\). Bei großem \(m\) sind \(d<M\) und \(d\le q^2\) im gesamten Bereich erfüllt.
+
+\lead{Auswertungsmenge.}
+Da \(a\) ungerade ist, gilt \(3\nmid M-1\). Wir erhalten die quadratische Erweiterung \(J_1\) von \(E\), indem wir eine Nullstelle \(\theta\) von \(X^2+X+1\) hinzufügen. Dann gilt \(\theta^M=\theta+1\). Wir nehmen die ersten \(d\) von null verschiedenen \(b\in E\) in Bitreihenfolge und werten aus bei
+\[
+     p=b\theta+z,\qquad z\in E,\qquad R(p)=b .
+\]
+Diese \(dM\) Punkte sind verschieden und meiden alle Pole. Wir berechnen \(e_d\) an sämtlichen Punkten zugleich. Abschnitt 41 gewinnt das gesuchte Bit zurück.
+\markpage{Anheben der Gewichte}
+Bei \(p=b\theta+z\) sei \(k_b(h)=1/(b\theta+h)\). Die Gewichte sind \(x_{\alpha i}c_i k_b(z+\alpha)\). Wir brauchen ihre elementarsymmetrische Funktion in Charakteristik zwei. Zu frühes Reduzieren der Potenzsummen modulo zwei kostet Information. Die leere Liste und die Liste \(1,1\) stimmen in allen positiven Potenzsummen überein, unterscheiden sich aber in \(e_2\).
+
+\lead{Kronecker-Substitution [22,23].}
+Aus den binären Koordinaten von \(v\in J_1\) bilden wir ein ganzzahliges Polynom \(v(V,U)\) mit Koeffizienten null oder eins bei \(V^iU^j\), \(0\le i<a,\ 0\le j<2\). Dabei steht \(V\) für den Basiserzeuger von \(E\) und \(U\) für \(\theta\). Wir setzen
+\[
+ \begin{gathered}
+ D=d!,\quad G=D^d,\quad B=32(L+1)^4,\quad T=2d(a-1)+1,\\
+ \lambda_0(v)=v(2^B,2^{BT}),\qquad
+ w_{\alpha i}=x_{\alpha i}\lambda_0(c_i)\lambda_0(k_b(z+\alpha)).
+ \end{gathered}
+\]
+Dies sind gewöhnliche ganzzahlige Produkte. Vor dem Einsetzen hat das Polynom \(G e_d\) der angehobenen Gewichte Grad \(<T\) in \(V\) und \(\le d\) in \(U\), da \(c_i\in E\). Seine Koeffizienten sind nichtnegativ und höchstens
+\[
+        G n^d(2a)^{2d}<2^B
+\]
+wegen \(a,d\le L\), \(n\le m\) und \(\log G\le d^2\log d\). Es gibt keinen Übertrag zwischen diesen Ziffern. Für \(\nu=v_2(G)\) liefert Bit \(B(jT+i)+\nu\) von \(G e_d(w)\), ab null gezählt, die ursprüngliche Koeffizientenparität vor der Skalierung, da \(G/2^\nu\) ungerade ist. Reduktion dieser Bits in den beiden Basen ergibt \(e_d\) in \(J_1\).
+\markpage{Beseitigung der Nenner}
+Für \(1\le s\le d\) sei \(\sigma_s(z)=\sum_{\alpha,i} w_{\alpha i}^{s}\) bei festem \(b\). Wir nehmen den formalen Logarithmus von \(\prod_{\alpha,i}(1+w_{\alpha i}X)\) über den rationalen Zahlen. Bis zum Grad \(d\) lautet er
+\[
+  \sum_{s=1}^d (-1)^{s+1}\sigma_s(z)X^s/s .
+\]
+Wir exponentieren und multiplizieren jede der \(d\) Reihen mit \(D\). Es ergibt sich der ganzzahlige Ausdruck
+\[
+ G e_d(w)=[X^d]\prod_{s=1}^d
+  \sum_{j=0}^{\lfloor d/s\rfloor}
+   \frac{D}{s^j j!}\big((-1)^{s+1}\sigma_s(z)\big)^j X^{sj}.
+\]
+Denn \(s^j j!\) ist das Produkt der verschiedenen Faktoren \(s,2s,\ldots,js\) von \(d!\), da \(sj\le d\). Ein Produktbaum über die übrigen Faktoren liefert die Konstante.
+
+\lead{Lokaler Aufwand.}
+Wir rechnen modulo \(2^W\), wobei \(W=2^{16}(L+1)^{12}\) hier eine Wortlänge bezeichnet. Die größte in §38 gelesene Bitposition liegt unter \(B(d+1)T<W\). Also gilt die ganzzahlige Formel einschließlich ihrer negativen Terme modulo dieser Zweierpotenz. Eine Division in diesem Ring ist entbehrlich.
+
+Nach Erhalt der Summen verwenden wir Schulmultiplikation, parallele Präfixaddition und balancierte Produktbäume für ganze Zahlen und abgeschnittene Polynome. Je Punkt genügen \(L^{O(1)}\) Gatter bei Tiefe \((\log L)^{O(1)}=o(L)\). Auch die \(O(\log L)\) Stufen von Polynomprodukten passen in diese Schranke.
+\markpage{Alle Potenzsummen parallel}
+Die getrennten Anhebungen in §38 ergeben eine XOR-Faltung. Für feste \(s,b\) berechnen wir
+\[
+ \begin{aligned}
+ U_s(\alpha)&=\sum_i x_{\alpha i}\lambda_0(c_i)^s,\qquad
+ V_{b,s}(h)=\lambda_0(k_b(h))^s,\\
+ \sigma_s(z)&=\sum_{\alpha\in E}U_s(\alpha)V_{b,s}(z+\alpha).
+ \end{aligned}
+\]
+Potenzieren der gepackten Basen erfolgt durch lokale Produktbäume wie in §39. Sei \(H_0\) die Walsh-Matrix mit Einträgen \((-1)^{\langle i,j\rangle_2}\) auf \(a\)-Bit-Vektoren. Orthogonalität ergibt
+\[
+  H_0((H_0 U_s)\odot(H_0 V_{b,s}))=M\sigma_s
+\]
+mit koordinatenweisem Produkt. Diese ganzzahlige Identität gilt auch modulo \(2^W\). Das Ergebnis ist je Koordinate die tatsächliche nichtnegative ganze Zahl, denn \(\lambda_0(v)<2^{B(T+a)}\) und
+\[
+   M\sigma_s(z)\le M n\,2^{2dB(T+a)}<2^W .
+\]
+Eine Verschiebung um \(a\) Bits liefert also die Summe.
+
+\lead{Tiefe.}
+Zwei Wörter mit der passenden Summe stellen einen Rest dar. Drei Wörter lassen sich in konstanter Tiefe auf zwei reduzieren. Nimm das bitweise XOR und die um eins nach links verschobene bitweise Mehrheit ohne Überlauf. So addiert man zwei Paare in konstanter Tiefe. Zum Subtrahieren komplementiert man beide abzuziehenden Wörter und addiert zwei.
+
+Die Summe über \(i\) braucht \(O(\log q)\) solche Stufen. Jede Walsh-Transformation hat \(a\) Stufen paarweiser Summen und Differenzen, eine pro Koordinate. Erst vor dem koordinatenweisen Produkt und vor dem letzten Verschieben wird durch gewöhnliche Addition normalisiert. Insgesamt haben \(O(d^2)\) parallele Transformationen und die lokalen Arbeiten Größe \(nL^{O(1)}\) und Tiefe \(O(L)\).
+\markpage{Rückgewinnung eines einzigen Bits}
+Für \(p=b\theta+z\) aus §37 lautet das Lagrange-Polynom
+\[
+ L_p(Y)=
+ \left(1+\sum_{i=0}^{M-1}Y^i p^{M-1-i}\right)
+ \prod_{b'\ne b}\frac{R(Y)+b'}{b+b'} .
+\]
+Der erste Faktor ist \((R(Y)+b)/(Y+p)\). Er ist eins bei \(p\) wegen \(R'=1\) und null an allen übrigen Punkten derselben Nebenklasse. Das Produkt beseitigt die anderen Nebenklassen. Wegen \(\deg L_p<dM\) ergibt Interpolation
+\[
+ P(Y)=\sum_p e_d\left(\frac{x_{\alpha i}c_i}{p+\alpha}:\alpha,i\right)
+                 b^d L_p(Y)R(Y)^{q^2-d}.
+\]
+Dieses Polynom liegt nach §37 in \(E[Y]\). Nach Reduktion in \(Y\) ist das gesuchte Bit eine binär lineare Funktion der Koordinaten der \(dM\) Körperausgaben. Es genügt ein balancierter Paritätsbaum.
+
+\lead{Erzeugung jedes Gewichts.}
+Wir nehmen einen Basisvektor an einem Punkt. Der erste Faktor zerfällt in \(M+1\) Terme, die übrigen Zähler in höchstens \(3^{d-1}\) Möglichkeiten. Die letzte Potenz von \(R\) zerlegen wir nach den gesetzten Bits von \(q^2-d\). Durch Frobenius hat jeder Faktor zwei Terme, insgesamt also höchstens \(q^2\) Möglichkeiten.
+
+Die Aufzählung ist polynomial in \(m\). Wir führen ein Körperelement von \(J_1\) und eine Potenz von \(Y\) mit, die wie in §23 reduziert wird. Wir summieren die gewünschte binäre Koordinate. Alle Zähler und Körperelemente benötigen \(O(L)\) Platz. Gleiches gilt für die Indizes in §§38--40, einzelne Bits der Anhebungen, ausgelassene Fakultätsfaktoren und \(\nu\). Lange Konstanten bildet die Schaltung. Parität über alle Blöcke beweist Lemma 12.\done
+\markpage{Verbindung beider Ziele}
+\lead{Beweis von Satz D.}
+Sei \(m=2k\) oder \(2k+1\). Auf \(x,y\) der Länge \(k\) nehmen wir das Vorzeichen
+\[
+  f(x,y)=(-1)^{g(x)+x\cdot y}.
+\]
+Auf diesen \(2k\) Bits ist dies die Konstruktion von Maiorana und McFarland [24, (6.9)]. Der normierte Walsh-Koeffizient bei \((u',v')\) ist \(2^{-k}(-1)^{g(v')+u'\cdot v'}\), indem wir zuerst über \(y\) summieren. Außerdem ist die Exponentendifferenz bei Verschiebung um \((h,j)\)
+\[
+    g(x+h)+g(x)+h\cdot y+j\cdot x+h\cdot j .
+\]
+Sie ist bei jeder nichttrivialen Verschiebung dieser \(2k\) Bits ausgewogen. Wir mitteln für \(h\ne0\) über \(y\), sonst über \(x\). Bei ungerader Länge multiplizieren wir mit dem Vorzeichen des Zusatzbits. Dessen Wechsel kehrt alle Werte um. Je nach letztem Frequenzbit null oder eins haben die Koeffizienten Betrag null oder \(2^{-k}\).
+
+\lead{Wahl von \(g\).}
+Wir wählen eine ganze Zahl \(c_0\ge1\) größer als den festen Größenexponenten von \(L\) in Lemma 12. Auf den ersten \(m_0=\lfloor m/L^{c_0}\rfloor\) Bits von \(x\) verwenden wir den Körperexponenten aus §20 zur Länge \(m_0\). Wir addieren modulo zwei den Exponenten aus §33 auf den übrigen \(w=k-m_0\sim m/2\) Bits. Bei ungültigen kleinen Längen sei \(g=0\). Das ergibt lineare Größe und logarithmische Tiefe.
+
+Für \(\TC\) nutzen wir §23. Jeder Gangblock hat \(N\Delta\le m^{1+o(1)}\) markierte Gänge wegen \(d=O(\log L)\). Wir zählen sie in logarithmischem Platz auf und behalten ein Tupel durch einen zweiten Zähler nur bei seiner ersten Markierungsfolge. Zwei Folgen lassen sich Knoten für Knoten vergleichen. UND je Tupel und Parität durch Mehrheit genügen.
+\markpage{Die Wirkung der zusätzlichen Bits}
+Wir wählen einen aktiven Block in einem der beiden Teile von \(x\). Für die Korrelation halten wir alle übrigen freien Bits fest, darunter \(y\). Auf den aktiven Bits unterscheidet sich der neue Exponent vom ursprünglichen nur durch eine affine Funktion. Eine gemischte Differenz in \(d\ge2\) Gruppen beseitigt sie. Das gilt für §19 wie für §31 nach den weiteren Einschränkungen aus §30. Nach Mitteln gelten dieselben Produktschranken.
+
+Insbesondere verwenden wir nur den Fehler unter dem vollen Maß. Wir setzen nie einen kleinen Fehler nach Einschränkung voraus. Die Zerlegung in §7 und die Kosten \(H=s(m+1)\) verwenden die volle freie Länge.
+
+\lead{Feste Potenzen.}
+Für \(0<\beta<1\) sei \(\gamma=(1+\beta)/2\). Wir verwenden §21 zur Länge \(m_0\) mit Größenschranke \(S'=\exp(m_0^\gamma)\). Dann gilt schließlich \(S'\ge\exp(m^\beta)\) und der gewählte Index ist asymptotisch \((1-\gamma)(\log m)/6\). Der Korrelationsexponent dominiert weiterhin \(\ln B\), denn
+\[
+  \ln(m+S+2)=O(\ln(m_0+S'+2)).
+\]
+In \(B_0\) bleibt das ursprüngliche \(S\) stehen. Lemma 5 ergibt damit die ersten Massen- und Intervallschranken aus §36.
+
+\lead{Feste Anzahlen.}
+Für die letzte Aussage aus §36 dient der feste Block aus §33 zur Länge \(w\). Wegen \(w\sim m/2\) ist die Korrelation weiterhin höchstens \(\exp(-c_1m)\) für ein \(c_1>0\). Der Rest von §33 gilt wie zuvor. Ein einziges erzwungenes Intervall mit falscher Anfangsmarke beweist den Spezialfall ohne falsche Annahmen.
+\markpage{Der gesamte subexponentielle Bereich}
+Bei \(\ln S=o(m)\) gilt \(t_*\to\infty\). Wir verwenden \(h=\lfloor t_*/4\rfloor\) im Gangteil der Länge \(w\). Dieser Block aus §33 kommt vor, denn \(2^h\le m^{1/4}\) und \(dD_0=(\log(2+h))^{O(1)}\). Abrunden der Torusseite ergibt
+\[
+   n\sim w\,2^{-h},\qquad \ln(d^3\Delta(2/\tau)^d)=O_u(d\ln d)=o(h).
+\]
+Wegen \(\epsilon_d=o(1)\) liefert die Paarschranke aus §31 für ein absolutes \(c'>0\)
+\[
+ \Lambda\ge c'm\,2^{-h}(2/9)^h e^{-o(h)}
+       =c'm\,2^{-h\log 9-o(h)} .
+\]
+Im Test aus Lemma 5 gilt
+\[
+ \ln B=O(h\ln(m+S+2))=O(hm\,2^{-t_*})=o(\Lambda),
+\]
+da \(\log 9<4\). Wir setzen \(A=h^2/16\) und wählen \(j\) maximal von der gewünschten Parität mit \(j\le h/2\). Dann gilt
+\[
+       \eta\le2e^{-4+o(1)}<1/5,\qquad h-j+1\ge h/2 .
+\]
+Das leere Produkt und \(\varepsilon\le1/3\) halten \(J\) wieder von null getrennt. Die Schranke für \(B_0\) gibt \(-\ln\delta=O(h\ln(S+2))=o(m)\) wegen \(t_*2^{-t_*}\to0\). Wir wenden die Atomschranke aus §2 auf beide Fälle aus §36 an. Damit ist Satz D bewiesen.\done
+
+\note{Das flache Spektrum allein ergäbe diese Schranken nicht. Bei \(g=0\) kann man jedes Bitpaar unabhängig bearbeiten. Eine deterministische DNNF verknüpft die zwei möglichen Paritäten eines Präfixes mit dem nächsten Paar in konstantem Aufwand je Paar.}
+\markpage{Wenn der Vorsprung gegen null geht}
+Bei demselben Ziel kommt man dem Fehler \(1/2\) viel näher. Entscheidend ist, dass Baumzahlen ganzzahlig sind. Die Gradskala für ODER bei kleinem Fehler ist klassisch [25,26]. Wir passen die verschobenen Tschebyscheff-Faktoren von Sherstov [27, Lemma 4.4 und Satz 4.5] an. Wir brauchen zusätzlich ein festes Vorzeichen oberhalb des ganzen Approximationsintervalls und eine Kontrolle der Kosten aus §12.
+
+\thm{Lemma 13.}
+Es gelten die Korrelationsannahme und die Zerlegung aus §10 bei ganzen Werten und \(h\ge40\). Für \(0<\gamma\le1/2\) gelte
+\[
+  \varepsilon\le1/2-\gamma,\qquad B\xi\le\gamma/8 .
+\]
+Dann gibt es zu jeder Anfangsmarke mindestens \(h/2\) wechselnde Intervalle mit
+\[
+ \begin{gathered}
+ A\ge c\big(h+h^2/\ln(2/\gamma)\big),\\
+ \delta\ge\frac{\gamma}{4(h+1)(B_0+1)},\qquad
+ \rho\ge\frac{\gamma}{8B_0}
+ \end{gathered}
+\]
+für ein absolutes \(c>0\).
+
+\lead{Beweis.}
+Es genügen beide Gradparitäten mit \(j\le h/2\), die Vorzeichenbedingung aus §10 und ein Fehler \(\eta\le\gamma/4\) an den unteren ganzen Stellen bei denselben Kosten. Denn mit dem leeren Produkt und §12 gilt
+\[
+ J\ge\gamma-\eta-\xi/2-B\xi\ge\gamma/2 .
+\]
+Sei \(r=\lceil\ln(4/\gamma)/2\rceil\). Für \(r>h/20\) nehme man \(A=\lfloor h/2\rfloor-1\) und §13 mit \(j=A\) oder \(A+1\). Hier gilt \(\ln(2/\gamma)=\Omega(h)\). Bei \(j=A+1\) zählen oberhalb von \(A\) nur erreichbare \(W\ge A+1\). Null ist als Wert erlaubt. Für \(X=H\) oder \(s\) betragen die Kosten höchstens
+\[
+ \prod_{i=1}^{j}\left(1+\frac{(A+2)X}{i}\right)
+ \le\frac{[j(1+3X)]^j}{j!}\le(7+16X)^j .
+\]
+\markpage{Nullstellen bei kleinen Anzahlen}
+Sei \(r\le h/20\). Wir wählen \(A=h^2/(144r)\ge2r\) und \(W=2A C_{2A}\). Für \(1\le i\le r\) setzen wir
+\[
+ \begin{aligned}
+ k_i&=\left\lceil2\sqrt{A/i}\right\rceil,\quad
+ t_i=\sin^2\frac{\pi}{4k_i},\quad a_i=\frac{i-At_i}{1-t_i},\\
+ Y_i(w)&=\frac{A+a_i-2w}{A-a_i},\qquad
+ R_i(w)=\frac{T_{k_i}(Y_i(w))}{T_{k_i}(Y_i(0))}.
+ \end{aligned}
+\]
+Wegen \(t_i\le\pi^2 i/(64A)<i/(4A)\) gilt \(3i/4\le a_i\le i\le A/2\). Die Formel fixiert den rechten Endwert \(Y_i(A)=-1\) und schickt \(i\) auf \(\cos(\pi/(2k_i))\). Daher ist \(R_i(i)=0\), \(R_i(0)=1\) und das Vorzeichen oberhalb von \(A\) gleich \((-1)^{k_i}\). Auf \([r,A]\) gilt
+\[
+ |R_i(w)|\le\frac{1}{\cosh(2k_i\arctanh\sqrt{a_i/A})}
+       \le 2e^{-2\sqrt3}< e^{-2}.
+\]
+\lead{Das Produkt.}
+Die Faktoren sind Residualpolynome [29, (1)]. In der ODER-Konstruktion von [28, §4.2.1] kann \(1-R_i^2\) als \(p_i\) dienen. Wir nehmen direkt \(\prod_i R_i\). Der Fehler an den ganzen Stellen von eins bis \(A\) ist höchstens \(e^{-2r}\le\gamma/4\). Der Grad ist höchstens
+\[
+  2\sqrt A\sum_{i=1}^{r} i^{-1/2}+r\le4\sqrt{Ar}+r\le5\sqrt{Ar}=5h/12.
+\]
+Für die andere Parität multiplizieren wir mit \(1-w/A\). Der Grad bleibt höchstens \(h/2\). Wegen \(a_i\le A/2\) kostet \(Y_i(W)\) höchstens \(3+8H\) und der Zusatzfaktor höchstens \(1+2H\). Wie in §12 ergeben sich Kosten von höchstens \((7+16H)^j\) und die punktweise Variante mit \(s\). Hier gilt \(W=z\) bis \(A\) und \(W>A\) darüber. Das beweist Lemma 13.\done
+\markpage{Größe und Fehler gemeinsam}
+\thm{Satz E.}
+Für die Familie aus Satz D darf \(0<\gamma\le1/2\) von der Länge abhängen und es gelte \(\varepsilon\le1/2-\gamma\). Setze
+\[
+ V=\ln(m+S+2)+\ln(1/\gamma),\qquad t=\log(m/V).
+\]
+Für \(V=o(m)\) sei \(H_1=t\). Gelten bei festem \(0<\beta<1\) sowohl \(S\le\exp(m^\beta)\) als auch \(\gamma\ge\exp(-m^\beta)\), kann man stattdessen \(H_1=\log^2m\) wählen. Dann gibt es für jede Anfangsmarke wechselnde Intervalle mit
+\[
+ \begin{aligned}
+ N&\ge cH_1,\qquad A\ge c\left(H_1+\frac{H_1^2}{\ln(2/\gamma)}\right),\\
+ \delta&\ge \gamma\exp(-C H_1\ln(S+2)).
+ \end{aligned}
+\]
+Im zweiten Fall dürfen die positiven Konstanten von \(\beta\) abhängen. Jeder geforderte Typ kommt in seinem Intervall auf exponentiell vielen Eingaben vor. Die Projektionsregel aus §7 gilt.
+
+\lead{Beweis.}
+Im ersten Fall wählen wir \(h=\lfloor t/4\rfloor\) wie in §44. Dort folgt \(hV=o(\Lambda)\), da \(V=m2^{-t}\) und \(\log 9<4\). Somit gilt \(\ln B+\ln(8/\gamma)=o(-\ln\xi)\). Im zweiten Fall wiederholen wir §43 mit Hilfsexponent \((1+\beta)/2\). Dieselbe Abschätzung folgt wegen \(V=O(m^\beta)=o(m_0^{(1+\beta)/2})\). Beide Male ist \(h=\Theta(H_1)\). Wir wenden Lemma 13 an. Der logarithmische Massenverlust ist beide Male \(o(m)\). Nun genügt §2.\done
+
+\note{Bei \(S\le\exp(m^\beta)\) ergibt ein fester Vorsprung die vierte Logarithmuspotenz in der Schwelle. Beim Vorsprung \(1/m\) bleibt die dritte Potenz. Selbst bei \(\exp(-m^\beta)\) bleibt die zweite.}
+\markpage{Endliche Proben und ein Zählfehler}
+Das Archiv \texttt{ProofTrees\_checks.zip} enthält Python-Skripte, Referenzausgaben und Prüfsummen. Zum Ausführen alle Dateien in ein Verzeichnis entpacken und Zusicherungen aktiviert lassen. Die Prüfungen verwenden nur die Standardbibliothek.
+\begin{center}\ttfamily python -B Verify.py\end{center}
+\lead{Gänge.}
+Wir nehmen die ursprünglichen acht Schritte auf einem Torus der Seite zwei, einen Schritt je Übergang und eine Kopie pro Knoten. Die direkte Parität verschiedener Tupel und die Schichtrekursion stimmten bei jeder Eingabe überein. Die letzte Spalte zählt die falschen Ausgaben, wenn jede Markierungsfolge einzeln beiträgt.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+Schichten&Markierungen&Tupel&Eingaben&Falsch\\\midrule
+3&256&36&4\,096&1\,400\\
+4&2\,048&108&65\,536&18\,168\\\bottomrule
+\end{tabular}
+\end{center}
+In diesen Fällen ergibt die falsche Regel für das binäre Polynom überall null. Bei drei Schichten prüften wir auch alle \(122\,760\) ungeordneten Paare mit Wiederholung von Auslassungsmengen mit je vier der zwölf Positionen. Die besten gemeinsamen Schichtwahlen erhalten jeweils mindestens \(16\) der \(256\) markierten Gänge.
+
+\lead{Zählung.}
+Die Schaltung in \texttt{Certificates.py} hat sechs aktive Bits und ein Zeugenbit. Über die \(128\) vollen Eingaben ergeben sich \(1\,336\) Beweisbäume, sechs Stoppprodukte und vierzehn verschiedene Anzahlen. Das Skript prüft Rang eins für jede nicht verschwindende Stopptabelle vor und nach Projektion. Ein eigener konstanter Faktor mit \(65\,537\) Binärstellen erhält den Träger.
+\markpage{Prüfungen der Algebra und der Vorzeichen}
+\lead{Körperarithmetik.}
+In \texttt{Rational.py} verwenden wir \(|E|=32\), \(t=2\), \(q=16\) als verkleinertes Beispiel für Lemma 8. Unter den \(1\,023\) nichttrivialen binären Charakteren betrug der größte absolute Mittelwert \(1\,440/8\,192\), unterhalb von \(9/32\). Bei \(t=6\) berechnet das Skript die Produkte linearer Faktoren und die mit Kehrwerten normierten Produkte getrennt. Nach Rückmultiplikation mit dem Nenner vergleicht es alle Koeffizienten bis Grad \(d\).
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+Bits&\(q\)&\(d\)&Proben&Abweichungen\\\midrule
+512&4&6&6&0\\
+2\,048&8&9&6&0\\\bottomrule
+\end{tabular}
+\end{center}
+\texttt{Additive.py} vergleicht die Polynomauswertung mit direktem Einsetzen, gewinnt die Koeffizienten zurück und prüft die binäre Faltung gegen Schulmultiplikation. Jeder Vergleich umfasst \(2\,047\) Einträge über elf Gittergrößen bis \(1\,024\).
+
+\lead{Wahl der Nullstellen.}
+Bei sechs Werten prüften wir \(8\,192\) Markenfolgen mit festgelegtem Anfangsvorzeichen einschließlich Doppelmarken und fehlender Werte. Ohne Massenschwelle erreichte die gierige Teilfolge stets das Optimum aus vollständiger Rekursion. Eine zweite Prüfung umfasste \(25\,000\) gewichtete Listen für die Massenauswahl ohne übersprungene Streifen. Der Momententest prüfte \(2\,144\) Identitäten aus Beispiel 6.
+
+\texttt{Separation.py} prüfte zusätzlich \(7\,776\) Fälle mit übersprungenen Streifen. Bei Knotenkopien verglich es die Rekursion mit sämtlichen verschiedenen Tripeln, bis zu \(191\,102\,976\) Tripeln für \(48\) Eingaben parallel.
+
+\note{Diese kleinen Fälle prüfen bestimmte Identitäten und Umsetzungen. Sie belegen keine asymptotischen Aussagen. Das ergänzende Körperbeispiel verwendet andere Spalten als §16.}
+\markpage{Prüfungen der geringeren Tiefe}
+\lead{Arithmetik.}
+Das Skript \texttt{Powers.py} prüft beide Vorzeichen der Zweizeilenrechnung für alle Wortlängen von eins bis vier an \(69\,904\) Schmetterlingen. Für verkleinerte Fälle aus §§37--41 nutzt es die kleinste aus der Koeffizientenschranke folgende Ziffernbreite und eine für die jeweilige Faltung ausreichende Wortbreite. Es vergleicht alle Potenzsummen mit direkter Summation.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}\toprule
+\(a\)&\(q\)&\(d\)&\(t\)&Eingaben&Summen&Punkte\\\midrule
+3&2&1&2&6&48&48\\
+3&2&2&2&262&8\,384&4\,192\\
+3&2&3&2&6&432&144\\
+3&2&4&2&6&768&192\\
+5&4&3&6&5&1\,440&480\\
+5&4&6&6&1&1\,152&192\\\bottomrule
+\end{tabular}
+\end{center}
+Jeder der \(5\,248\) Punktvergleiche prüfte auch die skalierte ganzzahlige Identität an direkten elementarsymmetrischen Produkten sowie die ausgelesene Parität an der Rechnung in \(J_1\). Nach Interpolation stimmten alle \(596\) Restkoordinaten mit dem ursprünglichen Produkt der Linearfaktoren überein. Die zweite Zeile enthält alle Belegungen von acht ausgewählten Bits bei sonst null gesetzten Bits. Gezählt werden Tests, Wiederholungen sind möglich.
+
+\lead{Spektrum.}
+Für alle \(256\) Funktionen auf drei Bits prüfte \texttt{Affine.py} die \(16\,384\) Walsh-Koeffizienten nach Erweiterung auf sechs Bits und alle \(16\,128\) nichttrivialen Verschiebungstests. Weitere \(589\,824\) Vergleiche prüften die Invarianz gemischter Differenzen unter affinen Störungen auf drei Bits. Alle stimmten überein.
+
+\lead{Verschobene Nullstellen.}
+Für \(h=40,61,96,127,160\) prüfte \texttt{Margin.py} mit Rundung nach außen \(76\) Nullstelleneinschließungen, \(2\,420\) ganzzahlige Gitterauswertungen und \(228\) äußere Vorzeichen. Es grenzt \(\cos(\pi/(2k))\) durch Halbierung auf \([1-2/k^2,1]\) im letzten monotonen Zweig von \(T_k\) ein.
+\markpage{Literatur zu Darstellung und Korrelation}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[1]}{A. de Colnet, S. Mengel. \href{https://arxiv.org/abs/2011.13721v1}{Lower Bounds for Approximate Knowledge Compilation}. arXiv:2011.13721v1 (2020), Satz 2.}
+\report{[2]}{N. Kuosa (Einreicher). \href{https://hexagonmath.org/2612.02143v1}{When Does Approximation Save Space in DNNFs for Affine Systems?} Hexagon 2612.02143v1 (14. Dezember 2026), §4.2 und Sätze 14 und 26. Der Eintrag weist den Text als überwiegend KI-generiert aus.}
+\report{[3]}{S. Bova, F. Capelli, S. Mengel, F. Slivovsky. \href{https://www.ijcai.org/Proceedings/16/Papers/147.pdf}{Knowledge Compilation Meets Communication Complexity}. IJCAI 2016, Satz 6.}
+\report{[4]}{A. de Colnet, S. Mengel. \href{https://doi.org/10.1613/jair.1.13521}{Characterizing Tseitin-Formulas with Short Regular Resolution Refutations}. Journal of Artificial Intelligence Research 76 (2023), 265--286, Satz 5.}
+\report{[5]}{L. Loconte, S. Mengel, A. Vergari. \href{https://arxiv.org/abs/2408.11778v3}{Sum of Squares Circuits}. arXiv:2408.11778v3 (2025), Satz B.1.}
+\report{[6]}{S. Mengel, H. Vinall-Smeeth. \href{https://arxiv.org/abs/2612.18629v1}{New Compilation Lower Bounds for Lineages}. arXiv:2612.18629v1 (2026), §§3--5.}
+\report{[7]}{R. Raz, A. Yehudayoff. \href{https://www.wisdom.weizmann.ac.il/~/ranraz/publications/POrthoMulFo.pdf}{Multilinear Formulas, Maximal-Partition Discrepancy and Mixed-Sources Extractors}. Autorenfassung, Korollar 1.4 und §2.1.}
+\endgroup
+\markpage{Produkte, Vorzeichen und Polynomtests}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[8]}{J. Ford, A. Gál. \href{https://doi.org/10.4230/DagSemProc.06111.9}{Hadamard Tensors and Lower Bounds on Multiparty Communication Complexity}. Dagstuhl Seminar Proceedings 06111 (2006), Sätze 4.9 und 4.11.}
+\report{[9]}{E. Chattopadhyay, J. Goodman, V. Goyal, X. Li. \href{https://eccc.weizmann.ac.il/report/2020/060/}{Leakage-Resilient Extractors and Secret-Sharing against Bounded Collusion Protocols}. ECCC TR20-060 (2020), §§2 und 7.1, Definition 10 und Lemma 11.}
+\report{[10]}{V. M. Kumar. \href{https://doi.org/10.4230/LIPIcs.ITCS.2025.68}{New Pseudorandom Generators and Correlation Bounds Using Extractors}. ITCS 2025, LIPIcs 325, Artikel 68, Satz 3.}
+\report{[11]}{N. Alon, O. Goldreich, J. Håstad, R. Peralta. \href{https://www.cs.tau.ac.il/~nogaa/PDFS/aghp4.pdf}{Simple Constructions of Almost \(k\)-wise Independent Random Variables}. Autorenfassung vom 22. Februar 2002, Konstruktion 3 und Proposition 3.}
+\report{[12]}{E. Viola, A. Wigderson. \href{https://theoryofcomputing.org/articles/v004a007/}{Norms, XOR Lemmas, and Lower Bounds for Polynomials and Protocols}. Theory of Computing 4 (2008), 137--168, §3.}
+\report{[13]}{J. Matoušek, A. Nikolov. \href{https://doi.org/10.4230/LIPIcs.SOCG.2015.1}{Combinatorial Discrepancy for Boxes via the \(\gamma_2\) Norm}. SoCG 2015, LIPIcs 34, S.~7--8.}
+\report{[14]}{R. Špalek. \href{https://arxiv.org/abs/0803.4516}{A Dual Polynomial for OR}. arXiv:0803.4516 (2008), §3.}
+\report{[15]}{M. Bun, J. Thaler. \href{https://arxiv.org/abs/1302.6191v3}{Dual Lower Bounds for Approximate Degree and Markov-Bernstein Inequalities}. arXiv:1302.6191v3 (2014), §4.6.}
+\endgroup
+\markpage{Körper, Expander und Berechnung}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[16]}{M. Waldschmidt. \href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/FiniteFields.pdf}{An Introduction to the Theory of Finite Fields}. 16. Juni 2024, §4.5, Satz 59 und Aufgabe 62.}
+\report{[17]}{J. von zur Gathen, J. Gerhard. \href{https://cosec.bit.uni-bonn.de/fileadmin/user_upload/publications/pubs/gatger96a.pdf}{Arithmetic and Factorization of Polynomials over \(\F_2\)}. ISSAC 1996, Algorithmen 2.4 und 2.6.}
+\report{[18]}{S. Hoory, N. Linial, A. Wigderson. \href{https://www.cs.huji.ac.il/~nati/PAPERS/expander_survey.pdf}{Expander Graphs and their Applications}. Bulletin of the American Mathematical Society 43 (2006), 439--561, §2.4, Konstruktion 8.1 und Satz 8.2.}
+\report{[19]}{E. Karayel. \href{https://isa-afp.org/browser_info/current/AFP/Expander_Graphs/document.pdf}{Expander Graphs}. Archive of Formal Proofs, 26. Oktober 2026, \texttt{mgg-numerical-radius}, S.~112--113.}
+\report{[20]}{H. C. A. van Tilborg. \href{https://hyperelliptic.org/tanja/teaching/CCI11/CODING.pdf}{Coding Theory, a First Course}. §4.4, Satz 4.4.3.}
+\report{[21]}{W. Hesse, E. Allender, D. A. Mix Barrington. \href{https://people.cs.rutgers.edu/~allender/papers/division.pdf}{Uniform Constant-Depth Threshold Circuits for Division and Iterated Multiplication}. Autorenfassung, Korollar 6.5.}
+\endgroup
+\markpage{Anhebung, Spektrum und kleine Fehler}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[22]}{D. Harvey. \href{https://arxiv.org/abs/0712.4046}{Faster Polynomial Multiplication via Multipoint Kronecker Substitution}. arXiv:0712.4046, §§1--3.}
+\report{[23]}{J.-G. Dumas, L. Fousse, B. Salvy. \href{https://arxiv.org/abs/0809.0063v1}{Simultaneous Modular Reduction and Kronecker Substitution for Small Finite Fields}. arXiv:0809.0063v1, Gleichung (1), S.~2.}
+\report{[24]}{C. Carlet. \href{https://www.math.univ-paris13.fr/~carlet/book-fcts-Bool-vect-crypt-codes.pdf}{Boolean Functions for Cryptography and Coding Theory}. §6.1, S.~233--234, Gleichungen (6.9) und (6.10).}
+\report{[25]}{H. Buhrman, R. Cleve, R. de Wolf, C. Zalka. \href{https://arxiv.org/abs/cs/9904019v2}{Bounds for Small-Error and Zero-Error Quantum Algorithms}. arXiv:cs/9904019v2, Satz 3.}
+\report{[26]}{R. de Wolf. \href{https://arxiv.org/abs/0802.1816v2}{A Note on Quantum Algorithms and the Minimal Degree of \(\epsilon\)-Error Polynomials for Symmetric Functions}. arXiv:0802.1816v2, Satz 1 und S.~7.}
+\report{[27]}{A. A. Sherstov. \href{https://arxiv.org/abs/1801.04607v1}{Algorithmic Polynomials}. arXiv:1801.04607v1, §4.2, Lemma 4.4 und Satz 4.5.}
+\report{[28]}{M. Bun, J. Thaler. \href{https://cs-people.bu.edu/mbun/files/adeg_survey.pdf}{Approximate Degree in Classical and Quantum Computing}. 16. Mai 2023, §4.2.1, Gleichung (10).}
+\report{[29]}{M. H. Gutknecht, S. Röllin. \href{https://people.math.ethz.ch/~mhg/pub/Cheby-02ParComp.pdf}{The Chebyshev iteration revisited}. Parallel Computing 28 (2002), 263--283, Gleichung (1).}
+\endgroup
+
+\hdr{Forschung und Prüfung}
+KI-Systeme wirkten an der Literatursuche, den mathematischen Argumenten, den Rechnungen, der Ausarbeitung, der Übersetzung und dem Satz mit. Getrennte Modellinstanzen prüften die Argumente. Dies sind interne Prüfungen. Eine unabhängige fachwissenschaftliche Begutachtung steht aus. Das formale Dokument [19] dient als Quelle für die Expanderschranke. Die vorliegende Arbeit ist nicht formal verifiziert.
+
+\note{Preprint v0.1. Text und eigene Rechnungen stehen unter \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{document}
