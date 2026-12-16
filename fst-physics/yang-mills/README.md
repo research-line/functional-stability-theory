@@ -23,6 +23,10 @@ paper sources and PDFs, plus the public version-2.7 changelog.
 The historical v2.6 remains available by its DOI and Git history.
 The corrected v2.7 release is live at <https://doi.org/10.5281/zenodo.24410760>.
 
+## Companion paper on winding sectors
+
+[Center twists and electric flux on isotropic Wilson lattices](center-flux/) is a separate [preprint](https://doi.org/10.5281/zenodo.25267381). It studies a short direction and the limiting energy per length of a long winding at fixed orthogonal section. The distinction between charged winding sectors and local neutral observables is essential. The withdrawal in version 2.7 remains in force.
+
 ## Outlook toward version 2.8
 
 A fuller, independently checked research manuscript is planned:
