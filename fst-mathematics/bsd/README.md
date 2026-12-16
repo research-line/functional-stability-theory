@@ -50,3 +50,7 @@ Die [Arbeit zu zufälligen Indizes](selmer-walk/SelmerWalk_ger.pdf) untersucht, 
 The [regulator paper](height-periods/) studies the real period multiplying the regulator on the arithmetic side of BSD. The [first version](https://doi.org/10.5281/zenodo.25254738) gives unconditional constructions and a classification conditional on a period orbit bound. Section 15 explains the additional input that connects this question to a central derivative of analytic rank one.
 
 Die [Arbeit zu den Regulatoren](height-periods/HeightPeriods_ger.pdf) unterscheidet den bekannten Periodennachweis, die Konstruktion eines Volumens und die bedingte exakte Dimension. Der allgemeine Vergleich mit dem Leitkoeffizienten ab Rang zwei bleibt offen.
+
+The [paper on Selmer groups and lifts](selmer-lift/) uses one cyclotomic series. Its [first version](https://doi.org/10.5281/zenodo.25261913) classifies the compatible matrix profiles. For three curves it computes the images at level 5 from every higher level.
+
+Die [Arbeit zu den Selmergruppen](selmer-lift/SelmerLift_ger.pdf) erklärt, weshalb selbst gleiche Gruppen und Übergänge bis 25 noch verschiedene Ränge zulassen. Der Vergleich aus Stufe 125 trennt zwei der Kurven. Die Umkehrung der Schranken ist für die untersuchte Matrizenklasse bewiesen.
