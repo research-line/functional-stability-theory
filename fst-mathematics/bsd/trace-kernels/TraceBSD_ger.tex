@@ -1,0 +1,1296 @@
+\documentclass[12pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage[a4paper,margin=32mm,top=27mm,bottom=26mm,headheight=25pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{xcolor,booktabs,enumitem,ragged2e,fancyhdr,titlesec,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{xurl,hyperref,bookmark}
+\definecolor{ink}{HTML}{192C41}
+\definecolor{accent}{HTML}{155B61}
+\definecolor{quiet}{HTML}{3E5869}
+\definecolor{earth}{HTML}{84422A}
+\definecolor{hair}{HTML}{ABCBC6}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,bookmarksopen=true,
+pdfauthor={Lukas Geiger},
+pdftitle={Die starke BSD-Formel für drei Spurkerne einer elliptischen Kurve vom Rang zwei},
+pdfsubject={Ränge, lokale Normen und ein Zweierabstieg in zyklischen Erweiterungen},
+pdfkeywords={Birch and Swinnerton-Dyer, descent, Tate-Shafarevich group, Kato, Weil restriction},
+pdflang={de},pdfdisplaydoctitle=true}
+\linespread{1.20}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{accent}ABELSCHE VARIETÄTEN\quad{\normalfont\sffamily\color{quiet}Spurkerne}}
+\fancyhead[R]{\footnotesize\sffamily\color{quiet}16. Dezember 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{quiet}Lukas Geiger\quad\textperiodcentered\quad Preprint}
+\fancyfoot[R]{\small\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt plus 1pt minus .8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{6pt}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.16}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16.9}{20}\selectfont\RaggedRight}{\color{accent}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\newcommand{\lead}[1]{\par\noindent\textcolor{accent}{\sffamily\bfseries #1}\enspace}
+\newcommand{\hdr}[1]{\par\smallskip\textcolor{accent}{\sffamily\bfseries #1}\par\nopagebreak}
+\newcommand{\snum}[1]{\needspace{7\baselineskip}\section{#1}}
+\newcommand{\thm}[1]{\needspace{5\baselineskip}\lead{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\sm}{\smallsetminus}
+\newcommand{\dd}{\,d}
+\newcommand{\mc}{\mathcal}
+\newcommand{\ts}{\mathrm{tors}}
+\newcommand{\Iw}{\mathrm{Iw}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\gl}{\mathrm{gl}}
+\newcommand{\new}{\mathrm{new}}
+\newcommand{\note}[1]{\par\smallskip{\small\color{quiet}#1\par}}
+\newcommand{\var}{\varphi}
+\newcommand{\la}{\lambda}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\report}[2]{\par\smallskip\noindent\hangindent=1.45em\hangafter=1\textcolor{accent}{\textsf{\textbf{#1}}}\enspace #2\par}
+\newcommand{\markpage}[1]{\clearpage\snum{#1}}
+\newcommand{\drawtitle}[1]{\par\smallskip{\sffamily\small\color{quiet}#1\par}\smallskip}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\pdfbookmark[1]{Hauptsatz}{opening}
+{\sffamily\bfseries\fontsize{21.4}{24.1}\selectfont\RaggedRight
+Die starke BSD-Formel für drei\\Spurkerne einer elliptischen Kurve\\vom Rang zwei\par}
+\smallskip
+\textbf{Lukas Geiger}\quad Bernau, Deutschland\quad
+\href{https://orcid.org/0009-0005-7296-1534}{\small ORCID 0009-0005-7296-1534}
+
+\lead{Zusammenfassung.}
+Wir verifizieren die starke Formel von Birch und Swinnerton-Dyer für drei abelsche Varietäten über \(\Q\). Jede hat Rang null. Ihre Tate--Schafarewitsch-Gruppe entsteht vollständig aus rationalen Punkten einer Kurve vom Rang zwei. Wir berechnen diese Klassen als Hindernis für die Lösung einer Spurgleichung. Die Gleichung ist an jeder Stelle lösbar. Über \(\Q\) hat das Hindernis die Ordnung \(25\), \(49\) bzw. \(121\).
+
+\hdr{Satz A}
+Für \(p\in\{5,7,11\}\) sei \(K\) der Teilkörper vom Grad \(p\) in \(\Q(\mu_{p^2})\). Wir setzen
+\[
+\begin{gathered}
+ E\colon y^2=x^3-x^2-149x+753,\qquad B=\Res_{K/\Q}E_K,\\
+ A=A_p=\ker(N\colon B\longrightarrow E),\qquad \Delta N=\textstyle\sum_{\sigma\in\Gal(K/\Q)}\sigma .
+\end{gathered}
+\]
+Dabei ist \(\Delta\) die Diagonale. Dann ist \(A\) einfach über \(\Q\). Es gilt \(A_K\simeq E_K^{p-1}\) und
+\[
+\begin{gathered}
+ A(\Q)=A^\vee(\Q)=0,\qquad \Sha(A/\Q)\simeq(\Z/p\Z)^2,\\
+ L(A,1)=\#\Sha(A/\Q)\,\Omega_A\, C_A,\qquad
+ \Omega_A=(\Omega_E/p)^{p-1}.
+\end{gathered}
+\]
+Dabei bezeichnet \(\Omega\) das volle reelle Néron-Volumen und \(C\) das Produkt der endlichen Tamagawa-Zahlen. Die Tabelle gibt alle Faktoren nach Division durch die Periode an.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+\(p\)&\(\dim A\)&\(\#\Sha(A/\Q)\)&\(C_A\)&\(L(A,1)/\Omega_A\)\\\midrule
+5&4&25&1&25\\
+7&6&49&1&49\\
+11&10&121&1024&123904\\\bottomrule
+\end{tabular}
+\end{center}
+In den drei Türmen rekonstruieren wir zudem Unterteilungen aus Ordnungen \(p\)-primärer Gruppen über Zwischenkörpern.
+
+\note{Für \(E\) selbst ist die Aussage relativ. Die Endlichkeit von \(\Sha(E/\Q)\), die absolute starke Formel für \(E/\Q\) und die allgemeine Rangvermutung bleiben hier offen.}
+\markpage{Was beim Körperwechsel gleich bleibt}
+Wir schreiben \(E(F)\) für die Punktgruppe und \(\Sha(E/F)\) für den Kern der Lokalisierung auf \(H^1(F,E)\). Dieselbe Konvention gilt für abelsche Varietäten. Für \(F=\Q,K\) sei \(d=[F:\Q]\). Wir verwenden die Néron--Tate-Paarung über \(F\) mit der Summe der lokalen Höhen ohne Division durch \(d\). Ihr Regulator sei \(R_F\). Die Höhe eines rationalen Punktes über \(F\) beträgt also das \(d\)-Fache seiner Höhe über \(\Q\). Die Wahl der Polarisierung bleibt dieselbe.
+
+Die Gleichung von \(E\) bleibt an jeder endlichen Stelle minimal. Beide Körper sind total reell. Die für die Ordnung von \(\Sha\) vorhergesagte Größe ist deshalb
+\[
+ S_F=\frac{\sqrt{|D_F|}\ L^*(E/F,1)\ \#E(F)_{\ts}^{\,2}}
+ {\Omega_E^{\,d}\,R_F\,C_F},\qquad C_F=\prod_{w\nmid\infty} c_w(E/F).
+\]
+Hier ist \(D_F\) die Körperdiskriminante und \(L^*\) der erste von null verschiedene Taylor-Koeffizient einschließlich der Fakultät im Nenner.
+
+\thm{Satz B.}
+Für jeden der drei Körper \(K\) liefert die Restriktion
+\[
+ E(\Q)=E(K)\simeq\Z^2,\qquad
+ \Sha(E/\Q)\ \xrightarrow{\;\sim\;}\ \Sha(E/K).
+\]
+Beide analytischen Ränge sind ebenfalls zwei und \(S_K=S_{\Q}>0\). Die starke Formel für \(E\) über dem einen Körper gilt daher genau dann, wenn sie über dem anderen gilt. Der Isomorphismus der Gruppen setzt keine Endlichkeit voraus.
+
+\thm{Zusatz.}
+Sei \(K_n\) der Körper vom Grad \(p^n\) in der zyklotomischen \(\Z_p\)-Erweiterung mit \(K_0=\Q\) und \(K_1=K\). Für alle \(n\ge0\) gilt
+\[
+ E(K_n)=E(\Q),\qquad \Sha(E/K_n)[p^\infty]=0 .
+\]
+Die Gleichheit der Gesamtgruppen in Satz~B betrifft \(K_1/K_0\). Sie verwendet den Zweierabstieg in den Abschnitten~21--30.
+\markpage{Wie weit der relative Schluss trägt}
+Die Kurve \(E\) trägt in Cremonas Bezeichnung das Kürzel \(2724\mathrm{a}1\). Zwei Punkte unendlicher Ordnung lassen sich mit wenig Rechnung finden. Daraus geht noch nicht hervor, welcher Anteil einer Selmergruppe über \(K\) von überall lokal lösbaren Torsoren stammt. Um diese Beiträge zu trennen, verfolgen wir zunächst die Klassen, die von \(\Q\) kommen.
+
+\hdr{Vorarbeiten}
+Den unmittelbaren Anstoß gab das Forschungsmanuskript [1] vom 14. Dezember 2026. Es untersucht eine andere Kurve vom Rang zwei mit rationaler Zweiertorsion in 167 Türmen. Es berichtet über die Stabilität der Punkte und des analytischen Rangs und vergleicht den \(p\)-Anteil des relativen führenden Terms mit dem Wachstum von \(\Sha[p^\infty]\). Wir greifen die Idee auf, einen ganzen Turm mit einem niedrigen Koeffizienten der ersten Stufe zu prüfen. Alle nötigen Schlüsse werden unten begründet oder belegt. Kein Satz dieser Arbeit hängt von [1] ab.
+
+Keller und Stoll [2] verifizieren die starke BSD-Formel für zahlreiche absolut einfache modulare Flächen. Unser \(A_p\) ist über \(\Q\) einfach und zerfällt über \(K\). Die Konstruktion durch Verdrillung mit dem Augmentationsideal und das Einfachheitskriterium sind klassisch [3, 4]. Für die vorliegenden Fälle geben wir direkte Beweise.
+
+\hdr{Was diese Beispiele auszeichnet}
+Die früheren Rechnungen [5, 6] liefern eine kleine ganzzahlige Tabelle für \(E\). Wir prüfen sie erneut und bestimmen diesmal die tatsächliche reelle Periode. Drei Determinanten erfassen dann alle ungeraden Hilfsprimzahlen zugleich. Die Primzahl 2 verlangt einen eigenen Abstieg. Im Grad elf lässt der dyadische Test zehn mögliche Richtungen übrig. Genau so viele liefert die zerlegte Primzahl 3. Der gemeinsame Test ist injektiv.
+
+Für Satz~A entfernen wir den alten Anteil durch den Übergang zum Spurkern. Ein globaler Punkt von \(E\), der überall lokal eine Spur ist, liefert eine Klasse in \(\Sha(A/\Q)\). Wir zeigen, dass so die ganze Gruppe entsteht.
+\markpage{Drei Tests und eine Spurgleichung}
+Sei \(G=\Gal(K/\Q)\). Für jede Primzahl \(q\ne p\) setzen wir
+\[
+ e=1-p^{-1}\sum_{s\in G}s\in\Z_q[G].
+\]
+Dieser Idempotent wählt den neuen Anteil aus. Auf dem invarianten Anteil sind Restriktion und Korestriktion bis auf Multiplikation mit \(p\) invers. Bei \(p\) verwenden wir die ganze zyklotomische Erweiterung.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},box/.style={draw=hair,rounded corners=3pt,align=center,text width=4.26cm,inner sep=3pt,minimum height=1.3cm},ar/.style={-{Stealth[length=2mm]},thick,draw=accent}]
+\node[box,fill=accent!5] (a) at (-4.86,0) {\lab{\(q=p\)}\\ \(\Sel_{p^\infty}(E/K_\infty)\)\\ \(=E(\Q)\otimes\Q_p/\Z_p\)};
+\node[box,fill=accent!5] (b) at (0,0) {\lab{\(q\nmid 2p\)}\\ \(e\Sel_{q^\infty}(E/K)=0\)};
+\node[box,fill=accent!5] (c) at (4.86,0) {\lab{\(q=2\)}\\ \(e\Sel_2(E/K)=0\)};
+\node[box,text width=9.6cm] (d) at (0,-2.1) {\(E(K)=E(\Q)\), \(\quad\Sha(E/\Q)\simeq\Sha(E/K)\)};
+\node[box,text width=9.6cm,fill=earth!5] (f) at (0,-4.12) {\(\Sha(A/\Q)\simeq E(\Q)/pE(\Q)\)};
+\draw[ar] (a.south) -- ([xshift=-3.6cm]d.north);
+\draw[ar] (b.south) -- (d.north);
+\draw[ar] (c.south) -- ([xshift=3.6cm]d.north);
+\draw[ar] (d.south) -- (f.north) node[pos=.5,right,text=earth]{\footnotesize lokale Spuren};
+\end{tikzpicture}
+\end{center}
+\lead{Analytischer Beitrag.}
+Die Abschnitte~4--10 bestimmen den analytischen Rang und das Produkt der neuen Zentralwerte. Dazu genügt eine Periodenkalibrierung. Ein Regulator rationaler Punkte muss hierfür nicht angenähert werden.
+
+\lead{Arithmetischer Beitrag.}
+Die Abschnitte~11--12 behandeln \(p\). Die Abschnitte~13--20 verwenden eine ganzzahlige Schranke aus einem Eulersystem für Verdrillungen, auch an den schlechten ungeraden Primzahlen. Die Abschnitte~21--30 behandeln 2 durch einen kubischen Abstieg und einen Nachweis der Ungeradheit dreier Klassenzahlen.
+
+\lead{Spur und Volumen.}
+Die Abschnitte~31--35 führen Gruppen und Volumina zusammen. Im unteren Pfeil verwenden wir die Surjektivität der Spur über jeder Vervollständigung. Global ist ihr Bild nur \(pE(\Q)\).
+
+\lead{Die Türme.}
+Die Abschnitte~36--46 beweisen eine \(p\)-primäre Formel für jedes Stufenintervall und unterscheiden isogene Produkte durch Körperwechsel. Die Sätze~C und D nutzen Proposition~4 und die Modulsymbole. Die Zusatzschranke für ungerade Primzahlen am Ende von Abschnitt~20 ist gesondert bewiesen. Der Zweierabstieg geht in diese Turmergebnisse nicht ein.
+\markpage{Die Kurve und zwei unabhängige Punkte}
+Sei \(f_0(x)=x^3-x^2-149x+753\). Für \(E\colon y^2=f_0(x)\) gilt
+\[
+ c_4=7168,\qquad c_6=-607616,\qquad
+ \Delta_E=-2^8 3^2\cdot227.
+\]
+Alle Bewertungen sind kleiner als zwölf. Das Modell bleibt über \(K\) minimal, da \(K\) an den schlechten Primzahlen unverzweigt ist. Wegen der negativen Diskriminante ist \(E(\R)\) zusammenhängend. Wir verwenden \(\omega=dx/(2y)\) und \(\Omega_E=\int_{E(\R)}|\omega|\).
+
+\hdr{Schlechte Reduktion}
+Bei 3 und 227 sind die doppelten Nullstellen \(2\) bzw. \(53\). Der Tangentenkoeffizient \(3x-1\) ist an beiden Stellen ein Nichtquadrat. Bei 2 setzen wir \(x=X-13,\ y=Y+18\). Die Gleichung wird zu
+\[
+  Y^2+36Y=X^3-40X^2+384X.
+\]
+Im Tate-Algorithmus [8] hat die kubische Gleichung beim Übergang zu den Sterntypen eine dreifache Nullstelle im Ursprung. Die folgende Gleichung \(T^2+9T\) zerfällt modulo 2 mit einfachen Nullstellen. Es folgt Typ \(\mathrm{IV}^*\) mit sieben geometrischen Komponenten und Führerexponent \(8+1-7=2\).
+\begin{center}
+\begin{tabular}{rcccc}\toprule
+\(\ell\)&Typ&\(v_\ell(N_E)\)&\(c_\ell(E)\)&\(a_\ell\)\\\midrule
+2&\(\mathrm{IV}^*\)&2&3&0\\
+3&\(\mathrm I_2\)&1&2&\(-1\)\\
+227&\(\mathrm I_1\)&1&1&\(-1\)\\\bottomrule
+\end{tabular}
+\end{center}
+Insbesondere ist \(N_E=2724\). Dieselben Typen und Komponentenzahlen gelten in jeder unverzweigten lokalen Erweiterung ungeraden Grades an diesen Primzahlen.
+
+\hdr{Gute Reduktion}
+Die Ordnungen bei \(5,7,11,47\) sind \(8,13,15,48\). Reduktion bei 7 und 11 schließt rationale Torsion aus. Für
+\[
+ P=(-13,18),\qquad Q=(7,-2),
+\]
+liegt nach Reduktion keiner der Punkte \(P,Q,P+Q\) in \(2E(\F_{47})\). Die drei Tests durchlaufen sämtliche Verdopplungen in der Gruppe. Somit sind \(P,Q\) unabhängig. Wir benötigen keine Aussage darüber, ob sie eine Basis bilden.
+\markpage{Ganzzahlige Galoisbilder}
+\thm{Lemma 1.}
+Für jede ungerade Primzahl \(q\) enthält das Bild auf \(T_qE\) der absoluten Galoisgruppe über \(K(\mu_{q^\infty})\) die Gruppe \(\mathrm{SL}_2(\Z_q)\). Über \(\Q\) ist das Bild \(\mathrm{GL}_2(\Z_q)\). Die Kurve besitzt keine rationale Isogenie von Primzahlgrad.
+
+\lead{Beweis.}
+Eine rationale Gerade bei 2 ergäbe einen rationalen Punkt der Ordnung zwei. Bei 3 hat das charakteristische Polynom des Frobenius bei 5 die Diskriminante \(-16\), ein Nichtquadrat modulo 3. Für \(q\ge5\) verwenden wir das verschobene Modell aus Abschnitt~4. Mit \(\pi^3=2\) setzen wir \(X=\pi^4 U,\ Y=\pi^6 V\). Wir erhalten
+\[
+ V^2+9V=U^3-(40/\pi^4)U^2+(384/\pi^8)U .
+\]
+Dies ergibt gute Reduktion mit spezieller Faser \(V^2+V=U^3\). Ein Erzeuger der zahmen Trägheit multipliziert \(U\) mit einer primitiven dritten Einheitswurzel und fixiert \(V\). Er hat nur drei geometrische Fixpunkte. Die Reduktion auf \(E[q]\) ist injektiv. Die Wirkung hat dort also Ordnung drei und Determinante eins. Der Frobenius bei 2 vertauscht die beiden Eigenlinien, da er auf der zahmen Trägheit durch Quadrieren wirkt. Keine Gerade ist unter beiden stabil.
+
+Für \(q\ne227\) nutzen wir die multiplikative Reduktion bei 227, für \(q=227\) die bei 3. Die Bewertung des Tate-Parameters beträgt \(1\) bzw. \(2\) und ist eine \(q\)-adische Einheit. Die unverzweigte quadratische Verdrillung ändert die Trägheitswirkung nicht. Die Tate-Uniformisierung liefert daher alle Transvektionen längs eines primitiven Vektors mit Parameter in \(\Z_q\). Die kompatiblen \(q\)-Potenzwurzeln eines Uniformisierers ergeben den vollen zahmen \(\Z_q\)-Quotienten. Die Trägheit fixiert hier \(K(\mu_{q^\infty})\).
+
+Wegen der residualen Irreduzibilität ist eine konjugierte Gerade modulo \(q\) unabhängig. In dieser Basis sind die beiden Gruppen die vollen oberen und unteren Elementargruppen. Sie erzeugen durch Elimination \(\mathrm{SL}_2(\Z_q)\). Die Determinante über \(\Q\) ist zyklotomisch.\done
+\markpage{Reelle Modulsymbole und Periodengitter}
+Nach dem Modularitätssatz [7] sei \(f(z)=\sum_{n\ge1}a_n\exp(2\pi i n z)\) die normierte Neuform zu \(E\) vom Niveau \(N_E\). In den Abschnitten~6--10 stehe \(N=N_E\). Wir setzen
+\[
+ F(z)=2\pi i\int_{i\infty}^{z} f(w)\,dw,\qquad
+ S(r)=\frac{\Re F(r)}{\Omega_E}\quad (r\in\PP^1(\Q)).
+\]
+Die Integrale an Spitzen sind Grenzwerte längs Geodäten. Wir bestimmen zunächst die von den Differenzen \(S(r)-S(s)\) erzeugte Untergruppe von \(\R\).
+
+\thm{Lemma 2.}
+Für eine positive ganze Zahl \(c\) erzeugen die Differenzen die Gruppe \((2c)^{-1}\Z\). Es genügen die Kanten
+\[
+ M(u,v)=S(a/u)-S(b/v),\qquad av-bu=1 .
+\]
+\lead{Beweis.}
+Der optimale elliptische Quotient von \(J_0(N)\) in dieser Isogenieklasse ist isomorph zu \(E\). Entfernt man aus dem Kern einer Isogenie mit Quelle \(E\) alle vollen Torsionsuntergruppen, bleibt ein Isomorphismus oder es gibt eine rationale Untergruppe von Primzahlordnung. Letzteres schließt Lemma~1 aus. Die in der Spitze unendlich basierte optimale Abbildung \(\pi\colon X_0(N)\to E\) erfüllt
+\[
+  \pi^*\omega=c\,dF,\qquad c\in\Z_{>0},
+\]
+nach eventuellem Vorzeichenwechsel wegen der Ganzzahligkeit der Manin-Konstanten [9, Satz~2.2]. Für eine Spitze mit Nenner \(d\mid N\) liegt der Definitionskörper in \(\Q(\mu_{\gcd(d,N/d)})=\Q\). Nach Manin--Drinfeld und wegen der Torsionsfreiheit gehen alle Spitzen auf null.
+
+Der zusammenhängende Kern auf den Jacobi-Varietäten liefert Surjektivität auf der ganzzahligen ersten Homologie. Die Kanten erzeugen die relative Homologie [8], ihre Bilder also das Periodengitter. Da der reelle Ort zusammenhängend ist, besitzt dieses die Basis \(\Omega_E,\Omega_E/2+i y\) mit \(y>0\). Realteilbildung und Division durch \(c\Omega_E\) geben die Behauptung.\done
+\markpage{Ein Gleichungssystem mit einer freien Skala}
+Die Kante \(M(u,v)\) hängt nur von \((u:v)\in\PP^1(\Z/N\Z)\) ab, weil sich zwei solche Hebungen durch Linksmultiplikation mit einem Element von \(\Gamma_0(N)\) unterscheiden. Wir verwenden \(S(-r)=S(r)\) und \(S(r+1)=S(r)\). Symmetrie, Umkehrung und der Rand eines Dreiecks ergeben
+\[
+\begin{aligned}
+ M(u,v)&=M(-u,v)=-M(v,u),\\
+ 0&=M(u,v)+M(v,-u-v)+M(-u-v,u).
+\end{aligned}
+\]
+Für \(\ell=5,7\) und die Enden \(r=a/u,\ s=b/v\) lautet die Hecke-Gleichung
+\[
+\begin{aligned}
+ a_\ell M(u,v)={}&S(\ell r)-S(\ell s)\\
+ &+\sum_{j=0}^{\ell-1}
+ \left(S\big((r+j)/\ell\big)-S\big((s+j)/\ell\big)\right).
+\end{aligned}
+\]
+Für endliches \(x\) reduzieren wir modulo 1 und beginnen die Berechnung von \(S(x)\) mit \(M(1,0)\). Für aufeinanderfolgende Nenner \(d_{j-1},d_j\) der Näherungsbrüche ab \(0/1\) addieren wir \(M(d_j,d_{j-1})\). Bei Determinante \(-1\) stellt Negieren beider Endpunkte die Orientierung her und erhält \(S\). Es gilt \(S(\infty)=0\).
+
+\hdr{Exakte Prüfung}
+Die Datei \texttt{Symbols.py} erfasst alle 5472 projektiven Paare und prüft jede Gleichung über \(\Z\) an der mitgelieferten Spalte \(V\). Die Kerndimensionen modulo 1009 sind
+\[
+ 462\ \xrightarrow{\ T_5+2\ }\ 22\ \xrightarrow{\ T_7+5\ }\ 1 .
+\]
+Die reelle Kerndimension ist also höchstens eins. Für die Spalte \(V\) betragen die Wegsummen bei \(0\) und \(1/49\) genau \(0\) und \(-1\). Das zeigt die Primitivität und liefert eine nichttriviale Lösung. Nach Lemma~2 ist die wahre Spalte \(\pm V/(2c)\). Insbesondere folgt \(L(E,1)=0\) aus dem Mellin-Integral an der Spitze null.
+\markpage{Bestimmung der Skala an einer Spitze}
+Für \((a,m)=(N,m)=1\) wählen wir \(h\equiv-(Na)^{-1}\pmod m\). Die Matrix
+\[
+  \begin{pmatrix}(1+Nah)/m&a\\ Nh&m\end{pmatrix}
+  \begin{pmatrix}0&-1\\N&0\end{pmatrix}
+\]
+bildet \(z\) auf \(a/m-1/(Nm^2(z-h/m))\) ab. Der erste Faktor liegt in \(\Gamma_0(N)\). Sei \(\epsilon\) das Vorzeichen der Funktionalgleichung. Der Fricke-Eigenwert ist dann \(-\epsilon\). Wir integrieren bis zum Bild von \(h/m+i/(m\sqrt N)\) und setzen \(\eta=2\pi/\sqrt N,\ z_0=\exp(-\eta/m)\). Das ergibt
+\[
+ \Omega_E S(a/m)=\sum_{n\ge1}\frac{a_n z_0^n}{n}
+ \left(\cos\frac{2\pi n a}{m}+\epsilon\cos\frac{2\pi n h}{m}\right).
+\]
+Aus \(|a_n|\le d(n)\sqrt n\le2n\) folgt nach \(M\) Termen die Restschranke \(4z_0^{M+1}/(1-z_0)\). Die Koeffizienten folgen aus Punktzählung, Multiplikativität und der üblichen Rekursion bei Primzahlpotenzen mit Determinantenterm null an schlechten Primzahlen.
+
+\hdr{Unabhängige Periodenberechnung}
+Sei \(\rho\) die reelle Nullstelle von \(f_0\) und \(a_0=3\rho-1,\ b_0=\sqrt{f_0'(\rho)}\). Die Substitution \(x-\rho=b_0\tan^2 t\) und die Verdopplung des Winkels im Integral ergeben
+\[
+ \Omega_E=\int_\rho^\infty\frac{dx}{\sqrt{f_0(x)}}=
+ \frac{\pi}{\sqrt{b_0}\,\operatorname{AGM}(1,\sqrt{2+a_0/b_0}/2)} .
+\]
+Die Bisektion und zehn Iterationen liefern \((2.92669374339,2.92669374340)\). Für \((a,m,h)=(1,49,27)\) und \(M=10000\) erhalten wir für \(S(1/49)\) die beiden Intervalle
+\[
+ \epsilon=+1\colon\ -0.5\pm2\cdot10^{-8},\qquad
+ \epsilon=-1\colon\ 0.5992788\pm5\cdot10^{-8}.
+\]
+Nur \(-1/2\) ist möglich. Also gilt \(\epsilon=1,\ c=1\) und \(M(u,v)=V(u,v)/2\).
+\markpage{Eine von null verschiedene zweite Ableitung}
+\thm{Lemma 3.}
+Die Ordnung von \(L(E,s)\) bei \(1\) ist genau zwei.
+
+\lead{Beweis.}
+Der oben bestimmte Wert und das Vorzeichen liefern mindestens Ordnung zwei. Für die vervollständigte Funktion \(\eta^{-s}\Gamma(s)L(E,s)\) gibt die Zerlegung des Mellin-Integrals bei 1
+\[
+  \int_1^\infty \sum_{n\ge1}a_n e^{-\eta n t}
+                   (t^{s-1}+t^{1-s})\,dt .
+\]
+Wir differenzieren zweimal und integrieren partiell. Die niedrigeren Ableitungen verschwinden, also
+\[
+ L''(E,1)=4\sum_{n\ge1}\frac{a_n}{n}\,J(\eta n),
+ \qquad J(x)=\int_1^\infty e^{-xt}\log t\,\frac{dt}{t}.
+\]
+Der lineare Koeffizient von \(x^{-s}\Gamma(s)\) bei null nach Abzug des Integrals über \((0,1)\) liefert die konvergente Entwicklung
+\[
+ J(x)=\tfrac12(\log x+\gamma)^2+\frac{\pi^2}{12}
+       +\sum_{j\ge1}\frac{(-x)^j}{j!\,j^2}.
+\]
+Hier ist \(\gamma\) die Euler-Konstante. Wir verwenden \(M=200\) Terme in der äußeren und \(J_0=170\) in der inneren Summe. Wegen \(\eta M<25\) fallen die Beträge der weggelassenen inneren Terme monoton. Aus \(\log t\le t-1\) folgt \(J(x)\le e^{-x}/x^2\). Mit \(u=\eta(M+1)\) beträgt der Gesamtfehler höchstens
+\[
+ \frac{8M\,25^{J_0+1}}{(J_0+1)!\,(J_0+1)^2}
+       +\frac{8e^{-u}}{u^2(1-e^{-\eta})}<10^{-10}.
+\]
+Die Intervallrechnung mit Kugeln [20] bei 220 Bit in \texttt{Calibrate.py} liefert einschließlich der angegebenen Restterme
+\[
+ \boxed{\quad 5.89288553<L''(E,1)<5.89288554.\quad}
+\]
+Somit ist \(L^*(E/\Q,1)=L''(E,1)/2>0\).\done
+\markpage{Drei Determinanten für alle Verdrillungen}
+Sei \(m=p^2\) und \(\zeta_r=\exp(2\pi i/r)\). Der Quotient von \((\Z/m)^\times\) nach der zahmen Untergruppe ist zyklisch der Ordnung \(p\). Wir nummerieren die Nebenklassen durch
+\[
+ j(x)=\frac{1-x^{p-1}}p\bmod p,\qquad j(1+p)=1,\qquad
+ C_j=\sum_{\substack{x\in(\Z/m)^\times\\ j(x)=j}}S(x/m).
+\]
+Die Charaktere \(\chi(x)=\zeta_p^{a j(x)}\), \(1\le a<p\), sind gerade und primitiv. Mit \(\tau(\chi)=\sum_{x\bmod m}\chi(x)\zeta_m^x\) ergibt die endliche Fourier-Transformation in positiver Höhe mit anschließendem Grenzübergang an den Spitzen
+\[
+ U_\chi:=\frac{\tau(\chi^{-1}) L(E,\chi,1)}{\Omega_E}
+       =\sum_{j=0}^{p-1} C_j\,\zeta_p^{-aj}.
+\]
+Der Realteil mittelt die beiden entgegengesetzten Frequenzen. Wegen der Geradheit liefern sie dieselbe Summe. Der Grenzwert des verdrillten Integrals ergibt durch Mellin-Fortsetzung den Zentralwert.
+
+Wir setzen \(P_p=\prod_{\chi\ne1}U_\chi\) und \(b_p=\sum_j\binom j2 C_j\bmod p\). Die Matrix der Multiplikation mit \(\sum C_j\zeta_p^j\) in der Potenzbasis hat in Zeile \(j\), Spalte \(i\) den Eintrag \(C_{j-i}-C_{p-1-i}\) mit Indizes modulo \(p\). Ihre Determinante ist \(P_p\).
+\begin{center}
+\begin{tabular}{rlrr}\toprule
+\(p\)& \((C_0,\ldots,C_{p-1})\) & \(b_p\)&\(P_p\)\\\midrule
+5&\((2,0,-1,-1,0)\)&1&25\\
+7&\((-1,0,0,-1,1,0,1)\)&4&49\\
+11&\((0,2,0,-4,0,2,0,0,0,0,0)\)&8&\(352^2\)\\\bottomrule
+\end{tabular}
+\end{center}
+Die Determinanten lassen sich auch durch Faktorisieren von \(\sum C_j X^j\) bei \(X=\zeta_p\) in der Reihenfolge der Tabelle prüfen.
+\[
+ (1-X^2)(1-X^{-2}),\quad X^{-1}(X-1)(X^4-1),\quad
+ 2X(1-X^2)^2.
+\]
+Also ist jedes \(U_\chi\) von null verschieden und außerhalb von \(2p\) eine Einheit. Artin-Formalismus und \(\tau(\chi)\tau(\chi^{-1})=m\) liefern
+\[
+ L(E/K,s)=L(E,s)L(A,s),\qquad
+ L(A,1)=\prod_{\chi\ne1}L(E,\chi,1)=P_p(\Omega_E/p)^{p-1}.
+\]
+Insbesondere ist der analytische Rang über \(K\) gleich zwei.
+\markpage{Die Primzahl des Turms}
+Wir schreiben \(K_\infty=\bigcup K_n\), \(\Gamma=\Gal(K_\infty/\Q)\). Der zur Einheit \(1+p\) gehörige Erzeuger werde durch \(1+T\) dargestellt. Wir setzen
+\[
+  \Lambda=\Z_p[[T]],\qquad X=\Sel_{p^\infty}(E/K_\infty)^\vee ,
+\]
+wobei der Dual hier im Sinne von Pontrjagin gemeint ist. In allen drei Fällen ist \(p\) gewöhnlich. Die Spuren \(a_p\) sind \(-2,-5,-3\). Sei \(\alpha\) die eindeutige Nullstelle von \(X_0^2-a_p X_0+p\) mit \(v_p(\alpha)=0\).
+
+Nach dem gewöhnlichen Teilbarkeitssatz von Kato in der Normierung von [10, §§3, 7, Satz~7.3] ist \(X\) ein Torsionsmodul und seine charakteristische Reihe teilt \(\mathcal L_p(T)\) in \(\Lambda\). Die Bildvoraussetzung folgt aus Lemma~1. Für die volle reelle Periode hat das zugehörige Maß die Werte
+\[
+ \mu(x+p^n\Z_p)=\alpha^{-n} S(x/p^n)-\alpha^{-n-1} S(x/p^{n-1})
+ \quad(p\nmid x).
+\]
+Diese Werte sind nach Abschnitt~8 \(p\)-adisch ganzzahlig. Ein globaler Vorzeichenwechsel der Symbolkonvention multipliziert die Reihe mit einer Einheit.
+
+\hdr{Warum die zweite Stufe genügt}
+Modulo \(p\) ist der Exponent \(\log_p\langle x\rangle/\log_p(1+p)\) gleich \(j(x)\). Sein Binomialkoeffizient zweiter Ordnung ist daher modulo \(p\) auf jeder Klasse modulo \(p^2\) konstant. Im zweiten Summanden des Maßes ist \(S(x/p)\) auf jeder Faser über \(x\bmod p\) fest. Die \(p\) Indizes kommen dort genau einmal vor. Ihr Beitrag verschwindet wegen \(\sum_{j=0}^{p-1}\binom j2=\binom p3\equiv0\bmod p\). Somit
+\[
+ [T^2]\mathcal L_p(T)\equiv \alpha^{-2} b_p\not\equiv0\pmod p .
+\]
+Dieser Test verwendet dieselben drei Zeilen wie das komplexe Produkt.
+\markpage{Von der Reihe zu den Punkten}
+\thm{Proposition 4.}
+Die Kummerabbildung induziert einen Isomorphismus
+\[
+ E(\Q)\otimes\Q_p/\Z_p \ \xrightarrow{\sim}\
+ \Sel_{p^\infty}(E/K_\infty),\qquad X\simeq(\Lambda/T)^2 .
+\]
+\lead{Beweis.}
+Die Gruppe \(E(K_\infty)\) hat keine \(p\)-Torsion. Andernfalls hätte die Pro-\(p\)-Gruppe auf dem nichttrivialen Raum der über \(K_\infty\) rationalen \(p\)-Torsion einen nichttrivialen Fixpunkt. Dies ergäbe rationale \(p\)-Torsion. Folglich ist die Restriktion auf \(H^1(-,E[p^\infty])\) aus jeder Stufe injektiv. Die Kummergruppe der Basis vom Korang \(r=\rk E(\Q)\ge2\) bettet sich ein. Damit besitzt \(X\) den Quotienten \((\Lambda/T)^r\). Es folgt
+\[
+  T^r\mid\operatorname{char}_\Lambda X\mid\mathcal L_p(T).
+\]
+Der Einheitskoeffizient erzwingt \(r=2\) und das charakteristische Ideal \((T^2)\). Der Kern von \(X\to(\Lambda/T)^2\) hat Träger der Kodimension mindestens zwei und ist endlich. Greenbergs Proposition 4.14 [11] schließt einen solchen nichttrivialen Untermodul aus, da die Selmergruppe kotorsionär ist, gute gewöhnliche Reduktion vorliegt und rationale \(p\)-Torsion fehlt.\done
+
+\hdr{Endliche Stufen}
+Die Selmergruppe jeder Stufe bettet sich in die obige Gruppe ein und enthält das Bild der Kummergruppe der Basis. Sie wird also vollständig durch rationale Punkte erfasst. Damit ist \(\Sha(E/K_n)[p^\infty]=0\) und der Rang bleibt zwei.
+
+Torsion von zu \(p\) teilerfremder Ordnung injiziert in die Reduktion bei \(p\). Wegen totaler Verzweigung ist die Wirkung auf dem Restklassenkörper trivial. Jeder solche Punkt ist also rational und null. Für \(R\in E(K_n)\) ist wegen der Ranggleichheit ein positives Vielfaches rational. Jede Differenz \(sR-R\) ist ein Torsionspunkt, also null. Das beweist die Gleichheit der Punktgruppen.
+\markpage{Ungerade Primzahlen außerhalb des Grades}
+Sei \(q\ne p\) eine ungerade Primzahl. Der Körper eines nichttrivialen Charakters von \(G\) ist \(D_\chi=\Q(\mu_p)\). Wir wählen eine Stelle über \(q\) und bezeichnen den vervollständigten Körper mit \(M\), seinen Ganzheitsring mit \(\OO\). Dieser ist unverzweigt über \(\Z_q\). Wir normieren \(v(q)=1\) und schreiben \(\ell\) für die Länge über \(\OO\). Alle Charaktere werden im selben Ring betrachtet.
+
+\thm{Proposition 5.}
+Mit \(U_\chi\) aus Abschnitt~10 ist der neue Anteil endlich und erfüllt
+\[
+  \ell\!\left(e\Sel_{q^\infty}(E/K)\otimes_{\Z_q}\OO\right)
+   \le \sum_{\chi\ne1}v(U_\chi)=v(P_p)=0 .
+\]
+Insbesondere ist \(e\Sha(E/K)[q^\infty]=0\).
+
+\hdr{Beweisweg und Konventionen}
+Wir führen den ganzzahligen Vergleich aus. Entscheidend ist, dass \(q\) auch 3 oder 227 sein kann. Zudem hat \(E\) bei 2 die Tamagawa-Zahl 3. Wir behalten die primitive Selmergruppe bis zur letzten Ungleichung in einer größeren Gruppe. Keine Tamagawa-Zahl wird invertiert.
+
+Der Charakter auf dem Tate-Modul und die Verdrillung der Neuform laufen in entgegengesetzte Richtungen. Wir verwenden die Kohomologiekonvention von Kato [12] mit arithmetischem Frobenius. Die dort mit \(p\) bezeichnete Primzahl heißt hier \(q\). Wir setzen
+\[
+ g=f\otimes\chi^{-1},\quad
+ T_\chi=T_qE\otimes_{\Z_q}\OO(\chi),\quad
+ T_\chi'=\Hom_{\OO}(T_\chi,\OO)(1)\simeq T_{\chi^{-1}} .
+\]
+Wir arbeiten mit diesen konkreten Gittern. Die Konstruktion legt eine Periode und das zugehörige duale lokale Gitter zugleich fest. Die Summe über die nichttrivialen Charaktere erlaubt es, in der lokalen Rechnung Punktzahlen über endlichen Körpern zu verwenden.
+\markpage{Die Korrespondenz zur Verdrillung}
+Für \(m=p^2\) ist \(g\) neu vom Niveau \(D=N_E m^2\). Dies ist der teilerfremde Fall \(r=c=0,\ v=2\) des Verdrillungssatzes in [13]. Der Nebencharakter \(\chi^{-2}\) erzeugt \(D_\chi\), weil \(p\) ungerade ist. Umgekehrt liegen die Koeffizienten in diesem Körper.
+
+Für eine Einheit \(a\bmod m\) sei \(\beta_a\colon X_1(D)\to X_0(N_E)\) durch \(z\mapsto z+a/m\) über \(\C\) gegeben. Wir bestimmen Definitionskörper und Galoiswirkung. Auf \(\C/(\Z z+\Z)\) markieren wir \(P_0=1/D\) und wählen \(Q_0=z/D\) mit vorgegebener primitiver Weil-Paarung. Wir bilden den Quotienten nach
+\[
+  \langle N_E m Q_0+N_E aP_0\rangle .
+\]
+Diese Untergruppe enthält \(N_E mP_0\), wie Multiplikation des Erzeugers mit \(m\) zeigt. Die Wahl von \(Q_0+rP_0\) anstelle von \(Q_0\) hat daher keinen Einfluss. Multiplikation mit \(m\) in der komplexen Uniformisierung realisiert den Quotienten mit Zielgitter \(\Z(z+a/m)+\Z\). Das Bild von \(mP_0\) ist \(1/N_E\) und liefert die benötigte zyklische Markierung.
+
+Wirkt \(\sigma_d\) auf den Einheitswurzeln der Ordnung \(D\) durch \(d\), so wird der Hilfspunkt zu \(dQ_0'+rP_0'\). Die Untergruppe entspricht dann \(d^{-1}a\bmod m\). Das zeigt die Definierbarkeit über \(\Q(\mu_m)\) und
+\[
+ {}^{\sigma_d}\beta_a=\beta_{d^{-1}a},\qquad
+ \mathcal B=\operatorname{pr}_g\sum_{a\bmod m}^{*}\chi(a)\beta_a^*\pi^*,
+ \qquad {}^{\sigma_d}\mathcal B=\chi(d)\mathcal B.
+\]
+Für \(\operatorname{pr}_g\) verwenden wir den Quotienten aus [12, §6.3] und halten den Koeffizientenkörper fest. Vor der Projektion wird das Differential zu \(2\pi i\,\tau(\chi)g(z)\,dz\). Sein Bild ist von null verschieden.
+\markpage{Ein Gitter für beide Vergleiche}
+Nach Vergleich und Irreduzibilität identifiziert \(\mathcal B\) die mit \(\chi\) verdrillte erste Kohomologie von \(E\) mit Katos zweidimensionaler Realisierung von \(g\). Als Gitter \(T_0\) nehmen wir das Bild von \(H^1_{\mathrm{\acute et}}(E_{\overline\Q},\Z_q)\otimes\OO\). Dann ist \(T_0(1)=T_\chi\) nach der Weil-Paarung. Eine ganzzahlige Projektion auf eine Neuform innerhalb der gesamten Jacobi-Varietät wird nicht benötigt.
+
+In der de-Rham-Kohomologie lesen wir die Gaußsumme in \(D_\chi\otimes_\Q\Q(\mu_m)\). Die Galoiswirkung auf den zweiten Faktor wirkt auf dieser Summe durch \(\chi^{-1}\). Somit steigt
+\[
+  w_\chi=\tau(\chi)\mathcal B\omega
+\]
+auf die Differentialgerade \(S(g)\) ab. Bei \(q\) liegt die Gaußsumme in \(\OO\otimes_{\Z_q}(\OO_K\otimes\Z_q)\), da sie unter \(\ker\chi\) fest ist. Sie ist eine Einheit mit Inverser \(\tau(\chi^{-1})/m\). Die Spurpaarung der unverzweigten Algebra ist perfekt. Durch \([M:\Q_q]\) wird an keiner Stelle dividiert.
+
+Sei \(\gamma_E\) die Plusklasse der Betti-Kohomologie mit Wert eins auf dem orientierten reellen Kreis. Mittelung einer Hebung unter Konjugation liefert sie im Gitter über \(\Z[1/2]\). Dies genügt bei unserer ungeraden Primzahl. Der Periodenvergleich [12, §§4, 6, 9] ergibt
+\[
+ \per_g(w_\chi)^+=\tau(\chi)\Omega_E\,\mathcal B\gamma_E .
+\]
+Für \(k=2,r=1,n=0\) lautet das Reziprozitätsgesetz [12, Satz 12.5(1)] zu \(\mathcal B\gamma_E\) somit
+\[
+ \exp^*(\loc_q z_\chi)
+   =P_q(\chi)\frac{L(E,\chi,1)}{\tau(\chi)\Omega_E}w_\chi
+   =P_q(\chi)\frac{U_\chi}{m}w_\chi .
+\]
+Hier entfernt \(P_q(\chi)\) den Eulerfaktor bei \(q\). Der Satz verwendet \(g^*=f\otimes\chi\), wie auch [12, §14.21] zeigt.
+\markpage{Die ganzzahlige Eulersystemschranke}
+Wir erläutern die Anwendung von [12, §§12--14] einschließlich der vertikalen Primideale. Sei \(\mathcal R=\OO[[\Gal(\Q(\mu_{q^\infty})/\Q)]]\). Vor der Verdrillung um 1 verwenden wir Katos inverse Limiten \(H^i_{\Iw}(T_0)\) über den zyklotomischen Ganzheitsringen mit invertiertem \(q\) und der Konvention zum direkten Bild aus §8.2. Sei
+\[
+  H^2_{\Iw,0}=\ker(H^2_{\Iw}\to H^2_{\Iw,\loc}),\qquad
+  Z=\mathcal R\langle z_\gamma\mid\gamma\in T_0\rangle .
+\]
+Die Indizes an \(z_\gamma\) bezeichnen hier die Betti-Eingabe. Wir benötigen \(Z\subset H^1_{\Iw}\) und für jedes Primideal \(\mathfrak h\) der Höhe eins
+\[
+  \ell_{\mathfrak h}(H^2_{\Iw,0})\le
+  \ell_{\mathfrak h}(H^1_{\Iw}/Z),                         \tag{1}
+\]
+wobei die Länge nach Lokalisierung gemeint ist. Wir führen das ganzzahlige Argument aus §13.14 aus, da die rationalen Moduln in der letzten Anzeige von 12.5(4) allein keine vertikale Schranke geben.
+
+Nach Lemma~1 enthält das Bild auf dem zyklotomischen Kern auch nach Verdrillung mit \(\chi\) die Gruppe \(\mathrm{SL}_2(\Z_q)\). Insbesondere sind alle stabilen Gitter homothetisch (§12.8). Nach 12.4(3) ist \(H^1_{\Iw}\) frei vom Rang eins. Die ganzzahligen Systeme aus 12.6 und 13.3 erzeugen nach dieser Homothetie einen Untermodul von \(Z\) von endlichem Index. Also ist \(Z\) an jeder Stelle der Höhe eins ganzzahlig und damit wegen der Freiheit über einem Produkt normaler Ringe ganzzahlig.
+
+Für festes \(\mathfrak h\) nehmen wir eine endliche Kombination dieser Systeme, die \(Z_{\mathfrak h}\) erzeugt und an jedem minimalen Primideal von null verschieden ist. Der nächste Abschnitt begründet die Wahl. Beide Vorzeichen haben Rang eins. Reinheit und Irreduzibilität gelten. Bei einer Transvektion mit Einheit als Eintrag ist der Kokern nach Abzug der Identität frei vom Rang eins. Satz 13.4(3) greift wegen \(q\ne2\). Sein Auswertungsideal misst genau den Index in einem freien Modul vom Rang eins. Dies beweist (1).
+\markpage{Erzeugung des Gitters in Höhe eins}
+\hdr{Wahl des Systems}
+Nach 12.5(2) ist \(H^1_{\Iw}/Z\) ein Torsionsmodul. Der Index aus 12.6 ist endlich und verschwindet in Kodimension eins. Sei \(\Delta_q\) die Untergruppe der Ordnung \(q-1\) in \(\Z_q^\times\). Ihre Charakteridempotenten sind ganzzahlig und zerlegen \(\mathcal R\) in Potenzreihenringe. Bei einem Führer \(q^n a\) mit \(q\nmid a\) lassen wir \(\Delta_q\) auf dem \(q\)-Anteil und die Identität auf dem \(a\)-Anteil wirken. Dies verträgt sich mit Normen und Eulerfaktoren.
+
+Für ein Symbol \(a(A_0)\) sei \((d_{\rm aux},A_0)=1\) wie in [12, §§8.1, 8.9]. Abseits von \(q\) verwendet der Beweis in §13.12 nur \(A_0=q^j\). Dann gilt dies automatisch. Am Primideal über \(q\) jeder Komponente nehmen wir wie in §13.12 die \(\mathrm{SL}_2(\Z)\)-Symbole nach Satz 13.6 und Lemma 13.10(2). Im Gewicht zwei ist der gemeinsame Faktor in (13.10.1)
+\[
+ c^2 d_{\rm aux}^2(1-\sigma_c)(1-\sigma_{d_{\rm aux}})
+ \prod_{\ell\mid D,\ \ell\ne q}
+   (1-\overline{a_\ell(g)}\,\ell^{-2}\sigma_\ell^{-1}) .
+\]
+Wir wählen \(c,d_{\rm aux}>1\) teilerfremd zu \(6q\), beide eins modulo der Stufe \(D\). Jedes hier auftretende Gruppenelement projiziert nichttrivial auf den torsionsfreien zyklotomischen Faktor. Seine Reduktion ist dort auch in Charakteristik \(q\) eine nichtkonstante Reihe, wie die endlichen zyklischen Quotienten zeigen. Daher verschwindet kein Faktor modulo \(q\) auf irgendeiner Komponente. Der Multiplikator ist am vertikalen Primideal eine Einheit.
+\clearpage
+\pdfbookmark[2]{Vom Kern zur globalen Kohomologie}{local2}
+\hdr{Nichtverschwinden auf allen Komponenten}
+Auf der Komponente von \(\mathfrak h\) wählen wir ein ganzzahliges System, das \(Z_{\mathfrak h}\) erzeugt. Das geht über dem lokalisierten diskreten Bewertungsring. Auf jeder anderen Komponente wählen wir ein ganzzahliges System mit dort nichttrivialer Projektion. Wir projizieren und addieren diese endlich vielen Systeme, nachdem wir die endlichen Ausnahmemengen aus 13.3 vereinigt haben. Das so erhaltene System erfüllt die Nichtverschwindungsvoraussetzung 13.4(i) bei unverändertem lokalem Index.
+
+\hdr{Der lokale Term}
+Nach §12.2 ist das lokale \(H^2_{\Iw,\loc}\) bis auf Verdrillung dual zu Invarianten über \(\Q_q(\mu_{q^\infty})\) in einem diskreten Modul von endlichem \(\OO\)-Korang. Daher ist es über \(\OO\) endlich erzeugt und seine Lokalisierung über \(q\) ist null. Bei guter Reduktion verschwinden die übrigen Lokalisierungen der Höhe eins nach 12.5(3).
+
+Für \(q=3,227\) ist die zyklotomische Erweiterung total verzweigt. Ein sie fixierender Frobeniuslift wirkt wegen der nicht zerfallenden Reduktion auf beiden Tate-Teilquotienten der dualen Verdrillung durch \(-\chi(q)^{-1}\). Die Differenz zu eins ist eine Einheit, denn der Charakter hat ungerade, zu \(q\) teilerfremde Ordnung. Die Invarianten verschwinden. Daher dürfen wir in (1) stets \(H^2_{\Iw,0}\) durch \(H^2_{\Iw}\) ersetzen.
+\markpage{Spezialisierung beim trivialen Charakter}
+Wir verdrillen um 1, projizieren auf den trivialen \(\Delta_q\)-Anteil und setzen \(T=T_\chi\). Die resultierenden Iwasawa-Gruppen heißen \(W^i\), das Bild des Zetagitters \(W^1_0\). Dessen Erzeuger ist die Verdrillung der Klasse zu \(\mathcal B\gamma_E\). Wegen \(z_{\iota\gamma}=-\sigma_{-1}z_\gamma\) in 12.5(1) wählt der triviale Anteil nach der Verdrillung die Plus-Eingabe wie in 14.16(2). Die Spezialisierung \(z=z_\chi\) hat nach Abschnitt~15 ein nichttriviales duales Exponentialbild.
+
+Sei \(a\) ein Erzeuger des Augmentationsideals und \(D^i=H^i(\Z[1/q],T)\) in Katos Konvention. Nach [12, (14.14.1--2)] gilt
+\[
+ 0\longrightarrow W^1/aW^1\longrightarrow D^1
+   \longrightarrow W^2[a]\longrightarrow0,\qquad
+ D^2=W^2/aW^2 .
+\]
+Der freie Modul \(W^1\) hat Rang eins. Die nichttriviale Spezialisierung von \(z\) schließt \((a)\) aus dem Träger von \(W^1/W^1_0\) aus. Nach (1) gilt dasselbe für \(W^2\). Also sind \(W^2[a]\) und \(D^2\) endlich. Die Längenformel zur Spezialisierung [12, Lemma 14.15] liefert
+\[
+ \ell(D^2)-\ell(W^2[a])\le
+ \ell\big(W^1/(aW^1+W^1_0)\big)
+       =\ell(D^1/\OO z)-\ell(W^2[a]).
+\]
+Die Differenz der Längen von Kokern und Kern von \(a\) ist nämlich additiv. Auf endlichen Moduln verschwindet sie, also gehen nur die Längen in Höhe eins ein. Auf einem Primquotienten zu einem von \((a)\) verschiedenen Primideal der Höhe eins ist die Differenz nichtnegativ. Somit gilt
+\[
+                 \ell(D^2)\le\ell(D^1/\OO z).              \tag{2}
+\]
+Diese Herleitung umfasst die beiden nicht zerfallenden Primzahlen. Die Anwendung von [12, Satz 14.5(3)] allein im Fall guter Reduktion würde sie offenlassen.
+\markpage{Lokale Torsion in der Dualität}
+Sei \(T'=T_\chi'\), \(V'=T'\otimes M\) mit Tensorprodukt über \(\OO\). Katos Gruppe \(S(T')\) aus §14.8 ist der Kern von
+\[
+  H^1(\Z[1/q],V'/T')\longrightarrow
+ H^1(\Q_q,V'/T')/\im H_f^1(\Q_q,V').
+\]
+Sie enthält die Bloch--Kato-Selmergruppe. Für die lokale Rechnung schreiben wir \(H_s^1=H^1(\Q_q,T)/H_f^1(\Q_q,T)\) mit der durch Urbild definierten ganzzahligen endlichen Bedingung. Die globalen Invarianten in beiden diskreten Moduln verschwinden nach Lemma~1. Durch Restriktion auf den generischen Punkt ist insbesondere \(D^1\) torsionsfrei. Sein Rang ist nach Abschnitt~18 eins. Da das duale Exponentialbild von \(z\) nicht verschwindet, ist \(D^1\to H_s^1\) injektiv.
+
+Die exakte Folge [12, (14.9.3)] ergibt nun
+\[
+ 0\longrightarrow D^1\longrightarrow H_s^1
+ \longrightarrow S(T')^\vee\longrightarrow D^2
+ \longrightarrow H^2(\Q_q,T)\longrightarrow0 .
+\]
+Dabei ist \(H_s^1\) ein Gitter vom Rang eins. Nach der unverzweigten Erweiterung, die die Verdrillung auflöst, folgt dies aus Kummerabbildung und lokaler Dualität. Im nächsten Abschnitt berechnen wir den Index des lokalen Bildes von \(z\) in diesem Gitter. Für \(b_\chi=\ell H^2(\Q_q,T)\) folgt nach (2)
+\[
+ \begin{aligned}
+ \ell S(T')&=\ell(H_s^1/\OO z)-\ell(D^1/\OO z)+\ell(D^2)-b_\chi\\
+             &\le\ell(H_s^1/\OO z)-b_\chi .
+ \end{aligned}\tag{3}
+\]
+Die lokale Tate-Dualität identifiziert \(b_\chi\) mit der Länge von \(H^0(\Q_q,V'/T')\). Über einem unverzweigten lokalen Zerfällungskörper \(F\) der Verdrillung ist \(E(F)[q^\infty]\) nach Reduktion und wegen des unten gezeigten torsionsfreien formalen Kerns endlich. Daher ist \(H^0(F,V')=0\) und \(b_\chi\) endlich, eventuell positiv.
+
+Unter Restriktion entspricht \(\Sel_{\mathrm{BK}}(\Q,V'/T')\subseteq S(T')\) dem \(\chi\)-Eigenraum von \(\Sel_{q^\infty}(E/K)\otimes\OO\). Denn Restriktion und Korestriktion liefern bei Gruppenordnung \(p\) prim zu \(q\) eine Zerlegung, auch für die lokalen Kummerbedingungen [14, Beispiel 3.11]. Das Tensorieren mit \(\chi^{-1}\) macht genau diesen Eigenraum invariant.
+\markpage{Das singuläre Gitter und die Eulerfaktoren}
+Sei \(F_q=K\otimes\Q_q\), ein Produkt unverzweigter Körper. Wir setzen \(d=p-1\), \(b=\sum b_\chi\). Mit \(t\) bezeichnen wir die Länge des neuen \(q\)-primären Anteils der Reduktionsgruppen über \(F_q\) einschließlich der Komponenten. Die tatsächliche lokale \(q\)-Potenz-Torsion im neuen Anteil hat Länge \(b\). Wir erweitern durchgehend die Skalare auf \(\OO\). Dies erhält die Länge, weil \(\OO/\Z_q\) unverzweigt ist.
+
+\hdr{Das Logarithmengitter}
+Der Logarithmus bildet die \(q\)-adische Vervollständigung der lokalen Punkte modulo Torsion in den Tangentialraum ab. Auf dem Reduktionskern ist er in der Néron-Koordinate ein Isomorphismus auf \(q\OO_{F_q}\), da \(q\) ungerade ist. Dort lässt sich die formale Reihe invertieren, deren Term vom Grad \(n\) auf dieser Kugel mindestens die Bewertung \(n-v_q(n)\) hat. Der Reduktionskern ist torsionsfrei. Im neuen Anteil enthält das freie Logarithmengitter \(q\,e\OO_{F_q}\) mit Quotient der Länge \(t-b\). Seine Determinante hat also die Bewertung
+\[
+                       d-t+b .
+\]
+Hier wird \(e\OO_{F_q}\) mit \(\OO\) tensoriert. Das Exponential in der Kummerabbildung ist das gewöhnliche Exponential [14, Beispiel 3.11]. Nach Adjunktion [15, Proposition II.5] bleibt das duale Gitter zu bestimmen.
+
+\hdr{Ganzzahlige lokale Dualität}
+Es bezeichne \(H^i\) die lokale Kohomologie bei \(q\). In der Folge zu \(T\subset V=T\otimes_\OO M\) ist das Bild von \(H^1(V)\) in \(H^1(V/T)\) gleich \(H^1(T)\otimes_\OO M/\OO\). Der Kokern ist die endliche Gruppe \(H^2(T)\). Dualität gibt damit
+\[
+ 0\to H^2(T)^\vee\to H^1(T')\to\Hom_\OO(H^1(T),\OO)\to0 .
+\]
+Hier gehen die perfekte Spurform auf \(\OO\) und die lokale Tate-Dualität ein. Über \(M\) sind die endlichen Bedingungen nach [14, Proposition 3.8] orthogonale Komplemente. Übergang zu den Urbildern ergibt
+\[
+ 0\to H^2(T)^\vee\to H_f^1(T')\to\Hom_\OO(H_s^1,\OO)\to0 .
+\]
+\clearpage
+\pdfbookmark[2]{Gitter und Reduktionsordnungen}{loglat}
+\hdr{Berechnung der dualen Determinante}
+Dieser Schluss verwendet nur den Dualitätsschritt von [12, §14.18]. Insbesondere benötigen wir bei \(3,227\) keine kristalline Voraussetzung. Das singuläre Gitter unter dem dualen Exponential ist somit das Dual des freien Logarithmengitters. Das Néron-Differential ist dual zur gewählten Koordinate. Die Spurform auf der unverzweigten Algebra ist unimodular und die Charakterprojektoren teilen nur durch \(p\). Für die Gaußsummen aus Abschnitt~15 in entgegengesetzten Richtungen gilt
+\[
+ \Tr_{F_q/\Q_q}\big(\tau(\chi)\tau(\chi^{-1})\big)=p m \in\OO^\times .
+\]
+Die Spur ist \(\OO\)-linear fortgesetzt. Diese ganzen Elemente erzeugen also ihre jeweiligen Geraden. In den Basen \(w_\chi\) hat die Determinante des singulären Gitters Bewertung \(t-b-d\).
+
+\hdr{Die Reduktionsordnung}
+Bei guter bzw. nicht zerfallender multiplikativer Reduktion lauten die reziproken Faktoren aus Abschnitt~15
+\[
+ P_q(\chi)=
+ \begin{cases}
+ 1-a_q\chi(q)/q+\chi(q)^2/q & (q\nmid N_E),\\
+ 1+\chi(q)/q & (q=3,227).
+ \end{cases}
+\]
+Das Produkt über die nichttrivialen Charaktere hat Bewertung \(t-d\). Im guten Fall schreiben wir \(X^2-a_qX+q=(X-\alpha_q)(X-\beta_q)\). Zerfällt \(q\) in \(K\), ist jedes \(qP_q(\chi)\) gleich \(\#E(\F_q)\) und \(t\) die Bewertung der \(d\)-ten Potenz dieser Zahl. Ist \(q\) träge, durchlaufen die \(\chi(q)\) einschließlich des trivialen Charakters alle \(p\)-ten Einheitswurzeln. Dann gilt
+\[
+ \prod_{\chi\ne1}qP_q(\chi)
+   =\frac{(1-\alpha_q^p)(1-\beta_q^p)}
+           {(1-\alpha_q)(1-\beta_q)}
+   =\frac{\#E(\F_{q^p})}{\#E(\F_q)} .
+\]
+Der Quotient entfernt genau den invarianten Anteil. Im nicht zerfallenden Fall hat der Torus über jeder Restkörpererweiterung ungeraden Grades \(f\) genau \(q^f+1\) Punkte. Die Komponentengruppen haben Ordnung 2 oder 1. Daher ist \(t=0\) und jedes \(P_q(\chi)\) hat Bewertung \(-1\).
+\clearpage
+\pdfbookmark[2]{Abschluss für ungerade Primzahlen}{product}
+\hdr{Beweis von Proposition 5}
+Der Index der lokalen Klassen ist die Differenz der Determinantenbewertungen der Klassen und des Gitters. Mit der Reziprozitätsformel erhalten wir
+\[
+ \sum_{\chi\ne1}\ell(H_s^1/\OO z_\chi)
+     = (t-d)+\sum_{\chi\ne1}v(U_\chi)-(t-b-d)
+     = v(P_p)+b .
+\]
+Bei Summation von (3) hebt sich \(b\) weg. Nach Abschnitt~10 gilt \(v(P_p)=0\). Damit ist die Behauptung bewiesen. Jeder Charakter kommt über dem gemeinsamen Koeffizientenring einmal vor. Weder eine Division durch \(p-1\) noch ein Faktor für den Restklassengrad geht ein.\done
+
+\hdr{Die Schranke für höhere Charakterordnungen}
+Für die spätere Anwendung halten wir die Erweiterung fest. In der Bezeichnung der Abschnitte~36--39 sei \(j\ge1\) und sei \(q\ne p\) eine ungerade Primzahl. Auf \(K_j\) entferne \(e_{j,j-1}\) die Invarianten von \(K_{j-1}\). Dann gilt
+\[
+ \ell_{\Z_q}\big(e_{j,j-1}\Sel_{q^\infty}(E/K_j)\big)\le v_q(M_j).
+\]
+Wir nennen die Änderungen im Beweis. Wir nehmen \(m=p^{j+1}\) und den Ganzheitsring \(\OO\) von \(\Q_q(\mu_{p^j})\), weiterhin unverzweigt. In Abschnitt~14 verwenden wir [13] mit \(v=j+1\). Der Nebencharakter erzeugt wie zuvor den Körper. In Lemma~1 fixiert die gewählte Trägheitsgruppe jede Stufe. Abschnitt~37 zeigt das Nichtverschwinden für alle Charaktere der genauen Ordnung \(p^j\). Die Spur der gepaarten Gaußsummen ist nun die Einheit \(p^j m\).
+
+Für die Reduktionsordnung bei gutem \(q\) bezeichne \(f_i\) den Restklassengrad in \(K_i\). Die Werte aller Charaktere von \(G_i\) bei \(q\) durchlaufen die \(f_i\)-ten Einheitswurzeln je \(d_i/f_i\) Mal. Damit hat das Produkt der \(qP_q(\chi)\) den Wert \(\#E(\F_{q^{f_i}})^{d_i/f_i}\). Division des Ergebnisses für \(i=j\) durch das für \(i=j-1\) entfernt die Invarianten über dem unteren Körper. An den beiden nicht zerfallenden Primzahlen bleiben die Restklassengrade ungerade. Dieselbe Kürzung wie oben liefert die Schranke mit \(d=\var(p^j)\).
+
+In Abschnitt~39 treten diese Summanden über \(K_b\) auf. Restriktion von \(K_j\) identifiziert die Summanden genauer Ordnung, da der Erweiterungsgrad bei \(q\) eine Einheit ist. Daher gilt \(v_q(\#\Sha(A_{b,a}))\le\sum_{j=a+1}^b v_q(M_j)\) für ungerade \(q\ne p\).
+\markpage{Zweierabstieg über dem zyklischen Körper}
+\thm{Proposition 6.}
+In allen drei Körpern ist \(e\Sel_2(E/K)=0\) und damit \(e\Sha(E/K)[2^\infty]=0\).
+
+\hdr{Die Abstiegsalgebra}
+Für den Beweis verwenden wir den kubischen Körper und sein Kompositum
+\[
+  H=\Q(b),\qquad b(b-2)^2=18,\qquad
+  \xi=3-b^2,\qquad L=HK .
+\]
+Das Polynom für \(b\) ist Eisenstein bei 2 und \(f_0(\xi)=0\). Der Körper \(H\) wird von \(\xi\) erzeugt, denn wegen des Grades drei von \(b\) ist \(\xi\) irrational. Die Galoishülle hat Gruppe \(S_3\) und ist zu \(K\) disjunkt. Somit ist \(L=K(\xi)\) kubisch über \(K\).
+
+Der übliche Abstieg im Modell mit normiertem kubischem Polynom [16, §1] identifiziert \(H^1(K,E[2])\) mit dem Kern der Norm auf Quadratklassen. Wegen des ungeraden Relativgrades ist dies ebenso
+\[
+             L^\times/(K^\times L^{\times 2}).
+\]
+Auf den Quadratklassen ist die Norm nämlich eine Retraktion der Skalareinbettung. Lokal gilt dieselbe Beschreibung mit der kubischen Algebra. Ein Punkt mit \(y\ne0\) geht auf \(x-\xi\). Wegen Stetigkeit genügen solche Punkte an den unten verwendeten lokalen Stellen.
+
+\hdr{Weshalb Klassenzahlen auftreten}
+Hat ein Element an allen endlichen Stellen gerade Bewertungen, ist sein Hauptideal ein Quadrat. Bei ungerader Klassenzahl von \(L\) ist auch die Idealquadratwurzel ein Hauptideal. Dann stammt die Quadratklasse von einer Einheit. Wir beweisen genau diese Ungeradheit durch einen Regulatorvergleich mit strengen Fehlerschranken. Wir setzen keine Klassengruppenrechnung aus der Suche voraus.
+\markpage{Körper, Ordnungen und Restklassengrade}
+Das Polynom \(b^3-4b^2+4b-18\) hat Diskriminante \(-908\cdot9\). Das Element \(b(b-2)/3\) erfüllt \(u^3-4u-12=0\). Seine Adjunktion liefert einen durch 3 teilbaren Index. Bei 2 gibt es wegen der Eisenstein-Eigenschaft keinen Index und 227 tritt nur einfach auf. Also ist \(D_H=-908\). Die reduzierte kubische Gleichung hat Diskriminante \(-4\cdot908\) und Index zwei.
+
+Nach der Führer-Diskriminanten-Formel tragen alle \(p-1\) nichttrivialen Charaktere den Führer \(p^2\) bei [18]. Da die beiden Diskriminanten teilerfremd sind, gilt
+\[
+  D_K=p^{2(p-1)},\qquad |D_L|=908^p p^{6(p-1)},\qquad
+  (r_1(L),r_2(L))=(p,p).
+\]
+Wir verwenden die Gaußsche Periode und den Erzeuger
+\[
+ \theta=\sum_{i=1}^{p-1}\zeta_{p^2}^{\,i^p},\qquad
+ \sigma=\Fr_2\in G .
+\]
+Die Exponenten bilden die zahme Untergruppe. Durch Summation über die Einheiten folgt, dass die Spur von \(\theta\) aus \(K\) null ist. Die Datei \texttt{Units.py} prüft die angegebene normierte Gleichung vom Grad \(p\) modulo \(\Phi_{p^2}\). Das konstante Glied ist ungerade. Also ist \(\theta\ne0\). Die Spur schließt einen rationalen Wert aus, womit die Minimalität folgt.
+
+Die Primzahl 2 ist in \(K\) träge, denn \(2^{p-1}\not\equiv1\bmod p^2\). Die Reduktion von \(\theta\) hat Spur null und ist von null verschieden. Sie liegt wegen des ungeraden Grades \(p\) nicht in \(\F_2\). Damit bleibt das Periodenpolynom bei 2 irreduzibel. Bei 3 gibt derselbe Potenztest die Restklassengrade \(5,7,1\). In \(H\) zerfällt 3 vollständig, wie die reduzierte kubische Gleichung modulo 3 zeigt.
+\markpage{Nachweis eines ungeraden Einheitenindex}
+Jede Spalte in \texttt{Candidates.json} hat die Form
+\[
+  w=\frac1d\sum_{j=0}^2\sum_{i=0}^{p-1} c_{ij}\,\theta^i b^j .
+\]
+Der Nenner steht zuerst, der Index \(i\) läuft am schnellsten. Die Kandidaten stammen aus einer Suche mit PARI. Zur Prüfung bildet \texttt{Units.py} die ganzzahlige Multiplikationsmatrix zu \(dw\). Im charakteristischen Polynom vom Grad \(3p\) ist der Koeffizient vom Grad \(i\) durch \(d^{3p-i}\) teilbar. Nach Division durch diese Potenzen erhalten wir für \(w\) ein normiertes ganzzahliges Polynom mit konstantem Glied \(\pm1\). Dies prüft alle 43 Einheiten.
+
+\hdr{Unabhängigkeit modulo Quadraten}
+Wir nehmen \(-1\) hinzu und werten quadratische Restcharaktere an Stellen vom Grad eins aus. Das Periodenpolynom zerfällt bei den angegebenen Primzahlen vollständig mit einfachen Nullstellen. Für \(b\) verwenden wir nur die einfachen Linearfaktoren. Die Tabelle gibt die Anzahl dieser Linearfaktoren für die Primzahlen in der angegebenen Reihenfolge an. Alle Nenner sind invertierbar.
+\begin{center}
+\begin{tabular}{rllr}\toprule
+\(p\)&Primzahlen&Linearfaktoren für \(b\)&Rang über \(\F_2\)\\\midrule
+5&101, 107&3, 1&10\\
+7&67, 79&1, 3&14\\
+11&233, 241, 251&1, 1, 1&22\\\bottomrule
+\end{tabular}
+\end{center}
+Alle Matrizen haben vollen Spaltenrang. Ist eine globale Einheit in \(L\) ein Quadrat, ist sie das Quadrat einer Einheit. Nach dem Dirichletschen Einheitensatz hat der Raum der Einheiten modulo Quadraten einschließlich des Vorzeichens die Dimension \(2p\). Die angegebene Gruppe mit Vorzeichen hat daher endlichen ungeraden Index \(I\) in \(\OO_L^\times\). Ihr Regulator \(R_0\) ist \(I R_L\).
+
+Es bleibt \(I=h_L\) zu zeigen. Ob diese ganze Zahl eins ist, müssen wir nicht entscheiden.
+\markpage{Residuum der Dedekindschen Zetafunktion}
+Sei \(\rho\) die zweidimensionale Standarddarstellung von \(S_3\) zur Galoishülle von \(H\). Nach der analytischen Klassenzahlformel [17] und dem Artin-Formalismus [18, 19] gilt
+\[
+ \begin{aligned}
+ h_L R_L&=\frac{2\sqrt{|D_L|}}{2^p(2\pi)^p}
+                             \Res_{s=1}\zeta_L(s),\\
+ \Res_{s=1}\zeta_L(s)&=L(1,\rho)
+   \prod_{\chi\ne1} L(1,\chi)L(1,\rho\otimes\chi).
+ \end{aligned}
+\]
+Der Körper \(L\) hat reelle Stellen und daher nur die Einheitswurzeln \(\pm1\). Der Permutationscharakter für \(H\) ist \(1+\rho\). Das Tensorprodukt mit der regulären Darstellung von \(G\) ergibt die Formel. Für ein konjugiertes Paar primitiver gerader Charaktere liefert die Fourier-Entwicklung von \(-\log|1-e^{2\pi i x}|\)
+\[
+ |L(1,\chi)|^2=\frac{1}{p^2}
+ \left|\sum_{a=1,\ (a,p)=1}^{p^2-1}
+             \chi(a)\log(2\sin(\pi a/p^2))\right|^2 .
+\]
+Dabei ist das Betragsquadrat der Gaußsumme \(p^2\).
+
+\hdr{Die Faktoren vom Grad zwei}
+Die Darstellung \(\rho\) wird von einem nichttrivialen kubischen Charakter über dem imaginärquadratischen Teilkörper induziert. Für die Verdrillungen multiplizieren wir diesen Charakter mit der Einschränkung des Dirichlet-Charakters. Die Produkte bleiben nichttrivial. Damit sind die Funktionen ganze Hecke-Funktionen. Die komplexe Konjugation hat die Eigenwerte \(1,-1\). Der Führer von \(\rho\) ist nach der Führer-Diskriminanten-Formel \(908\). Bei nichttrivialer Verdrillung ergibt die Teilerfremdheit der Führer \(908p^4\).
+
+Der lokale Faktor von \(L(s,\rho)=\zeta_H(s)/\zeta(s)\) ist 1 bei 2 und \((1-227^{-s})^{-1}\) bei 227. Sonst ist die Spur die Anzahl der Nullstellen von \(u^3-4u-12\) minus eins und die Determinante der Diskriminantencharakter. Multiplikativität und die quadratische Rekursion bestimmen alle Koeffizienten.
+\markpage{Ein ganzzahliger Schluss aus Intervallen}
+Sei \(c\) der Führer einer der Funktionen vom Grad zwei, \(A_0=\sqrt c/(2\pi)\), \(a_n\) ihre Koeffizienten und \(w\) ihr Wurzelzeichen. Die Vervollständigung ist bis auf eine Konstante \(A_0^s\Gamma(s)L(s)\). Für \(t>0\) setzen wir
+\[
+  F(t)=\sum_{n\ge1}a_n e^{-nt/A_0}.
+\]
+Mellin-Inversion und Funktionalgleichung ergeben \(F(t)=w t^{-1}\overline{F(1/t)}\). Die vervollständigte Funktion ist ganz und fällt in vertikalen Streifen schnell ab. Bei der Konturverschiebung werden keine Pole überquert. Das Intervall bei \(1\) schließt in jedem Fall null aus. Damit ist \(w=F(1)/\overline{F(1)}\) ohne Vorzeichenwahl bestimmt. Die Teilung des Mellin-Integrals bei 1 liefert
+\[
+ \begin{aligned}
+ L(1)&=\sum_{n\ge1}a_n e^{-n/A_0}/n+
+   \frac{w}{A_0}\sum_{n\ge1}\overline{a_n}\,E_1(n/A_0),\\
+ E_1(x)&=\int_1^\infty e^{-xu}\frac{du}{u}.
+ \end{aligned}
+\]
+Nach \(m\) Termen setzen wir \(z=e^{-1/A_0}\), \(s_0=z^{m+1}/(1-z)\). Wegen \(|a_n|\le d(n)\le n\) und \(E_1(x)\le e^{-x}/x\) sind die beiden Reste in \(L(1)\) jeweils durch \(s_0\) beschränkt. Für den Rest in \(F(1)\) gilt die Schranke
+\[
+                     s_0\left(m+1+\frac z{1-z}\right).
+\]
+Für \(p=5,7,11\) verwenden wir \(j=140,202,365\) in dieser Reihenfolge. Wir wählen \(m=5j\) für den unverdrillten und \(m=5p^2 j\) für jeden verdrillten Faktor. Die größte Grenze ist \(220825\). Das Programm ordnet vor der endlichen Fourier-Summation die Koeffizienten nach Charakterindex. Sämtliche Exponentialintegrale, Reste, komplexen Phasen und Determinanten werden mit Arb [20] ausgewertet.
+\clearpage
+\pdfbookmark[2]{Ungeradheit}{classindex}
+\thm{Lemma 7.}
+In jedem der Körper \(L\) ist die Klassenzahl \(h_L\) ungerade.
+
+\lead{Beweis.}
+Wir verwenden die logarithmische Einbettung mit Koordinaten \(\log|u_v|\) an reellen und \(2\log|u_v|\) an komplexen Stellen. Wir streichen eine Koordinate. Der Betrag der Determinante des resultierenden Einheitengitters ist \(R_L\). Sei \(r=2p-1\). Hätte ein nichttrivialer Gittervektor eine Maximumsnorm kleiner als \(1/(16r)\), wäre der Betrag der fehlenden Koordinate nach der Produktformel höchstens \(1/16\). Für die entsprechende Einheit \(u\ne\pm1\) folgte
+\[
+ 1\le |N_{L/\Q}(u^2-1)|\le
+ \big((e^{1/8}-1)(e^{1/8}+1)^2\big)^p<1 .
+\]
+Die beiden Faktoren stammen von den reellen bzw. komplexen Stellen. Der Minkowskische Gitterpunktsatz für einen Würfel gibt
+\[
+                         R_L\ge(16r)^{-r}.
+\]
+Wir berechnen \(R_0\) direkt aus den Spalten von Abschnitt~23 an allen Einbettungen mit einer gestrichenen Zeile. Die Residuenrechnung schließt unabhängig davon \(h_L R_L\) ein. Die Datei \texttt{Index.py} prüft die folgenden oberen Schranken mit \(B\) Bit Genauigkeit für das Residuum und \(2B+256\) für die Determinante.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+\(p\)& \(r\)&\(B\)&\((16r)^r |R_0-h_L R_L|\)\\\midrule
+5&9&352&\(<2\cdot10^{-28}\)\\
+7&13&496&\(<3\cdot10^{-37}\)\\
+11&21&896&\(<6\cdot10^{-65}\)\\\bottomrule
+\end{tabular}
+\end{center}
+Die letzte Spalte beschränkt die ganze Zahl \(|I-h_L|\) nach oben. Sie muss null sein. In Abschnitt~23 wurde die Ungeradheit von \(I\) gezeigt. Dies beweist das Lemma ohne eine Klassengruppenschranke unter der verallgemeinerten Riemannschen Vermutung.\done
+\markpage{Wo ungerade Bewertungen möglich sind}
+Wir vertreten eine Selmerklasse vor dem Quotientieren nach Skalaren durch eine Quadratklasse mit quadratischer Norm. Die Anwendung von \(e\) vertauscht mit der Paritätsabbildung auf den Bewertungen. Wir bestimmen, wo der so erhaltene Vektor von null verschieden sein kann.
+
+\hdr{Außerhalb von \(2,3,227\)}
+An jeder solchen Stelle ist die reduzierte kubische Gleichung separabel. Hat \(x\) negative Bewertung, gilt \(2v(y)=3v(x)\). Daher ist \(v(x)\) gerade. Jede Differenz zu einer ganzen Nullstelle hat gerade Bewertung. Ist \(x\) ganz, kann höchstens eine Nullstelle denselben Rest haben. Sie hebt sich dann über dem lokalen Grundkörper und die Bewertung dieser Differenz ist gerade, da das Produkt \(y^2\) ergibt. Dies gilt auch an Stellen über \(p\).
+
+\hdr{Die Primzahl 227}
+Modulo 227 lautet die Zerlegung \((x-53)^2(x-122)\). Direktes Einsetzen ergibt
+\[
+  f_0(53)=227\cdot612,\qquad f_0'(53)=227\cdot36 .
+\]
+Über einer unverzweigten Erweiterung hat \(f_0(x)\) daher Bewertung eins für \(x\equiv53\). Die doppelte Nullstelle ist für einen Punkt unmöglich. Bei der einfachen Nullstelle greift weiterhin das vorherige Argument.
+
+\hdr{Die Primzahlen 2 und 3}
+Über 2 gibt es genau eine Primstelle von \(L\). Bei 3 und \(p=5,7\) bleibt jede der drei Primstellen von \(H\) in \(L\) prim. Die entsprechenden Bewertungen sind \(G\)-invariant und werden von \(e\) annulliert. Für \(p=11\) trägt die einfache Nullstelle an jeder der elf Primstellen von \(K\) über 3 eine gerade Bewertung bei. Die beiden übrigen Paritäten stimmen überein, da ihre Summe gerade ist. Nach Anwendung von \(e\) bleiben somit höchstens zehn Bits.
+\markpage{Der globale Suchraum}
+\hdr{Einheiten modulo Skalaren}
+Die Einheiten von \(L\) und \(K\) modulo Quadraten haben die Dimensionen \(2p\) und \(p\). Die Norm zurück nach \(K\) spaltet die Einbettung des zweiten Raums. Insbesondere vertritt eine Einheit von \(L\), deren Quadratklasse skalar ist, die Klasse einer Einheit von \(K\). Der Quotient der Einheitenräume hat Dimension \(p\).
+
+Die Norm nach \(H\) identifiziert die \(G\)-Invarianten des ersten Raums mit den Einheitenklassen von \(H\). Einbettung nach Norm ist nämlich die Summe über \(G\) und damit in Charakteristik zwei die Identität auf den Invarianten. Die entsprechenden Invarianten für \(K\) sind die rationalen Vorzeichen. Invariantenbildung ist hier exakt. Die invariante Dimension im Quotienten ist also \(2-1=1\). Der neue Anteil hat Dimension \(p-1\) und wird erzeugt durch
+\[
+        u\,\sigma u\qquad(u\ \text{in}\ \texttt{Candidates.json}),
+\]
+denn das Bild von \(1-\sigma\) ist der mit \(e\) projizierte Modul.
+
+\hdr{Zehn zusätzliche Richtungen für \(p=11\)}
+Das Element \(v\) aus \texttt{Pair.json} ist ganz und hat Absolutnorm neun. In einem der elf Tripel bei 3 sind seine Bewertungen \((0,1,1)\) mit der einfachen Nullstelle zuerst. Alle anderen verschwinden. Abschnitt~29 erläutert die exakte lokale Prüfung. Die zehn Klassen
+\[
+         \sigma^i(v\,\sigma v),\qquad 0\le i<10 ,
+\]
+liefern aufeinanderfolgende Paarsummen, eine Basis der Vektoren geraden Gewichts auf elf Einträgen. Ihre Paritätsdifferenzen zur einfachen Nullstelle bleiben im Quotienten nach Skalaren erhalten. Sie sind unabhängig modulo Einheiten und Skalaren.
+
+Wir entfernen diese Paritäten aus einer neuen Selmerklasse. Der verbleibende Vertreter hat gerade Bewertungen, also reduziert ihn Lemma~7 auf eine Einheit. Erneute Projektion mit \(e\) liefert eine neue Einheitenklasse. Insgesamt haben die einschließenden Räume die Dimensionen \(4,6,20\).
+\markpage{Zwei aufeinanderfolgende Tests über 2}
+Vorübergehend bezeichnen \(K_{(2)},L_{(2)}\) die Vervollständigungen bei 2. Sei \(R=\OO_{K_{(2)}}/4\). Nach Abschnitt~22 erhalten wir \(R\) aus dem Periodenpolynom. Wegen der Eisenstein-Eigenschaft von \(b\) gilt
+\[
+           \OO_{L_{(2)}}/4=R[b]/(b^3-2).
+\]
+Nach Normierung mit dem konstanten Koeffizienten schreiben wir eine Einheit als \(1+xb+yb^2\). Der erste Test ist \(x\bmod2\). Auf seinem Kern wählen wir eine beliebige Hebung \(u\) der Quadratwurzel von \(y\bmod2\) und setzen
+\[
+      v=(y-u^2)/2\bmod2,\qquad
+      \delta=x/2+u+v^2\bmod2 .
+\]
+Dies ist unabhängig von der Hebung. Der erste Test ist additiv. Auf seinem Kern addiert die Multiplikation zweier normierter Einheiten die \(y\)-Werte und fügt zur Summe der \(x/2\)-Werte modulo 2 den Term \(yy'\) hinzu. Die Hebung \(u+u'\) fügt zur Summe der \(v\)-Werte den Term \(uu'\) hinzu. In \(\delta\) heben sich die Korrekturen auf.
+
+\hdr{Der gemeinsame Kern}
+Modulo 4 gilt
+\[
+ (1+ab+cb^2)^2=1+2(a+c^2)b+(a^2+2c)b^2 .
+\]
+Die Tests verschwinden daher genau für skalare Vielfache von Einheitenquadraten modulo 4. Für die Rückrichtung nehmen wir \(a=u\) und heben \(c=v\bmod2\). Ein skalares Vielfaches eines Quadrats, das eine Einheit ist, lässt sich wegen des ungeraden relativen Verzweigungsgrades stets so normieren.
+
+Die Rechnung modulo 4 reicht aus. Wir teilen einen verbleibenden Faktor \(1+4s\) durch \(1+4s_0\) mit \(s_0\in\OO_{K_{(2)}}\) und gleichem Rest. Der Quotient liegt in \(1+4\mathfrak p_{L_{(2)}}\) und ist nach dem Henselschen Lemma ein Quadrat. Die Hebung des Restes existiert, da \(L_{(2)}/K_{(2)}\) total verzweigt ist.
+\markpage{Eine Bedingung pro zerlegter Stelle über 3}
+Sei \(p=11\). In jeder Kopie von \(\Q_3\) sind die Nullstellen \(\xi_0,\xi_1,\xi_2\) von \(f_0\) in dieser Reihenfolge kongruent zu \(3,14,11\bmod27\). Die erste ist einfach modulo 3. An den beiden anderen Resten hat die Ableitung Bewertung eins und der Polynomwert mindestens vier. Die Hensel-Hebung erhält dort beide Reste modulo 27. Für jede der drei Koordinaten sei \(v_i\) die Parität der Bewertung und \(s_i\) das Nichtquadratbit des Einheitenanteils. Wir verlangen
+\[
+                       s_1+s_2+v_1+v_0=0 .                 \tag{4}
+\]
+Dieser Test annulliert Skalare. Für das lokale Kummerbild genügt die Prüfung von \(P,Q\). Denn \(E(\Q_3)/2E(\Q_3)\) hat Dimension zwei, da die gesamte Zweiertorsion dort rational und die Multiplikation mit 2 auf der formalen Gruppe invertierbar ist.
+
+Bei \(Q\) sind die beiden nahen Differenzen Einheiten mit gleichem Rest, verschieden vom Rest im einfachen Faktor. Bei \(P\) sind die Bewertungen der drei Differenzen in der obigen Reihenfolge \(0,3,1\). Die erste Einheit ist ein Nichtquadrat. Das Produkt ist \(18^2\), also gilt \(s_1+s_2=1\). Dies beweist (4) und die Unabhängigkeit wegen der verschiedenen Paritäten von \(P\) und der verschiedenen Reste von \(Q\).
+
+\hdr{Anordnung der elf Einbettungen}
+Das Skript \texttt{Ternary.py} bestimmt \(\sigma\theta\) in der Potenzbasis durch exakte Elimination modulo \(\Phi_{121}\). Wir ordnen die elf Einbettungen so, dass \((\sigma x)_j=x_{j+1}\) gilt und die Faktoren von \(H\) fest bleiben. Für eine Näherung \(a\) an eine Nullstelle von \(g\) mit \(v_3(g(a))\ge i\) verlangt es \(i>2v_3(g'(a))\) und behält höchstens \(i-v_3(g'(a))\) Stellen. Der Test berücksichtigt alle Nenner und prüft nach Abspaltung der Bewertung jeden Einheitenanteil modulo 3. Beim Zusatzelement haben die gepaarten Bewertungen Summe zwei und liegen in einem einzigen Tripel.
+\markpage{Schnitt der lokalen Bedingungen}
+An der Stelle über 2 ist die kubische Gleichung irreduzibel. Daher gibt es dort keine lokale Zweiertorsion. Die lokale Punktgruppe besitzt eine offene Untergruppe isomorph zu \(\Z_2^p\). Der lokale Kummerraum hat somit Dimension \(p\). Für \(t=1,\theta,\ldots,\theta^{p-1}\) beginnen wir mit
+\[
+           y=t^3,\qquad x\equiv1+t^2\bmod2 .
+\]
+Dies löst die reduzierte Gleichung wegen \(f_0(x)\equiv(x+1)^3\bmod2\). Die Ableitung nach \(x\) ist eine Einheit. Ein Hensel-Schritt bei festem \(y\) liefert \(x\bmod4\) und sichert eine Hebung zu einem Punkt. Die resultierenden Einheiten \(x-\xi\) haben unter den Tests aus Abschnitt~28 Rang \(p\). Sie erzeugen also das gesamte lokale Bild.
+
+\hdr{Elimination}
+Zuerst verwenden wir gegebenenfalls die elf Bits aus (4), dann den ersten und zweiten Test bei 2 in dieser Reihenfolge. Die lokalen Spalten tragen bei 3 Nullbits. Jeder Test ist auf dem Kern der vorherigen Tests additiv. Bei jeder Elimination multiplizieren wir die tatsächlichen Vertreter und berechnen die tieferen Tests neu. Dies ist Elimination entlang einer Filtration, implementiert in \texttt{Dyadic.py}. Der Frobenius im Koeffizientenring entsteht durch Hebung von \(\theta^2\bmod2\).
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+\(p\)&Lokal&Mit Einheiten&Mit Paaren&Zuwachs\\\midrule
+5&5&9&9&4\\
+7&7&13&13&6\\
+11&11&21&31&20\\\bottomrule
+\end{tabular}
+\end{center}
+Der Zuwachs ist gleich der gesamten oberen Dimension aus Abschnitt~27. Die Abbildung des globalen Suchraums in den Quotienten nach dem lokalen Bild ist also injektiv. Jede Selmerklasse geht dort auf null. Dies zeigt \(e\Sel_2(E/K)=0\). Nach der Kummerfolge verschwindet die neue Zweiertorsion in \(\Sha\) und damit der gesamte neue 2-primäre Anteil. Dies beweist Proposition~6.\done
+\markpage{Die alten Klassen und die lokalen Spuren}
+\thm{Korollar 8.}
+Die Restriktion \(\Sha(E/\Q)\to\Sha(E/K)\) ist ein Isomorphismus. Unter dieser Identifikation ist die Korestriktion Multiplikation mit \(p\), ein Automorphismus.
+
+\lead{Beweis.}
+Beide \(p\)-primären Anteile verschwinden nach Proposition~4. Für \(q\ne p\) identifizieren Restriktion und Korestriktion die Gruppe über \(\Q\) mit dem invarianten Anteil über \(K\). Ihre Verknüpfungen sind Multiplikation mit \(p\) bzw. die Gruppensumme. Der neue Anteil verschwindet nach den Propositionen~5 und 6. Die Gruppen sind Torsionsgruppen, da ein Torsor über einer endlichen Erweiterung einen Punkt besitzt. Die Primärzerlegungen geben die Behauptung auch ohne Endlichkeit.\done
+
+\thm{Proposition 9.}
+An jeder Stelle \(v\) von \(\Q\) bildet die Spur \(B(\Q_v)\) surjektiv auf \(E(\Q_v)\) ab.
+
+\lead{Zerlegte und unverzweigte Stellen.}
+An zerlegten Stellen einschließlich unendlich genügt eine Koordinate. Bei einer trägen Primzahl \(\ell\ne p\) ist die Erweiterung unverzweigt vom Grad \(p\). Auf dem Komponentenquotienten ist die Spur eines rationalen Punktes Multiplikation mit \(p\), die dort nach Abschnitt~4 invertierbar ist. Auf der zusammenhängenden speziellen Faser sei \(F\) der Frobenius und \(U=1+F+\cdots+F^{p-1}\). Nach dem Satz von Lang ist \(F^p-1\) über dem algebraischen Abschluss surjektiv, also auch \(U\). Ist \(Ux\) unter \(F\) fest, so gilt \((F^p-1)x=0\). Jeder rationale Wert hat damit ein Urbild über der Restkörpererweiterung.
+
+Glattheit liefert Hebungen dieser Punkte. Auf der formalen Untergruppe ist Multiplikation mit \(p\) schon über \(\Q_\ell\) invertierbar, also ist die verbleibende Differenz eine Spur. Die verzweigte Stelle verlangt eine eigene Rechnung.
+\markpage{Surjektivität an der verzweigten Primzahl}
+Sei \(F=K\otimes\Q_p\), ein total verzweigter Körper vom Grad \(p\). Die Reduktionsgruppe hat bei den jeweiligen Primzahlen Ordnung \(8,13,15\). Auf der Reduktion genügt daher die Multiplikation mit \(p\). Auf der formalen Untergruppe über \(\Q_p\) ist der formale Logarithmus ein Isomorphismus auf \(p\Z_p\). Die Spuren aus \(F\) enthalten die \(p\)-Vielfachen dieser Untergruppe. Es genügt, eine Spur mit Logarithmus der Bewertung eins zu finden.
+
+Für \(t=-x/y,\ z=t^2,\ U=xt^2\) liefern Gleichung und Differential
+\[
+  U=1+z+149z^2/U-753z^3/U^2,\qquad
+  \omega=(1-zU'/U)\,dt .
+\]
+Wir verwenden \(t=\varpi=1+\theta\). Das verschobene Polynom ist bei \(p\) nach direkter Prüfung ein Eisenstein-Polynom. Sei \(\omega=\sum_{n\ge1}d_n t^{n-1}\,dt\). Wegen totaler Verzweigung ist \(\Tr\OO_F\subset p\Z_p\) und es gilt \(\varpi^p\in p\OO_F\). Für \(n>p\) erhalten wir daher
+\[
+ v_p\!\left(d_n\Tr(\varpi^n)/n\right)
+    \ge\lfloor n/p\rfloor+1-v_p(n)\ge2.
+\]
+Über \(F\) werden nur Konvergenz und Additivität des Logarithmus verwendet. Integration der ersten \(p\) Terme und Newton-Summen für die Spuren ergeben in \texttt{NormLocal.py} die folgenden Reste.
+\begin{center}
+\begin{tabular}{rrr}\toprule
+\(p\)& \(\Tr(\varpi^p)\)& \(\displaystyle p^{-1}\sum_{n\le p}d_n\Tr(\varpi^n)/n\bmod p\)\\\midrule
+5&600&3\\
+7&153615&6\\
+11&352525877&4\\\bottomrule
+\end{tabular}
+\end{center}
+Jeder Rest ist von null verschieden. Der Logarithmus der elliptischen Spur ist die Körperspur des Logarithmus. Damit ist Proposition~9 bewiesen.\done
+\markpage{Das Hindernis für eine rationale Spur}
+Über \(K\) addiert die Abbildung \(N\) die \(p\) Koordinaten auf \(E^p\). Also ist \(A_K\simeq E_K^{p-1}\). Die Produkt-Hauptpolarisierung auf \(B_K\) steigt ab. Dualisieren der exakten Folge und die Wahl eines Erzeugers \(\sigma\) von \(G\) liefern
+\[
+ 0\longrightarrow A\longrightarrow B\xrightarrow{N}E\longrightarrow0,
+ \qquad A^\vee=B/\Delta E\xrightarrow[\sim]{\,1-\sigma\,}A .
+\]
+Dabei bezeichnet \(\Delta E\) die Diagonale. Sie ist der ganze Kern von \(1-\sigma\). Die induzierte Abbildung ist ein Isomorphismus, denn jedes Tupel mit Summe null ist ein Tupel zyklischer Differenzen. Der Isomorphismus muss keine Polarisierung sein.
+
+Wegen \(v_{227}(j_E)<0\) hat die Kurve keine komplexe Multiplikation. Ihre geometrische Endomorphismenalgebra ist also \(\Q\). Abstieg auf Endomorphismen identifiziert \(\End^0_{\Q} A\) mit dem Kommutanten der rationalen Augmentationsdarstellung von \(G\), also mit \(\Q(\mu_p)\). Dieser Körper hat keinen nichttrivialen Idempotenten, daher ist \(A\) über \(\Q\) einfach.
+
+\hdr{Der verbindende Homomorphismus}
+Auf \(B(\Q)=E(K)=E(\Q)\) ist die Spur Multiplikation mit \(p\). Daher gilt \(A(\Q)=A^\vee(\Q)=0\). Shapiros Lemma identifiziert \(\Sha(B/\Q)\) mit \(\Sha(E/K)\) verträglich mit Lokalisierung und die Abbildung nach \(\Sha(E/\Q)\) mit der Korestriktion. Nach Korollar~8 ist diese Abbildung injektiv. Aus Exaktheit folgt
+\[
+ \Sha(A/\Q)\simeq\ker\left(
+ E(\Q)/N B(\Q)\ \longrightarrow\ \prod_v E(\Q_v)/N B(\Q_v)
+ \right).
+\]
+Das Produkt ist nach Proposition~9 null. Die Quelle ist \(E(\Q)/pE(\Q)\simeq(\Z/p\Z)^2\). Die Klasse zu \(R\) ist der Torsor \(N^{-1}(R)\). So ergibt sich die Gruppe ohne die Endlichkeit der alten Gruppe vorauszusetzen.
+\clearpage
+\pdfbookmark[2]{Zwei explizite Torsoren}{points}
+\hdr{Zwei explizite Erzeuger}
+Wir können Erzeuger angeben, ohne das ganze Mordell--Weil-Gitter zu berechnen. Es seien \(\bar P,\bar Q\) die Reduktionen der Punkte aus Abschnitt~4. Für die Primzahlen der Tabelle setzen wir \(m_\ell=\#E(\F_\ell)\) und
+\[
+  g_\ell=[m_\ell/p]\bar P,\qquad [m_\ell/p]\bar Q=[u_\ell]g_\ell .
+\]
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+\(p\)&\(\ell\)&\(m_\ell\)&\(g_\ell\)&\(u_\ell\)\\\midrule
+5&11&15&\((5,8)\)&4\\
+5&13&20&\((3,5)\)&2\\\midrule
+7&37&42&\((13,17)\)&1\\
+7&41&42&\((12,4)\)&5\\\midrule
+11&17&22&\((1,14)\)&9\\
+11&79&88&\((63,72)\)&3\\\bottomrule
+\end{tabular}
+\end{center}
+Die Einträge folgen aus Punktzählung und Gruppengesetz. Das Skript \texttt{Curve.py} prüft sie. In jeder Zeile hat \(g_\ell\) Ordnung \(p\). Liegt \(xP+yQ\) in \(pE(\Q)\), so ist \(x+u_\ell y=0\) in \(\F_p\). Die beiden Zeilen zu jedem \(p\) sind unabhängig. Wegen Rang zwei bilden \(P,Q\) eine Basis modulo \(p\), nach dem Determinantenkriterium also modulo jeder Potenz \(p^h\).
+
+\thm{Korollar 10.}
+Die Klassen von \(N^{-1}(P)\) und \(N^{-1}(Q)\) bilden eine Basis von \(\Sha(A/\Q)\) über \(\F_p\). Jede von null verschiedene Klasse hat Periode und Index \(p\).
+
+Die Periode ist die Ordnung der Klasse. Nach Restriktion und Korestriktion teilt sie jeden endlichen Zerfällungsgrad und damit auch den Index, den größten gemeinsamen Teiler dieser Grade. Über \(K\) ist die Spur eine Summe von Koordinaten und die Gleichung lösbar. Der Index teilt also \(p\).\done
+\markpage{Eine Determinante auf Néron-Modellen}
+Wir berechnen die endlichen und reellen Faktoren getrennt. Das Néron-Modell der Weil-Restriktion ist die Weil-Restriktion des Néron-Modells. Die Komponentenzahlen multiplizieren sich über den Stellen oberhalb jeder Primzahl [22, Korollar~4.2]. Das Lie-Gitter ist die Restriktion des Gitters von \(E_K\). Insbesondere ist \(c_p(B)=1\) trotz Verzweigung bei \(p\). Wir verwenden die Isogenien
+\[
+ \begin{aligned}
+ \var\colon E\times A&\longrightarrow B,       &(R,a)&\longmapsto\Delta R+a,\\
+ \psi\colon B&\longrightarrow E\times A,       &b&\longmapsto(Nb,(1-\sigma)b).
+ \end{aligned}
+\]
+Auf den Tangentialräumen hat \(\psi\var\) Determinante \(p^2\), aus \(p\) auf dem ersten Faktor und \(\Phi_p(1)=p\) auf dem Augmentationsraum. Beide Abbildungen sind auf den Néron-Lie-Gittern ganzzahlig. Sei \(k_\ell=v_\ell(\det d\var)\) bezüglich dieser Gitter. Damit ist \(k_\ell=0\) für \(\ell\ne p\). Bei \(p\) ist die erste Zeile von \(d\psi\) die Körperspur auf \(\OO_F\) und liegt in \(p\Z_p\). Folglich ist \(k_p\le1\).
+
+Nach Proposition~9 ist der Kokern auf lokalen Punkten \(E(\Q_\ell)/pE(\Q_\ell)\), der Kern ist \(E(\Q_\ell)[p]\). Der Quotient ihrer Ordnungen folgt durch Übergang zu einer offenen Untergruppe isomorph zu \(\Z_\ell\). Nach [21, Lemma~3.8] erhalten wir
+\[
+ \ell^{k_\ell}\frac{c_\ell(B)}{c_\ell(E)c_\ell(A)}
+    =\frac{\#\cok\var_\ell}{\#\ker\var_\ell}
+    =\begin{cases}p&(\ell=p),\\1&(\ell\ne p).\end{cases}
+\]
+Bei \(p\) folgt zwingend \(k_p=1,\ c_p(A)=1\). Sonst gilt \(c_\ell(A)=c_\ell(B)/c_\ell(E)\). Von den schlechten Primzahlen zerfallen nach \(\ell^{p-1}\equiv1\bmod p^2\) nur 227 für \(p=7\) und 3 für \(p=11\). Die erste hat Komponentenzahl eins. Die zweite liefert \(2^{11}/2=2^{10}\). Damit ist \(C_A=C_K/C_{\Q}\) gleich \(1,1,1024\).
+\markpage{Die beiden Formeln für den führenden Term}
+\hdr{Die reelle Periode}
+Wir wählen Erzeuger der invarianten Differentialformen höchsten Grades auf den Néron-Modellen über \(\Z\). Sie existieren wegen der Hauptidealeigenschaft. Auf \(B(\R)=E(\R)^p\) wertet das Produkt der reellen Differentiale auf einer ganzen Lie-Basis bis auf Vorzeichen zur Determinante der reellen Einbettungen einer Ganzheitsbasis von \(\OO_K\) aus. Ihr Betrag ist \(\sqrt{D_K}\). Damit gilt
+\[
+             \Omega_B=\Omega_E^p/\sqrt{D_K}.
+\]
+Die reelle Abbildung \(\var\) ist surjektiv, denn \(E(\R)\) ist ein Kreis und Multiplikation mit \(p\) ist surjektiv. Der reelle Kern hat \(p\) Punkte. Die Determinante von \(d\var\) in den gewählten Basen hat nach Abschnitt~34 Betrag \(p\). Integration der zurückgezogenen Form ergibt somit
+\[
+      p\Omega_B=p\Omega_E\Omega_A,\qquad
+      \Omega_A=(\Omega_E/p)^{p-1}.
+\]
+\lead{Beweis von Satz A.}
+Nach den Abschnitten~10, 33 und 34 gilt
+\[
+  \frac{L(A,1)}{\Omega_A C_A}
+   =\frac{P_p}{C_A}=p^2=\#\Sha(A/\Q).
+\]
+Der Regulator bei Rang null ist eins. Weder \(A\) noch die duale Varietät hat nichttriviale rationale Torsion. Damit sind alle Faktoren der starken Formel nachgewiesen.\done
+
+\lead{Beweis von Satz B.}
+Die Ränge und die Gruppenaussagen folgen aus den Abschnitten~9--12 und 31. Da die Punkte unverändert bleiben und der Rang zwei ist, gilt \(R_K=p^2R_{\Q}\). Nach Abschnitt~1 folgt
+\[
+ \frac{S_K}{S_{\Q}}
+  =\frac{\sqrt{D_K}\ L(A,1)}{\Omega_E^{p-1}}\,
+                       \frac{R_{\Q}C_{\Q}}{R_K C_K}
+  =\frac{P_p}{p^2 C_A}=1 .
+\]
+Damit ist der Quotient bestimmt. Die Identifikation eines absoluten Terms mit einer Gruppenordnung bleibt offen.\done
+\markpage{Spurkerne auf beliebigen Stufen}
+Wir fixieren \(p\in\{5,7,11\}\), verwenden den Turm aus Abschnitt~1 und schreiben
+\[
+ d_i=p^i,\quad B_i=\Res_{K_i/\Q}E_{K_i},\quad
+ G_i=\Gal(K_i/\Q),\quad |D_{K_i}|=p^{\delta_i}.
+\]
+Für \(0\le a<b\) sei \(N_{b,a}\colon B_b\to B_a\) die relative Spur. Wir setzen
+\[
+ A_{b,a}=\ker N_{b,a},\qquad h=b-a,\qquad D=d_b-d_a .
+\]
+Damit ist \(A_{1,0}=A_p\). Wir schreiben \(\Sha_p(V/F)=\Sha(V/F)[p^\infty]\). Bei einer abelschen Varietät über \(\Q\) lassen wir \(\Q\) gelegentlich weg.
+
+\thm{Satz C.}
+Die Varietät \(V=A_{b,a}\) hat Dimension \(D\). Es gilt
+\[
+ \begin{gathered}
+ V(\Q)=V^\vee(\Q)=0,\qquad L(V,1)\ne0,\qquad
+ \#\Sha(V)<\infty,\\
+ \Sha_p(V)\simeq E(\Q)/p^hE(\Q)\simeq(\Z/p^h\Z)^2 .
+ \end{gathered}
+\]
+Die beiden Spurgleichungen mit den rechten Seiten \(P,Q\) erzeugen \(\Sha_p(V)\). Für jede endliche Primzahl \(\ell\) gilt ferner
+\[
+ \begin{gathered}
+ c_\ell(V)=c_\ell(B_b)/c_\ell(B_a),\qquad
+ \Omega_V=\Omega_E^D p^{-(\delta_b-\delta_a)/2},\\
+ \frac{L(V,1)}{\Omega_V C_V}\in\Q_{>0},\qquad
+ v_p\!\left(\frac{L(V,1)}{\Omega_V C_V}\right)
+   =2h=v_p(\#\Sha(V)).
+ \end{gathered}
+\]
+Damit ist der \(p\)-Anteil der starken Formel in jedem der drei Türme nachgewiesen. Die Gleichheit bei allen Primzahlen in Satz~A nutzt zusätzliche Information speziell für die erste Stufe.
+
+\hdr{Die Geometrie einer Spur}
+Über \(K_b\) addiert die Spur die Koordinaten in jedem von \(d_a\) Blöcken der Größe \(p^h\). Damit ist \(V_{K_b}\simeq E_{K_b}^D\). Für einen Erzeuger \(\sigma\) von \(G_b\) induziert \(1-\sigma^{d_a}\) durch zyklische Differenzen in jedem Block einen Isomorphismus \(B_b/\Delta B_a\simeq V\). Wie in Abschnitt~33 ist die Quelle \(V^\vee\). Auf rationalen Punkten ist die Spur nach Proposition~4 Multiplikation mit \(p^h\). Dies beweist beide Aussagen über Punkte.
+\markpage{Alle Zentralwerte in einer Reihe}
+Für \(j\ge1\) betrachten wir die Charaktere \(\chi\) der genauen Ordnung \(p^j\) im Turm. Jeder hat Führer \(m=p^{j+1}\) und ist gerade. Nach der Führer-Diskriminanten-Formel [18] gilt
+\[
+ \delta_i=\sum_{j=1}^i(j+1)\var(p^j).
+\]
+Hier bezeichnet \(\var\) die Eulersche Funktion. Die Rechnung aus Abschnitt~10 gibt
+\[
+ U_\chi=\sum_{x\in(\Z/m)^\times}\chi^{-1}(x) S(x/m)
+       =\tau(\chi^{-1}) L(E,\chi,1)/\Omega_E .
+\]
+Dies ist eine ganze algebraische Zahl in \(\Q(\mu_{p^j})\). Wegen \(S(-r)=S(r)\) und \(2S(r)\in\Z\) sind die Summen entgegengesetzter Terme ganz. Wir setzen \(M_j=\prod_{\ord\chi=p^j} U_\chi\), insbesondere \(M_1=P_p\).
+
+\hdr{Exakte Bewertungen}
+Wir fixieren eine Einbettung in \(\overline{\Q}_p\) und setzen \(v_p(p)=1\). Sei \(\gamma=1+p\) wie in Abschnitt~11. Im Integral von \(\chi^{-1}\) gegen das dort angegebene Maß verschwindet der Term mit Nenner \(p^j\) wegen Primitivität. Mit der dortigen Vorzeichenwahl gilt
+\[
+ U_\chi=\alpha^{j+1}\mathcal L_p\big(\chi^{-1}(\gamma)-1\big),\qquad
+ \mathcal L_p(T)=T^2 u(T),\quad u(T)\in\Lambda^\times .
+\]
+Die zweite Gleichung folgt aus dem Beweis von Proposition~4. Die Auswertung der Einheit bleibt eine Einheit. Folglich
+\[
+ v_p(U_\chi)=\frac{2}{\var(p^j)},\qquad
+ M_j\in\Z_{>0},\qquad v_p(M_j)=2 .
+\]
+Das Produkt ist wegen der Konjugiertheit rational und nach Paarung komplex konjugierter Faktoren positiv. Je zwei zugehörige Gaußsummen haben Produkt \(m\). Der Artin-Formalismus für \(B_b\) und \(B_a\) liefert nun
+\[
+ L(V,1)=\Omega_E^D p^{-(\delta_b-\delta_a)/2}
+                      \prod_{j=a+1}^{b} M_j .
+\]
+Insbesondere ist der analytische Rang von \(E/K_i\) für jedes \(i\) gleich zwei.
+\markpage{Surjektivität der relativen Spur}
+\thm{Lemma 11.}
+An jeder Stelle \(v\) von \(\Q\) ist die Abbildung \(N_{b,a}\colon B_b(\Q_v)\to B_a(\Q_v)\) surjektiv.
+
+\lead{Beweis.}
+Für jede Stelle von \(K_a\) genügt eine darüberliegende Stelle von \(K_b\). Im Unendlichen ist die Aussage klar. Außerhalb von \(p\) gilt das unverzweigte Argument aus Abschnitt~31 mit dem Restklassengrad anstelle von \(p\). Dieser Grad ist eine Potenz von \(p\), also teilerfremd zur Komponentenzahl und zur Restklassencharakteristik.
+
+Bei \(p\) ist dies der nicht-anomale Fall der Rechnung zur formalen Norm in [23, (B.1)]. Wir geben einen Beweis durch endliche lokale Dualität [24]. Es sei \(L/M\) die entsprechende Erweiterung der Vervollständigungen. Für \(F=M,L\) verwenden wir die gewöhnliche Folge bei ordinärer Reduktion
+\[
+ 0\longrightarrow C\longrightarrow E[p]\longrightarrow
+     H=\widetilde E[p](\overline{\F}_p)\longrightarrow0 .
+\]
+Dabei ist \(C\) der formale Kern. Die beiden äußeren Geraden sind nach der Weil-Paarung Cartier-dual. Die unverzweigte Gerade \(H\) hat keine Fixvektoren, denn der Restkörper ist \(\F_p\) und die Punktzahl ist zu \(p\) teilerfremd. Auf der Trägheitsgruppe trägt \(C\) den zyklotomischen Charakter modulo \(p\). Er bleibt wegen des \(p\)-Potenzgrades von \(F/\Q_p\) nichttrivial. Somit ist \(H^0(F,C)=H^2(F,C)=0\), und die Euler-Charakteristik liefert
+\[
+ \dim_{\F_p}H^1(F,C)=[F:\Q_p]=\dim_{\F_p}E(F)/pE(F).
+\]
+Die letzte Gleichheit benutzt das offene formale Gitter und \(E(F)[p]=0\). Das Bild von \(H^1(F,C)\hookrightarrow H^1(F,E[p])\) enthält das Kummerbild. Jede Klasse hat nämlich einen Vertreter in der formalen Gruppe. Von einem Teilungspunkt dieses Vertreters ziehen wir eine Hebung seiner Reduktion in \(E[p]\) ab. Damit liegt auch der Teilungspunkt in der formalen Gruppe. Also stimmen beide Unterräume überein.
+
+Die Korestriktion auf \(H^1(C)\) ist surjektiv, denn die duale Restriktion auf \(H^1(H)\) ist wegen \(H^{\Gal(\overline L/L)}=0\) injektiv. Die Spur ist daher modulo \(p\) surjektiv. Ihr Kokern wird von \(p^h\) annulliert und ist somit null.\done
+\markpage{Endlichkeit und die Primärgruppe}
+\hdr{Die Primzahl des Turms}
+Wegen der exakten Folge \(0\to V\to B_b\to B_a\to0\) und Lemma~11 bildet der Verbindungshomomorphismus den gesamten Quotienten der Punktgruppen nach \(\Sha(V)\) ab. Sein dortiger Kokern injiziert in \(\Sha(B_b)\). Nach Shapiros Lemma und Proposition~4 gilt \(\Sha_p(B_b)=0\). Da \(p^h\) den Punktquotienten annulliert, folgt genau
+\[
+  \Sha_p(V)=\partial\big(E(K_a)/N_{b,a}E(K_b)\big)
+      \simeq E(\Q)/p^h E(\Q).
+\]
+Nach dem Basistest vor Korollar~10 und Proposition~4 genügen \(P,Q\) auf jeder Stufe. Die Rechnung setzt keine Endlichkeit über \(K_b\) voraus.
+
+\hdr{Alle übrigen Primzahlen}
+Sei \(J=\Gal(K_b/K_a)\). Auf der direkten Summe \(M\) der zu \(p\) teilerfremden Primäranteile von \(\Sha(E/K_b)\) verwenden wir den Idempotenten
+\[
+                e_{b,a}=1-p^{-h}\sum_{s\in J}s .
+\]
+Der zu \(p\) teilerfremde Teil von \(\Sha(V)\) identifiziert sich mit \(e_{b,a}M\). Denn das \(p^h\)-Fache der Identität auf \(B_b\) abzüglich der Diagonalen nach der Spur faktorisiert über \(V\). Auf \(V\) ist dies Multiplikation mit \(p^h\), hier also invertierbar.
+
+Die Identität auf \(e_{b,a}M\) ist die Summe der rationalen Charakterprojektoren zu den exakten Ordnungen \(p^j\), \(a<j\le b\). Jeder ist die Differenz zweier Untergruppenmittel und wirkt daher außerhalb von \(p\) ganzzahlig. Für jeden Charakter \(\chi\) der betreffenden Ordnung wird der zugehörige rationale Summand annulliert durch
+\[
+ I_\chi=\ker\big(\Z[G_b]\xrightarrow{\chi}\Q(\mu_{p^j})\big).
+\]
+Wir wenden den Projektor auch auf zu \(p\) teilerfremde Hebungen in der vollen Selmergruppe an. Dies liefert eine Surjektion einer von \(I_\chi\) annullierten Untergruppe auf den betrachteten Summanden. Nach Katos Korollar 14.3 [12, S.~235] ist die Untergruppe \(\Sel(K_b,E)[I_\chi]\) endlich. Gemeint ist nach derselben Seite die direkte Summe über alle Primzahlen einschließlich \(2\). Eine Bildvoraussetzung bei \(2\) gibt es hier nicht. Es genügen der Quotient \(J_1(N_E)\twoheadrightarrow E\), die abelsche Erweiterung \(K_b\) und das Nichtverschwinden aus Abschnitt~37. Der ausgelassene Eulerfaktor bei \(p\) ist wegen der Verzweigung von \(\chi\) bereits eins. Also ist \(\Sha(V)\) endlich.
+\markpage{Die Differente und das reelle Volumen}
+Wir verwenden die beiden Abbildungen aus Abschnitt~34 mit \(B_a\) anstelle von \(E\), \(B_b\) anstelle von \(B\) und \(\sigma^{d_a}\) anstelle von \(\sigma\). Auf jedem Block von \(p^h\) Koordinaten hat die Komposition Determinante \(p^{2h}\), da die zyklische Differenz auf dem Raum mit Summe null Determinante \(p^h\) hat. Also
+\[
+  \det d(\psi\var)=p^{2h d_a},\qquad k_\ell=v_\ell(\det d\var)=0\quad(\ell\ne p).
+\]
+Hier bezeichnet \(\var\) wieder die Addition nach diagonaler Einbettung. Die Bewertungen beziehen sich auf Néron-Lie-Gitter. Für eine Schranke für \(k_p\) sei \(F_i\) die Vervollständigung von \(K_i\) bei \(p\). Wegen totaler Verzweigung und Transitivität der Differenten gilt für \(i\ge1\)
+\[
+ \ord_{F_i}\mathfrak D_{F_i/F_{i-1}}
+   =\delta_i-p\delta_{i-1}=p^i+p-2\ge\ord_{F_i}(p)=p^i .
+\]
+Somit liegt \(1/p\) in der inversen Differenten. Die Spur des Ganzheitsrings liegt in \(p\OO_{F_{i-1}}\). Durch Iteration sind die ersten \(d_a\) Zeilen von \(d\psi\) durch \(p^h\) teilbar, denn sie beschreiben die Körperspur. Es folgt \(k_p\le h d_a\).
+
+Nach Lemma~11 sind Kern und Kokern von \(\var_\ell\) diejenigen der Multiplikation mit \(p^h\) auf \(B_a(\Q_\ell)\). Eine offene Untergruppe ist isomorph zu \(\Z_\ell^{d_a}\). Wie in Abschnitt~34 folgt
+\[
+ \ell^{k_\ell}\frac{c_\ell(B_b)}{c_\ell(B_a)c_\ell(V)}
+       =\begin{cases}p^{h d_a}&\ell=p,\\1&\ell\ne p.\end{cases}
+\]
+Wegen \(c_p(B_i)=1\) erzwingt dies \(k_p=h d_a\) und \(c_p(V)=1\). Die übrigen Komponentenquotienten sind nach Abschnitt~4 Einheiten bei \(p\). Auf reellen Punkten ist die Abbildung surjektiv mit Kern der Ordnung \(p^{h d_a}\). Dieser Faktor hebt wie in Abschnitt~35 den Betrag der Determinante auf. Also
+\[
+ \Omega_V=\frac{\Omega_{B_b}}{\Omega_{B_a}}
+          =\frac{\Omega_E^{d_b}/p^{\delta_b/2}}{\Omega_E^{d_a}/p^{\delta_a/2}} .
+\]
+Zusammen mit den Abschnitten~37 und 39 beweist dies Satz~C.\done
+\markpage{Produkte mit gemeinsamem Zentralwert}
+Wir wählen \(n\ge1\) und eine Unterteilung \(\pi\) durch \(0=i_0<i_1<\cdots<i_t=n\). Für aufeinanderfolgende Endpunkte schreiben wir \((a,b)\in\pi\) und setzen
+\[
+                        X_\pi=\prod_{(a,b)\in\pi} A_{b,a}.
+\]
+\thm{Satz D.}
+Bei festen \(p,n\) sind die \(2^{n-1}\) Varietäten \(X_\pi\) über \(\Q\) paarweise nicht isomorph und liegen in einer einzigen \(\Q\)-Isogenieklasse. Sie haben dieselbe \(L\)-Funktion, dasselbe reelle Volumen, dieselben einzelnen Tamagawa-Zahlen und dieselbe endliche Ordnung von \(\Sha\). Ihre rationalen Punktgruppen und die ihrer Dualen sind trivial. Die zu \(p\) teilerfremden Teile von \(\Sha\) sind isomorph, und es gilt
+\[
+ \Sha_p(X_\pi)\simeq\bigoplus_{(a,b)\in\pi}(\Z/p^{b-a}\Z)^2 .
+\]
+Es treten damit genau so viele abstrakte Gruppen \(\Sha\) auf, wie es ungeordnete Partitionen von \(n\) gibt. Die Ordnungen der \(\Sha_p(X_\pi/K_j)\) für \(0\le j\le n\) bestimmen die ganze Unterteilung einschließlich der Reihenfolge der Teile.
+
+\lead{Beweis über dem Grundkörper.}
+In \(B_b\) induziert für \(a<i<b\) die Addition nach Inklusion von \(A_{b,i}\) und diagonaler Einbettung von \(A_{i,a}\) eine Isogenie von \(p\)-Potenzgrad
+\[
+                     A_{b,i}\times A_{i,a}\longrightarrow A_{b,a}.
+\]
+Der Kern ist der Graph der negativen Diagonalen auf \(A_{i,a}[p^{b-i}]\), und die Dimensionen stimmen überein. Iteration liefert eine Isogenie nach \(A_{n,0}\), die auf den zu \(p\) teilerfremden Teilen von \(\Sha\) Isomorphismen induziert. Satz~C gibt die angezeigten Gruppen, alle von Ordnung \(p^{2n}\). Volumina und Komponentenzahlen kürzen sich teleskopisch. Für die Nichtisomorphie berechnen wir die Gruppen nach Grundkörperwechsel.
+\markpage{Was über einem Zwischenkörper geschieht}
+Wir fixieren \(0\le j\le n\) und schreiben für jeden Endpunkt \(i\)
+\[
+ k_i=p^{\min(i,j)},\qquad m_i=\max(i,j),\qquad
+ e_{a,b}(j)=m_b-m_a .
+\]
+In \(K_i\otimes_\Q K_j\) gibt es \(k_i\) Faktoren, über \(K_j\) alle isomorph zu \(K_{m_i}\). Somit ist \(B_i(K_j)=E(\Q)^{k_i}\) nach Proposition~4. In einem Block \((a,b)\) zerfallen die Faktoren der Quelle der Spur in \(k_a\) Familien mit je \(k_b/k_a\) Faktoren. In jeder Familie ist die Spur bei verträglicher Wahl der Einbettungen die Summe der Spuren von \(K_{m_b}\) nach \(K_{m_a}\). Auf Punkten lautet sie daher
+\[
+             (R_1,\dots,R_{k_b/k_a})\longmapsto
+                       p^{e_{a,b}(j)}\sum_\nu R_\nu .
+\]
+Die Rechnung erfasst auch \(m_a=m_b\). Auf lokalen Punkten ist jede Spur zu einem Zielfaktor nach dem lokalen Argument aus Lemma~11 surjektiv. Nach Shapiros Lemma ist \(\Sha_p(B_b/K_j)=0\), denn jeder Körperfaktor ist ein Turmkörper. Abschnitt~39 gibt nun
+\[
+ \begin{aligned}
+ A_{b,a}(K_j)&\simeq\Z^{2(k_b-k_a)},\\
+ \Sha_p(A_{b,a}/K_j)&\simeq
+          \big(\Z/p^{e_{a,b}(j)}\Z\big)^{2k_a}.
+ \end{aligned}
+\]
+Die Beschreibung respektiert die Wirkung von \(G_j\). Diese permutiert die \(k_a\) Zielfaktoren über \(G_{\min(a,j)}\) regulär und lässt jede Punktkoordinate in \(E(\Q)\) unverändert. Die Restriktion einer durch \(R\in E(\Q)\) dargestellten Klasse besteht in allen diesen Faktoren aus demselben \(R\), reduziert modulo \(p^{e_{a,b}(j)}\). Das folgt aus der Natürlichkeit der Verbindungsabbildung.
+
+Insbesondere ist \(X_\pi(K_j)\) unabhängig von \(\pi\) frei vom Rang \(2(p^j-1)\). Der analytische Rang ist derselbe, denn \(B_i\) trägt über \(K_j\) genau \(k_i\) Kopien der \(L\)-Funktion vom Rang zwei über \(K_{m_i}\) bei.
+\markpage{Rekonstruktion aller Teilungspunkte}
+Wir definieren die ganze Zahl \(W_j\) durch \(\#\Sha_p(X_\pi/K_j)=p^{2W_j}\). Bewiesen ist
+\[
+  W_j=\sum_{(a,b)\in\pi} p^{\min(a,j)}
+                        \big(\max(b,j)-\max(a,j)\big).
+\]
+Jede der \(n-j\) Stufen oberhalb von \(j\) trägt \(p^j\) bei. Eine Ausnahme bilden die Stufen in dem Intervall, das \(j\) gegebenenfalls im Inneren enthält. Sie tragen nur \(p^a\) bei. Also
+\[
+ p^j(n-j)-W_j=
+ \begin{cases}
+ 0&j\in\{i_0,\ldots,i_t\},\\
+ (p^j-p^a)(b-j)&a<j<b,\ (a,b)\in\pi .
+ \end{cases}
+\]
+Der zweite Ausdruck ist strikt positiv. An der Gleichheit mit der oberen Schranke liest man daher die Teilungspunkte ab. Über \(\Q\) isomorphe Varietäten haben über jedem \(K_j\) isomorphe Gruppen. Damit folgen die letzten Aussagen von Satz~D.\done
+
+\hdr{Ein zweiter Test mit Klassen über dem Grundkörper}
+Sei \(H_j\) der Kern der Restriktion auf \(\Sha_p(X_\pi)\) nach \(K_j\). Wir schreiben \(s_{a,b}(j)=\min(b,j)-\min(a,j)\). Die Diagonalabbildung aus Abschnitt~42 hat auf einer Punktkoordinate einen Kern der Ordnung \(p^{b-a-e_{a,b}(j)}=p^{s_{a,b}(j)}\). Also
+\[
+ \begin{gathered}
+ H_j\simeq\bigoplus_{(a,b)\in\pi}
+    (\Z/p^{s_{a,b}(j)}\Z)^2,\qquad
+ \#H_j=p^{2j},\\
+ \tfrac12\dim_{\F_p}H_j[p]=\#\{(a,b)\in\pi:a<j\}.
+ \end{gathered}
+\]
+Die Kernordnungen allein sind unabhängig von der Unterteilung. Die \(p\)-Ränge steigen genau dann um zwei, wenn \(j\) einen linken Endpunkt überschreitet. Die Restriktionen auf den von \(p\) annullierten Klassen genügen also bereits.
+\markpage{Wie sich der Regulator ändert}
+Damit alle Volumenkonventionen über \(\Q\) bleiben, nehmen wir die Weil-Restriktion
+\[
+             Y_{\pi,j}=\Res_{K_j/\Q}(X_\pi)_{K_j}.
+\]
+Wir bezeichnen mit \(R(Y)\) den Betrag der Determinante der kanonischen Höhenpaarung zwischen den freien Punktgruppen von \(Y\) und seiner dualen Varietät in ganzzahligen Basen. Auf \(E\) normieren wir die Paarung wie in Abschnitt~1. Insbesondere ist \(R(E)=R_\Q\).
+
+\thm{Proposition 12.}
+Für \(0\le j\le n\) hat \(Y=Y_{\pi,j}\) Rang \(2(d_j-1)\), und es gilt
+\[
+ \begin{aligned}
+ L(Y,s)&=L(B_n,s)^{d_j}/L(B_j,s),\\
+ \Omega_Y&=\Omega_{B_n}^{d_j}/\Omega_{B_j},\qquad
+ c_\ell(Y)=c_\ell(B_n)^{d_j}/c_\ell(B_j),\\
+ R(Y)&=R_\Q^{\,d_j-1}\ p^{\,2(n d_j-j-W_j)}.
+ \end{aligned}
+\]
+Insbesondere ist das Produkt aus Regulator und Ordnung von \(\Sha_p(Y)\) unabhängig von \(\pi\).
+
+\lead{Beweis.}
+Wir verwenden die Bezeichnung aus Abschnitt~42 und setzen \(A_{u,u}=0\). Für jeden Block gibt es über \(\Q\) einen Isomorphismus
+\[
+ \Res_{K_j/\Q}(A_{b,a})_{K_j}
+       \simeq B_{m_b}^{\,k_b-k_a}\times A_{m_b,m_a}^{\,k_a}.
+\]
+Denn über \(K_j\) besteht jede Familie aus gleichen Weil-Restriktionen von \(K_{m_b}\) und hat als Ziel eine einzige Restriktion von \(K_{m_a}\). Da der Turm galoissch ist, sind alle Quellkörper einer Familie über dem Zielkörper isomorph. Wir wählen solche Isomorphismen. So stimmen alle Spurabbildungen einer Familie überein. Nun ersetzen wir die erste Quellkoordinate durch die Summe aller Koordinaten der Familie und lassen die übrigen unverändert. Nach dieser ganzzahlig invertierbaren Operation hängt die Spur allein von der ersten Koordinate ab. Kernbildung und Skalarrestriktion liefern den Isomorphismus durch Transitivität.
+\clearpage
+\pdfbookmark[2]{Ein relativer führender Term}{oldterm}
+\hdr{Die Kürzung}
+Für jede der Größen \(L,\Omega,c_\ell\) trägt der Block nach Satz~C und dem Artin-Formalismus den Wert auf \(B_{m_b}\) zur Potenz \(k_b\), geteilt durch den Wert auf \(B_{m_a}\) zur Potenz \(k_a\), bei. Zu \(i=0,n\) gehören die Paare \((m_i,k_i)\) gleich \((j,1)\) bzw. \((n,d_j)\). Nach Kürzen folgen die ersten beiden Zeilen von Proposition~12.
+
+Im zerlegten Modell \(B_i(K_i)=E(K_i)^{d_i}\) mit Produktpolarisierung ist \(B_i(\Q)\) die diagonale Kopie von \(E(\Q)\). Die kanonische Höhenpaarung ist die Summe über \(d_i\) Koordinaten, also \(R(B_i)=p^{2i}R_\Q\). Alle Spurkerne haben Regulator eins. Wegen Multiplikativität und des Blockisomorphismus hat \(R_\Q\) den Exponenten \(\sum(k_b-k_a)=d_j-1\). Der Exponent von \(p\) ist das Doppelte von
+\[
+ \sum_{(a,b)\in\pi}m_b(k_b-k_a)
+    =\sum_{(a,b)\in\pi}(m_b k_b-m_a k_a)-W_j
+    =n d_j-j-W_j .
+\]
+Shapiros Lemma ergibt \(\#\Sha_p(Y)=p^{2W_j}\). Damit ist auch die letzte Aussage bewiesen.\done
+
+\hdr{Eine Identität ohne den absoluten Term bei Rang zwei}
+Wir erweitern \(S_F\) aus Abschnitt~1 auf \(F=K_i\) und setzen \(U_i=S_{K_i}/S_\Q\). Satz~C und die unveränderten Punkte ergeben
+\[
+ U_i=\frac{\prod_{t=1}^i M_t}{p^{2i}\,C_{A_{i,0}}}\in \Q_{>0},
+ \qquad v_p(U_i)=0,\qquad U_0=1 .
+\]
+Alle Punktgruppen der Blockzerlegung einschließlich der dualen sind torsionsfrei. Einsetzen in Proposition~12 ergibt nun
+\[
+ \frac{L^*(Y,1)}{\Omega_Y C_Y R(Y)\,S_\Q^{\,d_j-1}}
+                 = p^{2W_j}\frac{U_n^{d_j}}{U_j}.
+\]
+Die Bewertung ist genau \(v_p(\#\Sha_p(Y))\). Eine absolute Formel für Rang zwei ging nicht ein.
+\markpage{Kontrolle über ganze Endomorphismen}
+Zum Vergleich rekonstruieren wir dieselbe Unterteilung ohne Selmergruppen. Wir setzen
+\[
+ F_{b,a}(x)=\frac{x^{d_b}-1}{x^{d_a}-1}
+     =\prod_{a<i\le b}\Phi_{p^i}(x),\qquad
+ R_{b,a}=\Z[x]/(F_{b,a}).
+\]
+\thm{Proposition 13.}
+Für die über \(\Q\) definierten ganzen Endomorphismen gilt
+\[
+   \End_{\Q}(A_{b,a})\simeq R_{b,a},\qquad
+   \End_{\Q}(X_\pi)\simeq\prod_{(a,b)\in\pi}R_{b,a}.
+\]
+Insbesondere ist \(A_{b,a}\) über \(\Q\) unzerlegbar und genau für \(b=a+1\) über \(\Q\) einfach.
+
+\lead{Beweis.}
+Wegen \(\End_{\overline\Q}(E)=\Z\) sind Homomorphismen abelscher Varietäten zwischen Potenzen von \(E\) ganzzahlige Matrizen. Abstieg bedeutet Äquivarianz auf \(\Hom_{\overline\Q}(E,-)\). Für \(A_{b,a}\) ist das Gitter der Kern der natürlichen Abbildung
+\[
+ \Z[x]/(x^{d_b}-1)\ \longrightarrow\ \Z[x]/(x^{d_a}-1)
+\]
+mit der Wirkung eines Erzeugers von \(G_n\) durch \(x\). Multiplikation mit \(x^{d_a}-1\) identifiziert diesen Kern mit \(R_{b,a}\). Genau die Multiplikationen in diesem Ring kommutieren mit \(x\). Verschiedene Blöcke haben disjunkte Charaktermengen, also gibt es zwischen ihnen nur den Nullhomomorphismus.
+
+Modulo \(p\) entsteht der lokale Ring \(\F_p[x]/((x-1)^D)\). Ein auf null reduzierender Idempotent liegt in jedem \(p^jR_{b,a}\) und ist somit null. Dies gilt auch für den komplementären Idempotenten, falls er auf null reduziert. Über \(\Q\) zerfällt die Algebra in die Körper \(\Q(\mu_{p^i})\) für \(a<i\le b\). Das beweist die Aussagen über Produkte und Einfachheit. Wegen der verschiedenen Körpergrade fassen die primitiven ganzen Idempotenten die Körper genau zu den Intervallen von \(\pi\) zusammen.\done
+\markpage{Zwei Arten von Unterschieden}
+\hdr{Die Ordnung kann den Gruppentyp verbergen}
+Für \(n=2\) nehmen wir \(A_{2,0}\) und \(A_{2,1}\times A_{1,0}\). Die \(L\)-Funktionen und alle Zahlen in der starken Formel für Rang null stimmen überein. Über \(\Q\) ist für die erste Varietät \(\Sha_p\simeq(\Z/p^2\Z)^2\), für die zweite \(\Sha_p\simeq(\Z/p\Z)^4\). Bei \(p\) gilt die Formel für beide. Der Vergleich verwendet tatsächliche Gruppenordnungen.
+
+\hdr{Auch der Gruppentyp kann die Unterteilung verbergen}
+Für \(p=5,\ n=3\) zeigt die Tabelle die Längen der aufeinanderfolgenden Intervalle. In jeder Zeile ist \(W_0=3,\ W_3=0\). Die Spalten \(h_j\) geben den halben \(5\)-Rang des Restriktionskerns nach \(K_j\) an.
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+\(\pi\)&\(W_1\)&\(W_2\)&\(h_1\)&\(h_2\)&\(h_3\)\\\midrule
+\(3\)&2&1&1&1&1\\
+\(1+2\)&10&5&1&2&2\\
+\(2+1\)&6&25&1&1&2\\
+\(1+1+1\)&10&25&1&2&3\\\bottomrule
+\end{tabular}
+\end{center}
+Die mittleren Zeilen haben über \(\Q\) isomorphe Gesamtgruppen \(\Sha\). Über \(K_1\) haben ihre \(5\)-Anteile die Ordnungen \(5^{20}\) und \(5^{12}\). Nach Proposition~12 gilt jeweils \(R(Y_{\pi,1})/R_\Q^4=5^8\) bzw. \(5^{16}\).
+
+\hdr{Verwandte Unterscheidungen}
+Graham [25] untersucht invariante Klassen über zyklischen Körpern bei analytischem Ausgangsrang null. Bell [26] konstruiert Varietäten mit isomorphen Gruppen sogar über jedem Zahlkörper. Shiga [27] vergleicht elliptische Kurven mit isomorphen Gruppen und gleichen numerischen Daten. Tong [28] untersucht Dreiertorsion bei solchen Paaren. Hier verschwinden die Punktgruppen über dem Grundkörper. Die \(p\)-primären Klassen stammen aus Punkten einer einzigen Kurve vom Rang zwei. Gerade die Änderung bei Körpererweiterung unterscheidet die mittleren Zeilen.
+\markpage{Wiederholung der endlichen Rechnungen}
+Das zugehörige Archiv \texttt{Trace\_checks.zip} enthält Eingaben, Prüfskripte, ein Protokoll und eine Liste von Prüfsummen. Die Dateien werden in ein Verzeichnis entpackt. Dort genügt mit Python und \texttt{python-flint} der folgende Aufruf.
+\begin{center}\ttfamily python -B Verify.py\end{center}
+Getestet wurden Python 3.12.13 und \texttt{python-flint} 0.9.0. Zusicherungen müssen aktiviert sein. Die Prüfung greift nicht auf das Netz zu. Die Skripte rufen keine Routine für einen BSD-Quotienten, die Ordnung einer Tate--Schafarewitsch-Gruppe oder eine Klassengruppe auf.
+\begingroup\small
+\report{1}{\texttt{Curve.py} prüft Modellinvarianten, nicht zerfallende Knoten, Punktzahlen, beide Punkte und die Primzerlegung. Typen, Leiter und Komponentenzahlen folgen von Hand in Abschnitt~4.}
+\report{2}{\texttt{Symbols.py} prüft die Tabelle \texttt{Manin2724.txt} aus [5, 6], den Rang modulo 1009, die drei Zeilen und ihre Determinanten.}
+\report{3}{\texttt{Calibrate.py} schließt die unabhängige Periode, die beiden möglichen Integrale mit Vorzeichen und die zweite Ableitung ein.}
+\report{4}{\texttt{Units.py} prüft die Gleichungen, alle 43 Einheiten und die Ränge ihrer Restklassen einschließlich der Vorzeichen.}
+\report{5}{\texttt{Index.py} berechnet beide Seiten der Regulatorschranke mit nach außen gerundeten Fehlergrenzen. Dies ist der längste Schritt.}
+\report{6}{\texttt{Dyadic.py} verwendet für \(p=11\) zusätzlich \texttt{Ternary.py}. Es prüft das weitere Element, die lokalen Bilder und die gemeinsamen Ränge.}
+\report{7}{\texttt{NormLocal.py} berechnet die drei formalen Spuren mit denselben Periodenpolynomen.}
+\endgroup
+
+\note{Die Prüfungen sichern endliche Eingaben der obigen Argumente. Eine vollständige Formalisierung der Beweise oder der externen Sätze steht aus.}
+\markpage{Literatur und frühere Rechnungen}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[1]}{F. Alderliefste (Einreicher). \href{https://hexagonmath.org/2612.02053v1}{A rank-two elliptic curve with no new points and a relative \(p\)-primary BSD formula in 167 cyclotomic towers}. Hexagon 2612.02053v1 (14. Dezember 2026), §§1--3. Das Manuskript nennt GPT-6.3 Astra und Claude Fable 5.2 als KI-Mitautoren und weist auf die ausstehende menschliche Prüfung hin.}
+\report{[2]}{T. Keller, M. Stoll. \href{https://arxiv.org/abs/2312.07307v2}{Complete verification of strong BSD for many modular abelian surfaces over \(\Q\)}. arXiv:2312.07307v2 (2024), §1. Anhang mit S. Frengley.}
+\report{[3]}{B. Mazur, K. Rubin, A. Silverberg. \href{https://arxiv.org/abs/math/0609066v2}{Twisting commutative algebraic groups}. arXiv:math/0609066v2 (2007), §§4--5.}
+\report{[4]}{A. Bartel. \href{https://arxiv.org/abs/1312.3187v1}{Simplicity of twists of abelian varieties}. arXiv:1312.3187v1 (2013), §§1--2.}
+\report{[5]}{L. Geiger. \href{https://doi.org/10.5281/zenodo.25245178}{Selmer groups from unit-valued Kurihara numbers of one degree}. Zenodo 0.1 (2026), DOI 10.5281/zenodo.25245178.}
+\report{[6]}{L. Geiger. \href{https://doi.org/10.5281/zenodo.25261913}{Selmer groups from one cyclotomic series}. Zenodo 0.1 (2026), DOI 10.5281/zenodo.25261913.}
+\report{[7]}{C. Breuil, B. Conrad, F. Diamond, R. Taylor. \href{https://math.stanford.edu/~conrad/papers/tswfinal.pdf}{On the modularity of elliptic curves over \(\Q\). Wild 3-adic exercises}. J. Amer. Math. Soc. 14 (2001), 843--939, Satz A.}
+\report{[8]}{J. E. Cremona. \href{https://wstein.org/edu/Fall2003/252/references/cremona-algs/Cremona-Algorithms_for_modular_elliptic_curves.pdf}{Algorithms for Modular Elliptic Curves}. Kapitel II und III, insbesondere §§2.1--2.5 und der Tate-Algorithmus.}
+\endgroup
+
+\hdr{Umfang des Vergleichs}
+Der Vergleich mit [1] betrifft die Fragestellung und die Methode der ersten Stufe. Die dortigen Ergebnisse werden hier weder vorausgesetzt noch unabhängig bestätigt. Die Tabellendaten aus [5, 6] werden vollständig geprüft. Wir beanspruchen keine Priorität für die Ränge, die Bildung des Spurkerns oder die drei Fälle der starken Formel.
+\clearpage\pdfbookmark[2]{Modulformen und lokale Dualität}{b39}\hdr{Modulformen und lokale Dualität}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[9]}{A. Agashe, K. Ribet, W. A. Stein. \href{https://wstein.org/papers/ars-manin/agashe-ribet-stein-the_manin_constant.pdf}{The Manin constant}. Pure Appl. Math. Q. 2 (2006), 617--636, Satz 2.2 (Edixhoven).}
+\report{[10]}{W. Stein, C. Wuthrich. \href{https://wstein.org/papers/mcom2649-iwasawa-alg.pdf}{Algorithms for the arithmetic of elliptic curves using Iwasawa theory}. Math. Comp. 82 (2013), 1757--1792, §§3, 7, Satz 7.3.}
+\report{[11]}{R. Greenberg. \href{https://arxiv.org/abs/math/9809206v1}{Iwasawa theory for elliptic curves}. arXiv:math/9809206v1 (1998), Proposition 4.14.}
+\report{[12]}{K. Kato. \href{https://www.numdam.org/article/AST_2004__295__117_0.pdf}{\(p\)-adic Hodge theory and values of zeta functions of modular forms}. Astérisque 295 (2004), 117--290, §§4, 6, 8--9, 12--14.}
+\report{[13]}{D. Loeffler, J. Weinstein. \href{https://warwick.ac.uk/fac/sci/maths/people/staff/david_loeffler/publications/local_comp_erratum.pdf}{Erratum to ``On the computation of local components of a newform''}. Korrigierter Verdrillungssatz nach A. O. L. Atkin and W. C. W. Li, Invent. Math. 48 (1978), Satz 3.1(ii).}
+\report{[14]}{S. Bloch, K. Kato. \href{https://math.stanford.edu/~conrad/BSDseminar/refs/BKTamagawa.pdf}{\(L\)-functions and Tamagawa numbers of motives}. The Grothendieck Festschrift I (1990), 333--400, Proposition 3.8 und Beispiel 3.11.}
+\report{[15]}{L. Berger. \href{https://perso.ens-lyon.fr/laurent.berger/articles/article03.pdf}{Bloch and Kato's exponential map. Three explicit formulas}. Proposition II.5, S.~18 im verlinkten Text.}
+\endgroup
+
+\hdr{Hinweise zu den Verweisen auf Kato}
+Wir verwenden §12.5(1) für den Wert mit der konjugierten Form. Für die Ganzzahligkeit sind §§12.4(3), 12.6, 13.4(3) und 13.14 maßgeblich. Für den Index auf der endlichen Stufe verwenden wir §§14.14--15 und (14.9.3) direkt. Wir benötigen weder die Gleichheit der beiden dualen Selmerordnungen noch einen Vergleich beliebiger ganzzahliger Periodenkonventionen.
+\clearpage\pdfbookmark[2]{Abstieg, Analysis und Néron-Modelle}{b40}\hdr{Abstieg, Analysis und Néron-Modelle}
+\begingroup\small\setlength{\parskip}{8pt}
+\report{[16]}{D. Barrera Salazar, A. Pacetti, G. Tornaría. \href{https://arxiv.org/abs/2001.02263v3}{On 2-Selmer groups and quadratic twists of elliptic curves}. arXiv:2001.02263v3 (2020), §1.}
+\report{[17]}{A. V. Sutherland. \href{https://math.mit.edu/classes/18.785/2025/LectureNotes19.pdf}{The analytic class number formula}. MIT 18.785, Vorlesung 19 (2025), S.~1.}
+\report{[18]}{J. S. Milne. \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class field theory}. Version 4.03 (2020), Satz 3.27, S.~165, und Artin-\(L\)-Reihen.}
+\report{[19]}{D. Prasad, C. S. Yogananda. \href{https://www.math.iitb.ac.in/~dprasad/artin.pdf}{A report on Artin's holomorphy conjecture}. 23. Februar 2007, §§2--4.}
+\report{[20]}{F. Johansson. \href{https://arxiv.org/abs/1611.02831v1}{Arb. Efficient arbitrary-precision midpoint-radius interval arithmetic}. arXiv:1611.02831v1 (2016).}
+\report{[21]}{E. F. Schaefer. \href{https://arxiv.org/abs/1507.08324v1}{Class groups and Selmer groups}. J. Number Theory 56 (1996), 79--114, Lemma 3.8. arXiv:1507.08324v1.}
+\report{[22]}{A. Bertapelle, C. D. González-Avilés. \href{https://arxiv.org/abs/1501.05621v4}{Groups of components and Weil restriction}. arXiv:1501.05621v4 (2016), Korollar 4.2.}
+\endgroup
+\clearpage\pdfbookmark[2]{Lokale Normen und Vergleich von Gruppen}{b41}\hdr{Lokale Normen und Vergleich von Gruppen}
+\begingroup\small\raggedright\setlength{\parskip}{8pt}
+\report{[23]}{B. Mazur, K. Rubin. \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v166-n2-p08.pdf}{Finding large Selmer rank via an arithmetic theory of local constants}. Ann. of Math. 166 (2007), 579--612, Anhang B, (B.1), S.~609.}
+\report{[24]}{J. S. Milne. \href{https://www.jmilne.org/math/Books/ADTnot.pdf}{Arithmetic duality theorems}.\newline Zweite Auflage (2006), I, Korollar 2.3 und Satz 2.8.}
+\report{[25]}{P. Graham. \href{https://hexagonmath.org/2612.00109v2}{The \(p\)-primary Tate--Shafarevich groups of elliptic curves in cyclic extensions and their invariant parts}. Hexagon 2612.00109v2 (2026), §1 und S.~8.}
+\report{[26]}{J. Bell. \href{https://arxiv.org/abs/2502.02254v3}{Non-isomorphic abelian varieties with the same arithmetic}.\newline arXiv:2502.02254v3 (2025), Satz 1.}
+\report{[27]}{A. Shiga. \href{https://arxiv.org/abs/2507.18574v3}{Infinitely many pairs of non-isomorphic elliptic curves sharing the same BSD invariants}. arXiv:2507.18574v3 (2026), §1.}
+\report{[28]}{M. Tong. \href{https://hexagonmath.org/2612.01664v1}{Three-torsion in the Tate--Shafarevich groups of quadratic twists of BSD twins}. Hexagon 2612.01664v1 (2026), §1.}
+\endgroup
+
+\hdr{Forschung und Prüfung}
+KI-Systeme wirkten an der Literatursuche, den mathematischen Argumenten, den Rechnungen, der Ausarbeitung, der Übersetzung und dem Satz mit. Getrennte Modellinstanzen prüften die Argumente. Zu den Prüfungen gehörten ein zweiter Aufbau der Modulsymbole und ein eigener lokaler Test des Zweierabstiegs. Dies sind interne Prüfungen. Eine unabhängige fachwissenschaftliche Begutachtung steht aus.
+\end{document}
