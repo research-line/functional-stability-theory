@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drei Kurven und ihre Selmergruppen</title>
+<style>
+:root{color-scheme:light;--ink:#112b51;--paper:#fbfcff;--blue:#1246bc;--red:#b83823;--grid:#cbdbef;--bluewash:#edf4ff;--muted:#415b7b;--green:#006451;--b:#1f5382;--white:#fff;--line:1px solid var(--grid);--serif:Cambria,"Georgia",serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.53 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main,header,footer{max-width:1190px;padding-inline:clamp(16px,5vw,58px);margin:auto}
+header,nav,.brand,.inline,footer .meta{display:flex;align-items:center;gap:12px}
+header,footer .meta{justify-content:space-between;padding-block:20px}
+header{font-weight:620;font-size:.92rem}
+.brand svg{height:34px;width:35px}
+header nav{gap:20px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--red)}
+h1,h2,h3,p,figure,dl{margin:0}
+h1,h2,h3,.measure,output,.big,.math{font-family:var(--serif)}
+h1,h2,h3{line-height:1.04;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.45rem,5vw,4.35rem);max-width:18ch}
+h2{font-size:clamp(2.03rem,3.8vw,3.45rem);max-width:25ch}
+h3{font-size:clamp(1.48rem,2.4vw,1.9rem)}
+p{max-width:70ch;margin:1em 0;overflow-wrap:anywhere}p:last-child{margin-bottom:0}
+section{padding-block:clamp(30px,4vw,55px);border-top:1.5px solid var(--ink)}
+.top{display:grid;grid-template-columns:1.03fr 1fr;align-items:center;gap:5%}
+.lead{font-size:1.09em;margin:0}
+.sans,dt,.eyebrow,.legend,th,.cap{font-family:"Segoe UI",Arial,sans-serif}
+.eyebrow,.cap{font-size:.77rem;line-height:1.38;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);margin:0 0 11px}
+small,.small,aside,figcaption,footer{font-size:.92rem;color:var(--muted)}
+button,summary,input{cursor:pointer}
+button,select{color:var(--ink);background:var(--white);font:600 .94rem/1.25 "Segoe UI",Arial,sans-serif;padding:9px 14px;min-height:44px;border:1px solid #93aac7;border-radius:6px;touch-action:manipulation}
+button:hover,select:hover{background:#e2edff}
+button[aria-pressed=true],button.dark{color:white;background:var(--blue);border-color:var(--blue)}
+button.dark:hover{background:#0b338c}
+:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#levels{display:grid;grid-template-columns:repeat(5,minmax(45px,1fr));gap:7px;max-width:465px}
+#levels button{padding-inline:6px;letter-spacing:.02em;transition:background .16s}
+.stage{display:grid;grid-template-columns:1fr 1.5fr;gap:22px;align-items:center;margin:34px 0 16px}
+.stage p{margin:0;font-size:1.04em;font-weight:600}
+.stage .math{font-size:1.28em}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:var(--line);border-bottom:var(--line);background:#fff}
+.card{min-width:0;padding:20px clamp(12px,1.9vw,25px)}
+.card + .card{border-left:var(--line)}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rank{font-size:.86rem;color:var(--ink);background:#f0f3f8;border-radius:20px;white-space:nowrap;font-weight:600;padding:3px 11px}
+.chart{margin:12px auto;display:grid;grid-template-columns:minmax(102px,1fr) minmax(74px,.8fr);align-items:center;gap:10px}
+.chart svg{width:100%;max-width:162px;display:block;margin:auto}
+.dot{stroke-width:1.55;fill:#fff;stroke:#9bb2cb;transition:fill .2s,stroke .2s}
+.dot.live{fill:var(--blue);stroke:var(--blue)}
+.zero{stroke:none;fill:#fff}
+.numbers{margin:auto;min-width:0}
+.big{font-size:clamp(2.55rem,4.65vw,4.2rem);line-height:1;font-weight:600;letter-spacing:-.04em;color:var(--blue)}
+.numbers div:last-child{line-height:1.23;margin-top:3px}
+.numbers div:last-child,.fillprice dt{font-size:.87rem;color:var(--muted)}
+.fillprice{display:flex;align-items:center;justify-content:space-between;gap:7px;border-top:var(--line);padding-top:10px}
+dd{margin:0}
+.fillprice dd{font:600 1.55rem var(--serif);color:var(--green)}
+.legend,.explain{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted);flex-wrap:wrap;margin-top:10px}
+.key{display:inline-flex;align-items:center;gap:7px}
+.key:before{content:"";display:inline-block;width:11px;height:11px;border:1.5px solid #8199b7;border-radius:50%;background:white}
+.key.a:before,.key.z:before{border-color:var(--blue);background:var(--blue)}
+.key.z:before{box-shadow:inset 0 0 0 3px var(--blue);background:white}
+.explain{color:var(--ink);font-size:1rem;background:var(--bluewash);border-left:4px solid var(--blue);margin-top:20px;padding:14px 18px;flex-wrap:nowrap;justify-content:space-between}
+#reason{margin:0;max-width:78ch}
+#next{flex:none}
+#price-section{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.sketch{background-color:#f6faff;background-image:radial-gradient(#bed0e9 .85px,transparent 1px);background-size:18px 18px;border:var(--line);border-radius:8px;overflow:hidden}
+#diagram{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;font:600 18px "Segoe UI",Arial,sans-serif}
+#handle{cursor:ns-resize;touch-action:none}
+.rule{display:flex;justify-content:space-between;align-items:center;padding:11px 5%;border-top:var(--line);gap:8px;background:var(--white)}
+.rule output{color:var(--green);font-size:2.55rem;line-height:1;font-weight:bold}
+.equation{font:1.25rem/1.45 var(--serif);color:var(--ink)}
+input[type=range]{accent-color:var(--red);width:100%;min-height:34px;margin:6px 0}
+.control{display:flex;align-items:center;justify-content:space-between;font-size:.88rem;gap:10px;text-align:center}
+.control button{font-size:.88rem;padding:7px 10px;min-height:40px}
+.linkprice{font:600 1.34rem var(--serif);color:var(--green)}
+#live{margin:18px 0 0;padding-top:10px;border-top:var(--line);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#live span{display:inline-flex;flex-direction:column;min-width:73px}
+#live b{font-size:.88rem;color:var(--muted)}
+#transition-ctl{margin:22px 0;align-items:center;justify-content:flex-start;gap:14px}
+#transition-ctl label{font-weight:600}
+label select{margin-left:7px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed;text-align:right}
+td,th{padding:10px 6px;border-bottom:var(--line);font-size:1rem}
+thead th{font-weight:600;line-height:1.2;color:var(--muted);font-size:.91rem;overflow-wrap:anywhere;vertical-align:bottom}
+tbody th,thead th:first-child{text-align:left}
+td:nth-child(4),thead th:nth-child(4){color:var(--blue);background:var(--bluewash);font-weight:700}
+.formula-note{border-left:4px solid var(--green);padding:0 0 0 16px;margin:22px 0 14px}
+details{margin-top:22px;padding-top:14px;border-top:var(--line)}
+summary{font-weight:650;color:var(--blue)}
+details p,details li{font-size:1rem;max-width:78ch}
+details ul{padding-left:1.25em}
+details li{margin-block:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.toy{border:var(--line);background:#fff;padding:22px;border-radius:8px}
+.toy .measure{font-size:1.48rem;margin-top:5px;font-weight:bold}
+.toy p{margin-top:9px}
+.toy .cols{display:flex;gap:6px;align-items:end;min-height:54px;margin-block:14px}
+.cols div{display:flex;flex-direction:column-reverse;gap:2px;min-width:25px}
+.cols span{background:var(--blue);height:24px;width:100%;border-radius:4px;display:grid;place-items:center}
+.toy:nth-child(2) .cols span{background:var(--green)}
+.toy .cols span.out{background:#edf1f8}
+.matrixline{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0;font:1.22rem/1.4 var(--serif)}
+.matrix{display:inline-grid;position:relative;text-align:center;gap:2px 13px;border-inline:2px solid currentColor;padding:5px 13px;border-radius:9px}
+.matrix.two{grid-template-columns:repeat(2,1fr)}
+.matrix.four{grid-template-columns:repeat(4,1fr)}
+footer{border-top:1.5px solid var(--ink);padding-block:20px 34px}
+footer .meta{padding-block:8px 0;flex-wrap:wrap}
+footer a{display:inline-block;margin:4px 16px 4px 0}
+footer p{margin:5px 0}
+@media(min-width:861px) and (max-width:1000px){.chart{grid-template-columns:1.1fr .8fr}.big{font-size:3.1rem}.card{padding:18px 13px}}
+@media(max-width:860px){.top{grid-template-columns:1fr;gap:16px}.top .lead{max-width:56ch}.stage{grid-template-columns:1fr;gap:12px;margin:24px 0 17px}.compare .card{padding:14px 13px}.chart{grid-template-columns:1fr;gap:6px}.chart svg{max-width:147px}.numbers{text-align:center}.numbers div:last-child{margin:3px 0}.cardhead{flex-direction:column;align-items:center}.fillprice{flex-direction:column;gap:1px}#price-section{gap:5%}.pair{gap:15px}th,td{font-size:.92rem}.legend{gap:9px 15px}}
+@media(max-width:710px){#price-section{grid-template-columns:1fr;gap:25px}.sketch{max-width:500px;margin:auto}.explain{flex-wrap:wrap}#next{width:100%}.pair{grid-template-columns:1fr}.stage p{font-size:1em}header nav a{display:none}.brand{gap:6px}.brand svg{width:29px}h1{max-width:20ch}.row{gap:6px}#transition-ctl{gap:12px}#transition-ctl label{display:flex;align-items:baseline;gap:7px}label select{margin-left:0}thead th{font-size:.83rem}td,th{padding:10px 4px}td{word-break:normal}table{table-layout:auto}.toy{padding:16px}}
+@media(max-width:560px){body{font-size:16px}header{font-size:.82rem;padding-block:13px}h1{font-size:2.55rem}h2{font-size:2.04rem}.compare .card{padding:13px 5px 9px}.cardhead h3{font-size:clamp(1.1rem,4.8vw,1.42rem);letter-spacing:-.055em}.rank{font-size:.79rem;padding:3px 8px}.chart{margin:10px 0 12px}.chart svg{max-width:114px}.big{font-size:2.36rem}.numbers div:last-child,.fillprice dt{font-size:.78rem;text-align:center}.fillprice dd{font-size:1.3rem}.legend{font-size:.81rem}.small,aside{font-size:.9rem}.answer,.explain{padding:12px 13px}.rule output{font-size:2rem}.control{font-size:.8rem;gap:5px}.control button{font-size:.81rem}.rule{padding:10px 12px}.equation{font-size:1.15rem}.rule small{font-size:.82rem}#transition-ctl select{min-width:68px;padding:8px}#transition-ctl{justify-content:flex-start}.table-flat thead{display:none}.table-flat,.table-flat tr,.table-flat tbody,.table-flat td,.table-flat th{display:block}.table-flat tr{border-top:var(--line);padding-bottom:10px}.table-flat th{font-size:1.1rem;border:0;padding:7px 0 3px}.table-flat td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:3px 6px;border:0}.table-flat td::before{content:attr(data-caption);color:var(--muted);font-weight:400}.table-flat td:nth-child(4)::before{font-weight:600;color:var(--blue)}.matrixline{font-size:1.1rem}}
+@media(max-width:370px){.brand{font-size:.75rem}h1{font-size:2.27rem}.cardhead h3{font-size:1.04rem}.legend{gap:6px 10px}.compare .card{padding-inline:3px}#levels{gap:4px}#levels button{font-size:.86rem}.control button{font-size:.75rem;padding-inline:6px}.inline{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{body{font-size:10pt;background:white}main,header,footer{padding-inline:5mm}.top{grid-template-columns:1fr 1fr}#price-section{grid-template-columns:1fr 1fr}.stage,section{padding-block:18px}.sketch,table,.compare,.toy,details{break-inside:avoid}button,input,.control,nav,header button{display:none}.dot{print-color-adjust:exact}#transition-ctl select{appearance:none;border:0;background:none;color:inherit;padding:0;min-height:0}h1{font-size:30pt}h2{font-size:22pt}.chart{display:flex}.chart svg{max-width:90px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 42 38" aria-hidden="true"><path d="M5 31 L21 6 L37 31Z" fill="none" stroke="#1246bc" stroke-width="2.7"/><g fill="#1246bc"><circle cx="5" cy="31" r="4.3"/><circle cx="37" cy="31" r="4.3"/></g><circle cx="21" cy="6" r="5" fill="#b83823"/></svg><span>Mathematisches Skizzenbuch|Mathematical sketchbook</span></div>
+<nav><a href="#price-section">Dreieck|Triangle</a><a href="#map">Alle Stufen|All levels</a><a href="#proof">Begründung|Argument</a><button type="button" id="lang">English</button></nav>
+</header>
+<main>
+<section id="kurven">
+<div class="top">
+<div>
+<p class="eyebrow">01 · Drei elliptische Kurven|01 · Three elliptic curves</p>
+<h1>Bis 25 gleich.<br>Bei 125 getrennt.|The same through 25.<br>Different at 125.</h1>
+</div>
+<p class="lead">Die beiden rechten Kurven haben verschiedene Ränge. Trotzdem stimmen ihre Selmergruppen modulo 5 und 25 samt den Übergängen überein. Wähle 125 und achte auf den Unterschied.|The two curves on the right have different ranks. Yet their Selmer groups at 5 and 25, including the transitions, agree. Select 125 and watch what changes.</p>
+</div>
+<div class="stage">
+<p>Welche Klassen erreichen wir modulo 5?|Which classes can we reach modulo 5?</p>
+<div id="levels" role="group" aria-label="Ausgangsstufe"><button type="button" data-b="1">5</button><button type="button" data-b="2" aria-pressed="true">25</button><button type="button" data-b="3">125</button><button type="button" data-b="4">625</button><button type="button" data-b="5">3125</button></div>
+</div>
+<div class="compare" id="compare"></div>
+<div class="legend"><span class="key a">erreichbar|reachable</span><span class="key">nicht erreichbar|unreachable</span><span class="key z">Nullklasse|zero class</span><span id="route" class="math"></span></div>
+<div class="explain"><p id="reason" aria-live="polite"></p><button class="dark" type="button" id="next">Weiter zu 125|Try 125</button></div>
+<details id="same">
+<summary>Was genau ist hier gleich?|In what sense do they agree?</summary>
+<p>Die Raster zeigen dieselben 25 Plätze als Schema. Jeder Platz bezeichnet eine Klasse in der ersten Gruppe der jeweiligen Kurve. Über die erste und zweite Stufe lassen sich die beiden rechten Systeme durch passende Gruppenisomorphismen ineinander überführen. Das ist stärker als eine Übereinstimmung der Größen.|The grids use the same schematic layout of 25 positions. Each position represents one class in the first group of that particular curve. At the first two levels the two systems on the right are isomorphic as diagrams of groups. This says more than equality of sizes.</p>
+<p>Es gibt keine vorgegebene Zuordnung der Klassen zwischen den Kurven. Die Aussage umfasst die natürlichen Inklusionen und Reduktionen der abstrakten Gruppen. Lokale Abbildungen zu einzelnen Primzahlen oder eine Identifikation der rationalen Punkte gehören nicht dazu.|There is no preferred matching of classes between the curves. The statement covers natural inclusions and reductions of abstract groups. It does not include localization maps at individual primes or identification of rational points.</p>
+</details>
+</section>
+<section id="price-section">
+<div>
+<p class="eyebrow">02 · Geometrie|02 · Geometry</p>
+<h2>Was misst die rote Lampe?|What does the red light measure?</h2>
+<p>Gib jeder erreichbaren Klasse eine eigene Nummer. Alle drei Lampen erhalten dieselbe Nummer. Bei m gleich wahrscheinlichen Möglichkeiten ist der Preis der halbe Umfang des Dreiecks mal log₂(m). Ziehe die rote Lampe oder benutze den Schieberegler.|Give each reachable class its own label. All three lights receive the same label. With m equally likely choices the cost is the half-perimeter of the triangle times log₂(m). Drag the red light or use the slider.</p>
+<p class="equation"><span>Preis|Cost</span> = (½ + √(¼ + ¾ t²)) × log₂(m)</p>
+<aside>Die Höhe t ist als Anteil der Höhe des gleichseitigen Dreiecks angegeben. Der Verschiebung der Lampe folgt der Preis. Welche Klassen erreichbar sind, bestimmt allein die Arithmetik.|The height t is a fraction of the altitude of the equilateral triangle. The cost follows the light. The arithmetic alone determines which classes are reachable.</aside>
+<div id="live" aria-live="off"></div>
+<a href="#kurven" class="small">Andere Ausgangsstufe wählen ↑|Choose another starting level ↑</a>
+</div>
+<figure>
+<div class="sketch">
+<svg id="diagram" viewBox="0 0 500 368" role="img" aria-labelledby="dt dd">
+<title id="dt">Drei Kopien einer Nummer|Three copies of one label</title><desc id="dd">Die blaue Grundseite hat Länge eins. Die rote Spitze kann zwischen der Grundseite und dem gleichseitigen Dreieck verschoben werden.|The blue base has length one. The red apex can move between the base and the equilateral triangle.</desc>
+<path d="M98 307L250 43.728L402 307M250 43.728V307" fill="none" stroke="#829fc6" stroke-dasharray="5 6" stroke-width="1.7"/>
+<path id="tri" fill="#1246bc" fill-opacity=".08" stroke="#1246bc" stroke-linejoin="round" stroke-width="3.3"/>
+<g fill="#1246bc" text-anchor="middle" stroke="#f6faff" stroke-width="7" paint-order="stroke"><text id="a">1</text><text id="b">1</text><text x="250" y="350">1</text></g>
+<g stroke="#1246bc" stroke-width="3.3" fill="white"><circle cx="98" cy="307" r="22"/><circle cx="402" cy="307" r="22"/></g>
+<g text-anchor="middle" fill="#1246bc" font-family="Cambria,Georgia,serif" font-size="26" font-style="italic"><text x="98" y="315">x</text><text x="402" y="315">x</text></g>
+<g id="handle" transform="translate(250 44)"><circle r="33" fill="#b83823" opacity=".12"/><circle r="22" stroke="#b83823" stroke-width="3.5" fill="white"/><text text-anchor="middle" fill="#b83823" y="8" font-family="Cambria,Georgia,serif" font-size="26" font-style="italic">x</text></g>
+</svg>
+<div class="rule"><div><strong>Halber Umfang|Half-perimeter</strong><br><small id="formula"></small></div><output id="cost" for="height">1,50</output></div>
+</div>
+<input type="range" min="0" max="1000" value="1000" id="height" aria-label="Höhe der roten Lampe">
+<figcaption class="control"><button type="button" id="flat">Auf die Linie|On the line</button><span id="gain"></span><button type="button" id="high">Gleichseitig|Equilateral</button></figcaption>
+</figure>
+</section>
+<section id="map">
+<p class="eyebrow">03 · Die Übergänge|03 · Transitions</p>
+<h2>Größe und Bild sind zwei Messungen.|Size and image measure different things.</h2>
+<p>Für jede Kurve steht in der ersten Zahlenspalte die Größe der Ausgangsgruppe. Das Bild zählt, wie viele verschiedene Klassen in der Zielgruppe getroffen werden. Der Kern gibt an, wie viele Elemente jeweils dieselbe getroffene Klasse liefern.|The first numeric column is the size of the source group. The image counts how many distinct classes in the target can be reached. The kernel gives the number of source elements for each class that is reached.</p>
+<div class="row" id="transition-ctl">
+<label><span>Von|From</span><select id="src"></select></label><span aria-hidden="true">→</span>
+<label><span>Nach|To</span><select id="dest"></select></label>
+</div>
+<table class="table-flat" id="ptable">
+<thead><tr><th scope="col">Kurve|Curve</th><th scope="col">Ausgang|Source</th><th scope="col">Ziel|Target</th><th scope="col">Bild|Image</th><th scope="col">Kern|Kernel</th></tr></thead>
+<tbody id="trows"></tbody>
+</table>
+<div class="formula-note">
+<p class="equation" id="equation"></p>
+<aside id="explainMap"></aside>
+</div>
+<details>
+<summary>Die allgemeine Rechnung|The general calculation</summary>
+<p>Schreibe Sⱼ für die Selmergruppe zur Multiplikation mit 5ʲ. Für die hier betrachteten Kurven gibt es keine rationale 5-Torsion. Wir können die Gruppen daher als die von 5ʲ getöteten Teile derselben 5-primären Selmergruppe betrachten.|Write Sⱼ for the Selmer group for multiplication by 5ʲ. The three curves have no rational 5-torsion. Their groups can thus be viewed as the parts of a single 5-primary Selmer group per curve killed by 5ʲ.</p>
+<p>Jeder endliche zyklische Faktor der Ordnung 5ᵉ liefert die Länge e. Ein Faktor ℚ₅/ℤ₅ liefert die Länge ∞. Mit λ(j) = Σ min(j,e) ist die Größe der Gruppe 5 hoch λ(j). Für den Übergang von b nach a sind die Elemente des Kerns genau diejenigen, die von 5 hoch (b−a) getötet werden. Also gilt|A cyclic factor of order 5ᵉ gives a length e. A factor ℚ₅/ℤ₅ gives length ∞. With λ(j) = Σ min(j,e), the group size is 5 raised to λ(j). For the map from b to a, the kernel consists of the elements killed by 5 raised to b−a. It follows that</p>
+<p class="equation">log₅ <span>Bildgröße|image size</span> = λ(b) − λ(b−a).</p>
+<p>Beim Ziel a = 1 zählt die Differenz genau die Längen, die mindestens b sind. Langfristig zählt sie alle unendlichen Faktoren. Auch ein teilbarer Anteil von Ш würde dabei mitgezählt. Die Gleichheit dieses Grenzwerts mit dem Rang ist deshalb keine allgemeine Folgerung der Rechnung.|With a = 1 the difference counts exactly the lengths at least b. Eventually it counts all infinite factors. A divisible part of Ш would also contribute. Equality of that limit with the rank does not follow from the calculation in general.</p>
+</details>
+</section>
+<section id="proof">
+<p class="eyebrow">04 · Arithmetik|04 · Arithmetic</p>
+<h2>Woher kommen die Klassen?|Where do the classes come from?</h2>
+<p>Eine Selmerklasse kann von einem rationalen Punkt kommen. Die übrigen Möglichkeiten misst die Tate–Schafarewitsch-Gruppe Ш. Die beiden Quellen können auf den ersten Stufen genau dasselbe Bild liefern.|A Selmer class can come from a rational point. The Tate–Shafarevich group Ш measures the remaining possibilities. The two sources may give exactly the same picture at the first levels.</p>
+<div class="pair">
+<div>
+<h3>321398d1</h3>
+<p>Hier hat die Kurve Rang null. Der 5-Primärteil von Ш besteht aus zwei zyklischen Faktoren der Ordnung 25. Auf der Stufe 25 bildet Multiplikation mit 5 auf alle 25 Klassen der ersten Stufe ab. Von der Stufe 125 aus ist der Faktor 25. Das Ergebnis ist immer die Nullklasse.|This curve has rank zero. The 5-primary part of Ш has two cyclic factors of order 25. From level 25 multiplication by 5 reaches all 25 classes of the first level. From level 125 the multiplier is 25. The result is always the zero class.</p>
+</div>
+<div>
+<h3>2724a1</h3>
+<p>Hier hat die Kurve Rang zwei. Der 5-Primärteil von Ш verschwindet. Die Klassen der ersten Stufe kommen von rationalen Punkten und lassen sich beliebig weit heben. Die beiden Punkte (−13, 18) und (7, −2) liefern zwei unabhängige Richtungen.|This curve has rank two. The 5-primary part of Ш is zero. The first-level classes come from rational points and lift to every level. The points (−13, 18) and (7, −2) provide two independent directions.</p>
+</div>
+</div>
+<aside>Bei 1246b1 haben die zwei endlichen Faktoren nur Ordnung 5. Darum fällt die Kurve schon beim ersten Übergang aus der gemeinsamen Gruppe heraus.|On 1246b1 both finite factors have order only 5. This is why the curve is already different at the first transition.</aside>
+<details>
+<summary>Wie wurden die Gruppen bestimmt?|How were the groups determined?</summary>
+<p>Die drei Kurven erfüllen bei p = 5 dieselben Voraussetzungen. Sie haben gute gewöhnliche Reduktion und volle Galoiswirkung auf den 5-Torsionspunkten. Die Anzahlen der Punkte modulo 5 und die rationalen Tamagawa-Zahlen sind nicht durch 5 teilbar.|At p = 5 the three curves satisfy the same hypotheses. They have good ordinary reduction and full Galois image on the 5-torsion. The numbers of points modulo 5 and the rational Tamagawa numbers are prime to 5.</p>
+<p>Die zyklotomische Reihe F hat bei allen drei Kurven modulo 5 zuerst einen von null verschiedenen Koeffizienten im Grad zwei. Die 5-adischen Bewertungen des konstanten Terms betragen in der Reihenfolge der Raster 2, 4 und ∞. Der letzte konstante Term ist also null. In diesem Spezialfall liefern die Hauptvermutung der Iwasawa-Theorie im genannten Bereich, die Kontrolle an der Grundstufe und die Paarigkeit der endlichen Faktoren die drei Profile (1,1), (2,2), (∞,∞).|For all three curves the first nonzero coefficient of the cyclotomic series F modulo 5 is the quadratic one. The 5-adic valuations of its constant term are 2, 4 and ∞ in the order of the grids. The last constant term is zero. In this special case the Iwasawa main conjecture in the stated range, control at the base field and the pairing of the finite factors give the three profiles (1,1), (2,2), (∞,∞).</p>
+<p>Für 321398d1 ist L(E,1) geteilt durch die positive reelle Periode gleich 625. Die Summen der doppelten Plus-Modulsymbole bei Nenner 25 über die fünf Nebenklassen zur Basis 2 sind −1404, −10, −2172, −10, −1404. Nach Einsetzen von 1+T für den Erzeuger ergeben sich modulo 5 die Koeffizienten 0, 0, 4, 4, 1. Die Stabilisierung erhält die Ordnung zwei. Diese Daten lassen sich mit der Rechenbeilage des Begleitaufsatzes nachvollziehen.|For 321398d1 the value L(E,1) divided by the positive real period equals 625. The sums of twice the plus modular symbols with denominator 25 over the five cosets in base 2 are −1404, −10, −2172, −10, −1404. Replacing the generator by 1+T gives coefficients 0, 0, 4, 4, 1 modulo 5. Stabilization preserves the order two. The calculation supplement to the accompanying paper reproduces these data.</p>
+<p>Die Beispiele waren als Kurven bereits bekannt. Die Skizze berechnet Übergänge aus den ermittelten Profilen. Sie berechnet weder aus einer Kurvengleichung die Selmergruppen noch aus dem Dreieck ihren Rang.|The curves were already known. The sketch computes transitions from their established profiles. It does not derive Selmer groups from curve equations or ranks from the triangle.</p>
+</details>
+<details>
+<summary>Welche Aussage bleibt offen?|What remains open?</summary>
+<p>Für jede elliptische Kurve über ℚ soll der Rang der rationalen Punkte mit der Nullstellenordnung ihrer L-Funktion bei s = 1 übereinstimmen. Die drei Beispiele erklären, warum die ersten beiden Selmerstufen allein diese Frage nicht beantworten. Die allgemeine Vermutung von Birch und Swinnerton-Dyer bleibt offen.|For every elliptic curve over the rational numbers, the rank of the rational points is conjectured to equal the order of vanishing of its L-function at s = 1. The three examples explain why the first two Selmer levels alone cannot answer this question. The general Birch and Swinnerton-Dyer conjecture remains open.</p>
+</details>
+</section>
+<section id="toy">
+<p class="eyebrow">05 · Abstraktes Matrixmodell|05 · Abstract matrix model</p>
+<h2>Gleiche Determinante, andere Übergänge.|Same determinant, different maps.</h2>
+<p>Beide Matrizen unten haben dieselbe Determinante 625 + S⁴. Bei S = 0 kodieren sie verschiedene Gruppen mit jeweils 625 Elementen. Wähle eine Messung und vergleiche die Zahlen. Jedes Kästchen steht für einen Faktor 5 in der Größe. Die Spalten zeigen die zyklischen Faktoren.|Both matrices below have determinant 625 + S⁴. At S = 0 they encode different groups of 625 elements each. Choose a measurement and compare the numbers. Each square represents a factor of 5 in the size. Columns show the cyclic factors.</p>
+<div class="row" id="toybuttons" role="group" aria-label="Messung im Matrixmodell">
+<button type="button" data-toy="all">Alle Elemente|All elements</button>
+<button type="button" data-toy="first">Von 5 getötet|Killed by 5</button>
+<button type="button" data-toy="lift">Fünffache|Multiples of 5</button>
+</div>
+<br>
+<div class="pair" id="toyresults" aria-live="polite">
+<article class="toy"><h3>(ℤ/25ℤ)²</h3><div class="cols" id="barA" aria-hidden="true"></div><p id="toyA" class="measure"></p></article>
+<article class="toy"><h3>(ℤ/5ℤ)⁴</h3><div class="cols" id="barB" aria-hidden="true"></div><p id="toyB" class="measure"></p></article>
+</div>
+<p class="small" id="toywhy"></p>
+<details>
+<summary>Die beiden Matrizen nachrechnen|Check the two matrices</summary>
+<div class="matrixline"><span>A(S) =</span><span class="matrix two"><span>S</span><span>25</span><span>−25</span><span>S³</span></span></div>
+<div class="matrixline"><span>B(S) =</span><span class="matrix four"><span>S</span><span>5</span><span>0</span><span>0</span><span>−5</span><span>0</span><span>S</span><span>0</span><span>0</span><span>S</span><span>0</span><span>5</span><span>0</span><span>0</span><span>−5</span><span>−S</span></span></div>
+<p>Bei B haben die führenden Hauptminoren nacheinander die Werte S, 25, −S³ und S⁴+625. Bei A folgt dasselbe Endergebnis sofort. Setzt man S = 0, bleiben Blöcke mit den Zahlen ±25 bzw. ±5. Die Zeilen geben Relationen für die erzeugenden Elemente der Gruppe an.|The leading principal minors of B are S, 25, −S³ and S⁴+625 in order. The same final determinant follows immediately for A. At S = 0 the remaining blocks contain ±25 or ±5. The rows give relations among generators of the group.</p>
+<p>Diese beiden Matrizen zeigen eine Grenze der Information aus einer einzelnen Determinante im abstrakten Modell. Es wird nicht behauptet, dass zwei elliptische Kurven genau diese Reihe besitzen.|These matrices demonstrate a limit of the information in a single determinant within the abstract model. There is no claim that two elliptic curves have this exact series.</p>
+</details>
+</section>
+</main>
+<footer>
+<p><strong>Quellen und Belege|Sources and evidence</strong></p>
+<a href="https://doi.org/10.5281/zenodo.25245178">1246b1 und 2724a1|1246b1 and 2724a1</a>
+<a href="https://doi.org/10.5281/zenodo.25250497">Lokale Voraussetzungen, §5|Local conditions, §5</a>
+<a href="https://digital.lib.washington.edu/server/api/core/bitstreams/26950181-4ff7-4a78-9f48-80a148b2803a/content#page=40">321398d1 · Zelaya Eufemia, Tab. 2.8</a>
+<a href="https://www.dpmms.cam.ac.uk/~taf1000/g1data/order5.html">Fisher · Daten|Fisher · data</a>
+<a href="https://doi.org/10.1093/imrn/rnaf082">Burungale, Castella &amp; Skinner</a>
+<a href="https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L891-L905">Dreiecksformel|Triangle formula</a>
+<a href="https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/">Clay Mathematics Institute</a>
+<div class="meta"><span>Lukas Geiger · 2026 · CC BY 4.0 · <span>Mit KI-Unterstützung|With AI assistance</span></span><a href="#kurven">Zurück zum Vergleich ↑|Back to comparison ↑</a></div>
+</footer>
+<script>
+'use strict';
+(function () {
+  const $ = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const put = (id, value) => { $(id).textContent = value; };
+  const set = (id, name, value) => $(id).setAttribute(name, value);
+  let english = location.hash === '#en';
+  let source = 2, target = 1, mode = 'all';
+  const tr = (de, en) => english ? en : de;
+  const nfmt = (n, digits = 0) => n.toLocaleString(tr('de-DE', 'en-US'),
+    { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const title = document.querySelector('h1');
+  const titles = title.innerHTML.split('|');
+  title.innerHTML = '';
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const strings = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest('script,style') || !node.data.includes('|')) continue;
+    const pair = node.data.split('|');
+    if (pair.length !== 2) throw Error('Translation');
+    strings.push([node, pair]);
+  }
+  const curves = [
+    { id: '1246b1', rank: 0, length: 1 },
+    { id: '321398d1', rank: 0, length: 2 },
+    { id: '2724a1', rank: 2, length: Infinity }
+  ];
+  const lam = (j, L) => 2 * Math.min(j, L);
+  const image = (b, a, L) => 5 ** (lam(b, L) - lam(b-a, L));
+  const indices = n => String(n).replace(/[0-9]/g, i => '₀₁₂₃₄₅₆₇₈₉'[+i]);
+  const route = (b, a) => 'Sel' + indices(5**b) + ' → Sel' + indices(5**a);
+  function card({id, rank, length}, pos) {
+    const m = image(source, 1, length);
+    let dots = '';
+    for (let i=0; i<25; i++) {
+      const cls = i<m ? 'dot live' : 'dot';
+      const x = 14 + 28*(i%5), y = 126 - 28*Math.floor(i/5);
+      dots += '<circle class="' + cls + '" cx="' + x + '" cy="' + y + '" r="8.5"/>';
+    }
+    const label = m + tr(' von 25 Klassen erreichbar', ' out of 25 classes reachable');
+    return '<article class="card"><div class="cardhead"><h3>' + id + '</h3>' +
+      '<span class="rank">' + tr('Rang ', 'Rank ') + rank + '</span></div>' +
+      '<div class="chart"><svg viewBox="0 0 140 140" role="img" aria-label="' + label + '">' +
+      dots + '<circle class="zero" cx="14" cy="126" r="3.3"/></svg>' +
+      '<div class="numbers" aria-hidden="true"><div class="big">' + m + '</div><div>' +
+      tr('von 25', 'of 25') + '</div></div></div>' +
+      '<dl class="fillprice"><dt>' + tr('Preis', 'Cost') + '</dt><dd id="cc' + pos + '"></dd></dl></article>';
+  }
+  function triangle() {
+    const t = +$('height').value / 1000;
+    const y = 307 - 152 * Math.sqrt(3) * t;
+    const side = Math.sqrt(1 + 3*t*t)/2, cost = .5 + side;
+    set('handle','transform','translate(250 ' + y + ')');
+    set('tri','d','M98 307L250 ' + y + 'L402 307Z');
+    ['a','b'].forEach((id, i) => {
+      set(id,'x', i ? 350 : 150);
+      set(id,'y',(307 + y)/2 - 20);
+      put(id,nfmt(side, 2));
+    });
+    const pc = nfmt(Math.round(t*100)) + (english ? '%' : ' %');
+    put('gain','t = ' + pc);
+    set('height','aria-valuetext',pc);
+    put('cost',nfmt(cost, 2));
+    put('formula',nfmt(.5, 2) + ' + ' + nfmt(side, 2));
+    $('live').innerHTML = curves.map(({id,length}, i) => {
+      const val = nfmt(cost * Math.log2(image(source,1,length)), 2);
+      put('cc'+i, val);
+      return '<span><b>' + id + '</b><span class="linkprice">' + val + '</span></span>';
+    }).join('');
+  }
+  function chart() {
+    for (const btn of all('[data-b]')) btn.setAttribute('aria-pressed', Number(btn.dataset.b) === source);
+    $('compare').innerHTML = curves.map(card).join('');
+    put('route',route(source, 1));
+    const which = Math.min(3, source) - 1;
+    put('reason', [
+      tr('Am Anfang sind alle 25 Klassen da. Hier wird noch nichts gehoben.',
+         'All 25 classes are present to start with. No lifting has taken place.'),
+      tr('1246b1 erreicht nur die Nullklasse. Bei den anderen beiden kommen alle Klassen an, obwohl sich die Ränge unterscheiden.',
+         'Only zero is reached for 1246b1. All classes are reached for the other two curves, despite the different ranks.'),
+      tr('Jetzt erreicht auch 321398d1 nur die Nullklasse. Bei 2724a1 lassen sich alle Klassen beliebig weit heben.',
+         'Now 321398d1 also reaches only zero. On 2724a1 every class lifts to every level.')
+    ][which]);
+    put('next',tr(['Weiter zu 25','Weiter zu 125','Zurück zu 5'][which],
+                  ['Try 25','Try 125','Back to 5'][which]));
+    triangle();
+  }
+  const options = n => Array.from({length:n}, (_, i) =>
+    '<option value="' + (i+1) + '">' + (5**(i+1)) + '</option>').join('');
+  $('src').innerHTML = options(5);
+  function table() {
+    const b = source, a = target, k = b - a;
+    const cols = all('#ptable thead th').slice(1).map(h => h.textContent);
+    $('trows').innerHTML = curves.map(({id,length:L}) => {
+      const row = [5**lam(b,L), 5**lam(a,L), image(b,a,L), 5**lam(k,L)];
+      return '<tr><th scope="row">' + id + '</th>' + row.map((n,i) =>
+        '<td data-caption="' + cols[i] + '">' + nfmt(n) + '</td>').join('') + '</tr>';
+    }).join('');
+    put('equation',route(b,a) + '   ·   x ↦ ' + (k === 0 ? '' : 5**k + ' ') + 'x');
+    put('explainMap', k === 0 ?
+      tr('Auf derselben Stufe ist der Übergang die Identität. Der Kern besteht aus der Nullklasse.',
+         'At the same level the map is the identity. Its kernel is the zero class.') :
+      tr('Im gemeinsamen 5-Primärteil jeder Kurve wird mit ' + 5**k + ' multipliziert. Bildgröße mal Kerngröße ergibt die Größe der Ausgangsgruppe.',
+         'Inside each curve’s 5-primary Selmer group we multiply by ' + 5**k + '. The image size times the kernel size equals the source size.') +
+      (a===1 ? '' : tr(' Die Raster oben zeigen weiterhin das Ziel 5.', ' The grids above still use target 5.')));
+  }
+  function select(b, a) {
+    source = b;
+    target = Math.min(b, a);
+    $('src').value = String(source);
+    $('dest').innerHTML = options(source);
+    $('dest').value = String(target);
+    chart();
+    table();
+  }
+  function toy() {
+    for (const btn of all('[data-toy]')) btn.setAttribute('aria-pressed', btn.dataset.toy === mode);
+    for (const [letter, L] of [['A',2],['B',1]]) {
+      const kept = mode === 'all' ? L : mode === 'first' ? 1 : L-1;
+      const col = '<div>' + '<span></span>'.repeat(kept) +
+        '<span class="out"></span>'.repeat(L-kept) + '</div>';
+      $('bar'+letter).innerHTML = col.repeat(4/L);
+      const n = 5**(kept * 4/L);
+      put('toy'+letter, n + tr(n===1 ? ' Element' : ' Elemente', n===1 ? ' element' : ' elements'));
+    }
+    put('toywhy',{
+      all: tr('Vier farbige Kästchen geben auf beiden Seiten 5⁴ = 625.',
+              'Four colored squares give 5⁴ = 625 on both sides.'),
+      first: tr('Jede Spalte liefert genau ein Kästchen für die von 5 getöteten Elemente.',
+                'Each column gives exactly one square for elements killed by 5.'),
+      lift: tr('Bei der Multiplikation mit 5 verliert jede Spalte ein Kästchen. Rechts bleibt nur das Nullelement.',
+               'Multiplication by 5 removes one square per column. On the right only the zero element remains.')
+    }[mode]);
+  }
+  function language() {
+    document.documentElement.lang = tr('de','en');
+    document.title = tr('Drei Kurven und ihre Selmergruppen', 'Three curves and their Selmer groups');
+    title.innerHTML = titles[+english];
+    for (const [node, pair] of strings) node.data = pair[+english];
+    put('lang',tr('English','Deutsch'));
+    set('lang','lang',tr('en','de'));
+    set('levels','aria-label',tr('Ausgangsstufe','Source level'));
+    set('height','aria-label',tr('Höhe der roten Lampe','Height of the red light'));
+    set('toybuttons','aria-label',tr('Messung im Matrixmodell','Matrix model measurement'));
+    select(source, target);
+    toy();
+  }
+  $('lang').onclick = () => { english = !english; language(); };
+  for (const btn of all('[data-b]')) btn.onclick = () => select(+btn.dataset.b, 1);
+  $('next').onclick = () => select(source >= 3 ? 1 : source + 1, 1);
+  $('src').onchange = e => select(+e.target.value, target);
+  $('dest').onchange = e => { target = +e.target.value; table(); };
+  for (const btn of all('[data-toy]')) btn.onclick = () => { mode = btn.dataset.toy; toy(); };
+  const height = v => { $('height').value = v; triangle(); };
+  $('height').oninput = triangle;
+  $('flat').onclick = () => height(0);
+  $('high').onclick = () => height(1000);
+  const handle = $('handle');
+  function drag(e) {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform($('diagram').getScreenCTM().inverse());
+    height(Math.round(1000 * (307-p.y)/(152*Math.sqrt(3))));
+  }
+  handle.onpointerdown = e => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    handle.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  };
+  handle.onpointermove = e => { if (handle.hasPointerCapture(e.pointerId)) drag(e); };
+  handle.onpointerup = e => {
+    if (handle.hasPointerCapture(e.pointerId)) {
+      drag(e); handle.releasePointerCapture(e.pointerId);
+    }
+  };
+  language();
+})();
+</script>
+</body>
+</html>
