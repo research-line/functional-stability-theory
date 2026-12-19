@@ -1,0 +1,540 @@
+% Adapted from the physics two-column template. Sources are self-contained.
+\documentclass[10pt,twocolumn]{article}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[letterpaper,top=1.87cm,bottom=1.92cm,left=1.8cm,right=1.8cm,columnsep=0.66cm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,xcolor,tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[numbers,square,sort&compress]{natbib}
+\usepackage{titlesec,fancyhdr,balance,xurl,hyperref,bookmark}
+\definecolor{sea}{HTML}{005E60}
+\definecolor{brick}{HTML}{9A3D1A}
+\definecolor{graytext}{HTML}{394959}
+\definecolor{mist}{HTML}{E7F2F1}
+\hypersetup{colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdfauthor={Lukas Geiger},pdftitle={Einbruch der Energielücke eines statischen Ladungspaars am offenen Rand},pdfsubject={Ein Gegenbeispiel in der stark gekoppelten SU(2)-Gittereichtheorie},pdflang=de,bookmarksopen=true}
+\renewcommand{\thesection}{\Roman{section}}
+\titleformat{\section}{\normalfont\bfseries\large\color{sea}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalfont\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.6ex plus .6ex minus .4ex}{1.1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .3ex}{.55ex}
+\newtheorem{theorem}{Satz}
+\newtheorem{lemma}{Lemma}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{graytext}Statische Quellen am offenen Rand}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[L]{\footnotesize\color{graytext}Lukas Geiger}
+\fancyfoot[R]{\footnotesize\color{graytext}Preprint 0.1\enspace$\cdot$\enspace 19. Dezember 2026}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\mathcal P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\Gap}{G_d}
+\newcommand{\ex}{\mathrm{ex}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\raggedbottom
+\begin{document}
+\twocolumn[{
+\begin{@twocolumnfalse}
+\begin{center}
+{\LARGE\bfseries Einbruch der Energielücke eines statischen Ladungspaars am offenen Rand\par}
+\vspace{.45em}
+{\large\color{graytext} Ein Gegenbeispiel in der stark gekoppelten SU(2)-Gittereichtheorie\par}
+\vspace{.8em}
+{\large Lukas Geiger}\quad Bernau, Deutschland\quad
+\href{https://orcid.org/0009-0005-7296-1534}{\small ORCID 0009-0005-7296-1534}\\[.4em]
+{\small Preprint 0.1\quad 19. Dezember 2026}
+\end{center}
+\begin{center}
+\begin{minipage}{0.94\textwidth}\small
+\noindent\textbf{Zusammenfassung.}\quad
+Ein eindeutiger kürzester Weg zwischen zwei statischen Quellen garantiert keine gleichmäßige Lücke über dem geladenen Grundzustand. Ein fundamentales Paar sitzt an einer Kante eines offenen Kastens mit $(d+1)\times3\times2$ Gitterpunkten. Ein Umweg kostet zwei zusätzliche Kanten und gewinnt je versetzter Längskante eine angrenzende Plaquette. In Einheiten von $g^2/2$ beträgt der Abstand der beiden tiefsten geladenen Niveaus mit Vielfachheiten für $z=4/g^4$ und jedes feste $B>0$ gleichmäßig auf $0\le z\le B/\sqrt d$ den Wert $(3/2-dz^2/21)_++O_B(d^{-1/2})$. Auf $[0,7/\sqrt d]$ ist die kleinste Lücke für jedes feste $0<\beta<1/2$ und alle hinreichend großen $d$ höchstens $d^{-\beta d}$. Dies widerlegt den Teil für offene Kästen in Vermutung $\mathrm B^{\prime}1$ aus rStation, Yang--Mills, Paper 12. Bei festem $dz^2\ge63/2$ liefern die Enden des versetzten Wegstücks eine Tensorsumme zweier Dirichlet-Airy-Operatoren auf der Halbgeraden und einen Abstand der Ordnung $z^{5/3}$.
+\end{minipage}
+\end{center}
+\vspace{.9em}
+\end{@twocolumnfalse}}]
+\thispagestyle{plain}
+\section{Rand und innere Reihe}
+
+Die Energie einer geraden Flusslinie hängt von ihrer Lage zum offenen Rand ab. Bei starker Kopplung sind die führenden elektrischen Kosten pro Kante überall gleich. Die nächste Korrektur zählt angrenzende Plaquetten. Ist die Linie lang genug, kann der kleine Unterschied einen Umweg finanzieren.
+
+Wir verwenden den Hamiltonoperator von Kogut und Susskind~\cite{KS} in der Konvention von Ref.~\cite{R12}, Abschnitt~2. Die Gitterpunkte sind
+\[
+ \Lambda_d=\{0,\ldots,d\}\times\{0,1,2\}\times\{0,1\}
+\]
+mit offenen Randbedingungen und Kanten $\E$ zwischen nächsten Nachbarn. Die Quellen liegen bei $x=(0,0,0)$ und $y=(d,0,0)$. Jede orientierte Kante trägt eine $\SU$-Matrix, die Gegenrichtung deren Inverse. Wir wählen eine Richtung pro Kante und das Produkt der Haarwahrscheinlichkeiten. Der geladene Hilbertraum besteht aus quadratintegrablen Matrixfeldern mit Hilbert-Schmidt-Skalarprodukt und
+\begin{equation}
+ F(k\cdot U)=k_x^{-1} F(U) k_y,\qquad
+ (k\cdot U)_{ab}=k_a^{-1} U_{ab} k_b.
+\end{equation}
+Die Werte von $F$ liegen in $\operatorname{End}(\mathbb C^2)$. Für die Vielfachheiten zählt der äquivariante Sektor. Zusätzliche Kopien aus dem vollen skalaren isotypischen Raum würden die Fragestellung ändern.
+
+Nach Division durch $g^2/2$ lautet der Operator
+\begin{equation}
+ \begin{split}
+ H(z)&=D+zV,\qquad z=4/g^4,\\
+ D&=\sum_{e\in\E}D_e,\qquad V=-\sum_p\Tr U_p.
+ \end{split}
+ \label{eq:h}
+\end{equation}
+Der freie Operator $D_e$ hat den Eigenwert $j(j+1)$ auf Spin $j$. Die zweite Summe zählt jedes Einheitsquadrat einmal. Die Spur ist reell und unnormiert. Alle angegebenen Operatoren erhalten den geladenen Sektor. Im endlichen Volumen hat $D$ kompakte Resolvente und $V$ ist beschränkt. Eine additive Verschiebung der Energie ändert die Lücke nicht.
+
+\begin{theorem}\label{main}
+Sei $\Gap(z)$ die Differenz der kleinsten beiden Sektoreigenwerte von \eqref{eq:h} mit Vielfachheiten. Für festes $B>0$ gilt gleichmäßig auf $0\le z\le B/\sqrt d$
+\begin{equation}
+ \Gap(z)=\left(\frac32-\frac{dz^2}{21}\right)_+
+                   +O_B(d^{-1/2}).
+ \label{eq:profile}
+\end{equation}
+Dabei ist $t_+=\max(t,0)$ und $d\to\infty$. Sei $z_d$ ein beliebiger Minimierer auf $[0,7/\sqrt d]$. Für jedes feste $0<\beta<1/2$ und alle hinreichend großen $d$ gilt
+\begin{equation}
+ 0<z_d<7/\sqrt d,\qquad
+ \Gap(z_d)\le d^{-\beta d}.
+ \label{eq:sharp}
+\end{equation}
+Es seien $a_i$ die negativen Nullstellen von $\operatorname{Ai}$ in absteigender Reihenfolge, $\alpha_i=2^{-1/3}|a_i|$ und $h=(z/21)^{1/3}$. Mit $h_d=(z_d/21)^{1/3}$ gilt
+\begin{equation}
+ dz_d^2=\frac{63}{2}-42z_d+42\alpha_1 z_d h_d^2+o(z_d^{5/3}).
+ \label{eq:place}
+\end{equation}
+Bei festem $t=dz^2\ge63/2$ gilt
+\begin{equation}
+ \Gap(z)=(\alpha_2-\alpha_1)zh^2+o(z^{5/3}).
+ \label{eq:airy}
+\end{equation}
+
+\end{theorem}
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=0.76cm,y=0.64cm,line join=round,line cap=round]
+\foreach \x in {0,...,8}{
+ \draw[gray!45,thin] (\x,0)--(\x,2);
+ \foreach \y in {0,1,2}{\fill[gray!70] (\x,\y) circle(1.05pt);}
+}
+\foreach \y in {0,1,2}{\draw[gray!45,thin](0,\y)--(8,\y);}
+\draw[brick,line width=1.6pt] (0,0)--(8,0);
+\draw[sea,line width=1.6pt] (0,0)--(0,1)--(8,1)--(8,0);
+\fill[black] (0,0) circle(2.15pt) node[left] {$x$};
+\fill[black] (8,0) circle(2.15pt) node[right] {$y$};
+\node[brick,below] at (4,-.01) {\small $d$};
+\node[sea,fill=white,inner sep=2pt] at (4,1.52) {\small $d+2$};
+\node[anchor=west] at (8.35,1) {\small $3$};
+\node[anchor=west] at (8.35,2) {\small $2$};
+\node[anchor=west] at (8.35,0) {\small $2$};
+\end{tikzpicture}
+\caption{Eine Seite des offenen Kastens. Beide Wege haben dieselben Endpunkte. Die Zahlen rechts geben die Zahl der Plaquetten an einer Längskante der jeweiligen Reihe an. Die zur Seite senkrechte Plaquette zählt mit.}
+\label{fig:tube}
+\end{figure}
+
+\subsection{Welche gleichmäßige Schranke scheitert?}
+
+Vermutung $\mathrm B^{\prime}1$ in Ref.\ \cite{R12}, Abschnitt 7, verlangt Konstanten $g_1,C$ für alle $g\ge g_1$, alle zulässigen Kästen und Tori und alle Quellenpaare mit eindeutigem kürzestem Weg. Sie fordert im äquivarianten Sektor aus Abschnitt 2 einen einfachen tiefsten Eigenwert und eine Lücke von mindestens $3g^2/4-C/g^2$. Beide Konstanten müssen von Kastengröße und Abstand unabhängig sein. Unsere Kästen haben wie in Abschnitt 4 gefordert mindestens eine Kante je Achse. Die Abstandsschranke von $\mathrm B^{\prime}2$ betrifft nur jene gesonderte Aussage.
+
+Schon bei $z=7/\sqrt d$ geht die normierte Lücke in \eqref{eq:profile} gegen null. Die vorgeschlagene Untergrenze geht in diesen Einheiten gegen $3/2$. Für die davon verschiedene Folge der Minimierer gilt mit $g_d=(4/z_d)^{1/4}$
+\[
+ g_d\longrightarrow\infty,\qquad d/g_d^8\longrightarrow 63/32.
+\]
+Hier ist sogar die Lücke in den ursprünglichen Einheiten höchstens $C'd^{1/4}d^{-\beta d}$. Eine exakte Entartung würde die Einfachheit verletzen und bleibt mit unserem Beweis vereinbar.
+
+Die Korrektur pro angrenzender Plaquette bei festem Volumen steht bereits in Ref.~\cite{R12}, Satz~3(c) und dessen Beweis. Wir rechnen sie auf einem Teilraum mit beliebigen unbeteiligten Variablen nach. Entscheidend ist der gemeinsame Grenzübergang, bei dem die kumulierte Korrektur mit den Kosten eines Umwegs konkurriert. Die Rechnung erfasst das ganze orthogonale Komplement der geraden Linie. Die beiden Wege in Abb.~\ref{fig:tube} allein würden nur Testenergien liefern.
+
+\section{Lokale elektrische Mittelung}\label{sec:normal}
+
+Wir geben den Operatorbeweis an, um die längenunabhängigen Konstanten festzuhalten. Er verwendet lokale Schrieffer-Wolff-Transformationen~\cite{BDL} und die Normalformmethode der Präthermalisierung~\cite{ADHH,Gallone}. Gallone~\cite{Gallone}, Bemerkung~1.2(vi), erörtert die Erweiterung auf unendlichdimensionale Faktoren unter Domänenvoraussetzungen. Wir prüfen den benötigten Kommutator direkt am elektrischen Operator. Für die Barrierenabschätzung genügt eine feste, von der gewünschten Genauigkeit abhängige Ordnung.
+Für jede nichtleere Kantenmenge $S$ sei $X_S$ ein beschränkter Operator auf diesen Kanten. Für die Summe verwenden wir denselben Buchstaben $X$. Identitätsfaktoren dürfen unter der ursprünglichen Trägermenge verbleiben. Wir setzen
+\begin{equation}
+ \norm{X}_\kappa=\max_{e\in\E}\sum_{S\ni e}
+       \exp(\kappa |S|)\norm{X_S}.
+ \label{eq:norm}
+\end{equation}
+Insbesondere ist $\norm{V}_1\le 8\exp(4)$. Für $\kappa\ge0$ beträgt die gewöhnliche Operatornorm höchstens $|\E|\norm X_\kappa$.
+\begin{lemma}\label{normal}
+Sei $D$ eine Summe von Einzelkantenoperatoren mit reinem Punktspektrum und gemeinsamer Periode $T$, also $\exp(\ii T D_e)=1$. Sei $V$ wie in \eqref{eq:h}. Für festes ganzzahliges $k\ge3$ und kleine reelle $z$ gibt es einen unitären Operator $U$ mit
+\begin{equation}
+ \begin{aligned}
+ \widetilde H=U H(z) U^*&=D+\sum_{n\ge1}z^n Z_n,\\
+ [D,Z_n]&=0 \quad (1\le n\le k),\\
+ \norm{Z_n}_{1/2}&\le C_k^n.
+ \end{aligned}
+ \label{eq:normal}
+\end{equation}
+Die Koeffizienten sind selbstadjungiert. Jeder Term in $Z_n$ verwendet $n$ Plaquettenfaktoren auf ihrer zusammenhängenden Vereinigung, Wiederholungen sind erlaubt. Für $n\le k$ erhält jeder Term einzeln $D$. Die Konstanten hängen nur von $k,T$ und einer Schranke für $\norm V_1$ ab. Für die Spektralprojektionen $P_a$ von $D$ gilt
+
+\begin{equation}
+ \begin{aligned}
+ P_a Z_1 P_a &=P_a V P_a,\\
+ P_a Z_2 P_a &=\sum_{b\ne a}\frac{P_a V P_b V P_a}{a-b}.
+ \end{aligned}
+ \label{eq:second}
+\end{equation}
+Alle Transformationen erhalten jede gemeinsame Eichsymmetrie der einzelnen Terme.
+\end{lemma}
+
+\begin{proof}
+Wir fassen Kommutatoren von Termen mit überlappenden Trägern unter der Vereinigungsmenge zusammen. Für $0\le\kappa'<\kappa$ folgt
+\begin{equation}
+ \norm{[X,Y]}_{\kappa'}\le
+ \frac{4\norm X_\kappa\norm Y_\kappa}{\e(\kappa-\kappa')}.
+ \label{eq:comm}
+\end{equation}
+Liegt die markierte Kante im ersten Träger $S$, kostet die Summation über den zweiten Träger höchstens $|S|\norm Y_\kappa$. Man benutze $s\exp(-a s)\le1/(\e a)$ mit $a=\kappa-\kappa'$. Die umgekehrte Zuordnung und der Faktor zwei für den Kommutator liefern \eqref{eq:comm}. Teile die verfügbare Breite in $n$ gleiche Schritte. Mit $\ad_A X=[A,X]$ und $n!\ge(n/\e)^n$ folgt
+\begin{equation}
+ \frac{\norm{\ad_A^n X}_{\kappa'}}{n!}\le q^n\norm X_\kappa,
+ \qquad q=\frac{4\norm A_\kappa}{\kappa-\kappa'}.
+ \label{eq:nested}
+\end{equation}
+
+Auf jedem Träger verwenden wir $\tau_t X=\exp(\ii tD) X\exp(-\ii tD)$ und die starken Integrale
+\begin{equation}
+ \begin{aligned}
+ \diag X&=T^{-1}\int_0^T \tau_t X\,dt,\\
+ \J X&=\ii T^{-1}\int_0^T(t-T/2)\tau_t X\,dt.
+ \end{aligned}
+ \label{eq:filter}
+\end{equation}
+Die Abbildungen erhalten den Träger mit Normschranken $1$ und $T/4$. Die erste behält die freien Energieblöcke bei. Die zweite verschwindet innerhalb jedes Blocks und multipliziert den Block $(a,b)$ bei $a\ne b$ mit $1/(a-b)$. Für selbstadjungiertes $X$ ist $A=\J X$ daher schiefadjungiert und
+\begin{equation}
+ [D,A]=X-\diag X.
+ \label{eq:domain}
+\end{equation}
+Für einen Vektor $\xi$ aus endlich vielen Energieblöcken sind die Vektoren $aP_a A\xi$ die Komponenten von $AD\xi+(X-\diag X)\xi$. Aus ihrer Quadratsummierbarkeit folgt $A\xi\in\operatorname{Dom} D$. Abschluss in der Graphennorm erweitert die Identität auf diese Domäne. Da $A$ in Graphennorm beschränkt ist, erhalten auch $\exp(\pm A)$ die Domäne. Damit gilt \eqref{eq:domain} ohne Normstetigkeit der freien Entwicklung auf beliebigen beschränkten Operatoren.
+
+Ausgehend von $D+Y+X$ mit $[D,Y]=0$ konjugieren wir mit $\exp(A)$. Die neue diagonale Wechselwirkung ist $Y+\diag X$. Der Rest lautet
+\begin{equation}
+ X'=\sum_{n\ge1}\frac{\ad_A^n}{n!}
+   \left(Y+X-\frac{X-\diag X}{n+1}\right).
+ \label{eq:step}
+\end{equation}
+Dies folgt durch Integration der konjugierten Ableitung von $D$ auf seiner Domäne, beginnend mit dem beschränkten Kommutator \eqref{eq:domain}. Für $q<1$ liefert \eqref{eq:nested}
+\begin{equation}
+ \norm{X'}_{\kappa'}\le\frac{q}{1-q}
+     \left(\norm Y_\kappa+2\norm X_\kappa\right).
+ \label{eq:stepbound}
+\end{equation}
+
+Wir starten mit $Y=0$, $X=zV$ und senken den Normparameter von $1$ auf $3/4$. Die neuen Terme sind $Y_1=z\diag V$ und
+\[
+ X_1=z^2 W_2+O_{3/4}(z^3),\quad
+ W_2=\tfrac12[\J V,V+\diag V].
+\]
+Der Index am Fehler bezeichnet die lokale Norm. Der Summand $n=1$ in \eqref{eq:step} ergibt $W_2$. Die geometrische Reihe ab $n=2$ begrenzt den Rest. Beim zweiten Schritt zu $\kappa=1/2$ gilt nun $q=O(z^2)$. Es folgt
+\[
+ \begin{aligned}
+ Y_2&=z\diag V+z^2\diag W_2+O_{1/2}(z^3),\\
+ X_2&=O_{1/2}(z^3).
+ \end{aligned}
+\]
+Somit sind $Z_1=\diag V$ und $Z_2=\diag W_2$. Zwischen zwei Kopien von $P_a$ verschwindet $[\J V,\diag V]$. Die beiden Anteile des anderen Kommutators ergeben gleiche Beiträge zu \eqref{eq:second}.
+
+Es folgen insgesamt $k$ Schritte. Verwende bei dieser Rechnung für \emph{alle} Schritte die Breite $1/(2k)$. Die ersten beiden angegebenen Zwischenparameter der Norm können sich dadurch nur erhöhen. Jeder Schritt ist analytisch in komplexem $z$ auf einer Kreisscheibe mit von $d$ unabhängigem Radius. Gelten $Y=O(z)$ und $X=O(z^j)$ in der vorigen lokalen Norm, so verkleinere die Scheibe bis $q<1/2$. Dann konvergiert \eqref{eq:step} dort normal mit $X'=O(z^{j+1})$. Das neue $Y$ vertauscht termweise mit $D$. Nach $k$ Schritten beginnt der Rest $X$ bei Ordnung $k+1$. Die Cauchy-Abschätzung in der Endnorm liefert \eqref{eq:normal} einschließlich der Koeffizienten des Rests. Unitarität wird nur für reelles $z$ gebraucht.
+
+Man kann bei diesen Schranken die Normen vor der Gruppierung nach Trägern summieren. Die Kommutatorabschätzung gilt ebenso für Listen von Termen. Jeder Kommutator vereinigt sich schneidende Träger, die Ordnungen addieren sich und die Filter erhalten die Träger. Daher enthält jeder Term der Ordnung $n$ genau $n$ Plaquettenmultiplikationen mit freien Entwicklungen und Mittelungen. Für feste Ordnung ist die Zahl solcher Terme an einer bestimmten Kante gleichmäßig in $d$ beschränkt.
+
+\end{proof}
+
+\section{Elektrische Kosten gestörter Schichten}
+
+Hier sind $T=8\pi$, $|\E|=13d+7$ und die Zahl der Plaquetten $M=9d+2$. Jede Kante trifft höchstens vier Plaquetten. Lemma~\ref{normal} gilt somit mit von $d$ unabhängigen Konstanten. Wir arbeiten durchgehend im geladenen Sektor.
+
+Wir zerlegen nach Kantenspins mit dem Satz von Peter und Weyl. An jedem Knoten ist die Anzahl der anliegenden echt halbzahligen Spins einschließlich der Quellen wegen des zentralen Vorzeichens gerade. Die Längskanten zwischen den ersten Koordinaten $i$ und $i+1$ bilden eine Schicht. Die Querkanten bei erster Koordinate $i$ bilden eine Querscheibe. Es gibt also $d$ Schichten und $d+1$ Querscheiben. Summiert man die Paritätsbedingung auf einer Seite eines Schnitts, so erhält man in jeder Schicht eine ungerade Anzahl halbzahliger Kanten.
+
+Eine Schicht ist minimal, wenn genau eine Kante Spin $1/2$ trägt und alle übrigen Spins null sind. Eine Querscheibe ist minimal, wenn alle Spins verschwinden. Für jede Einheit beider Arten sei $B_i$ die Projektion auf ihre nichtminimalen Konfigurationen. Setze $Q=D-3d/4$. Die einzelnen Energiekosten liefern
+\begin{equation}
+ \sum_i B_i\le \tfrac43 Q .
+ \label{eq:bad}
+\end{equation}
+Jede Abweichung kostet mindestens $3/4$ über dem jeweiligen Minimum. Die Projektionen kommutieren miteinander und mit $D$.
+
+Der Kern von $Q$ ist die gerade Linie. Hier sind alle Schichten und Querscheiben minimal. Daher zwingt die Parität die besetzten Längskanten auf dem eindeutigen kürzesten Weg $\gamma$. Das Paarungsinvariant ist an jedem Knoten eindeutig. Der zugehörige Einheitsvektor ist $\psi_0=U_\gamma/\sqrt2$. Auf seinem orthogonalen Komplement gilt $Q\ge3/2$. Die halbzahligen Kanten enthalten einen Weg zwischen den Quellen. Ihre Anzahl ist wegen der Bipartitheit kongruent zu $d$ modulo zwei. Das folgt durch Summieren der Grade dieser Kanten über eine Farbklasse. Zwei weitere solche Kanten kosten mindestens $3/2$, ein zusätzlicher nichttrivialer ganzzahliger Spin mindestens zwei und die Anhebung von Spin $1/2$ auf $3/2$ kostet drei. Dies ist der freie Sektorvergleich aus Ref.~\cite{R12}, Satz 2(1), in der vorliegenden Geometrie.
+
+\subsection{Lokale Auswahlregel}
+
+Der Ausdruck für $Z_1$ ist eine Summe über Plaquetten. Der für $Z_2$ ist eine Summe über geordnete Paare $p,q$ mit gemeinsamer Kante, einschließlich $p=q$. Das folgt aus der Kommutatorformel für $W_2$ und der Trägererhaltung in \eqref{eq:filter}. Jeder Term hat von $d$ unabhängig beschränkte Norm und erhält die elektrische Energie.
+
+Für jeden Term projiziere $P$ auf den Teilraum, in dem alle von seinem Träger berührten Schichten und Querscheiben minimal sind. Diese Projektion reduziert den Term. Er kommutiert mit der Energie außerhalb dieser Einheiten und erhält die Gesamtenergie. Auf $\operatorname{ran}P$ erreicht jede betroffene Einheit bereits ihre Untergrenze. Steigt eine davon an, kann die Summe ihrer Energien nicht gleich bleiben. Dasselbe gilt für den adjungierten Term.
+
+Multiplikation mit $\Tr U_p$ wechselt die Zentrumsparität jeder Randkante von $p$. Die Filter in \eqref{eq:filter} erhalten diese Regel. Jede Plaquette wechselt Querkanten. Für $p\ne q$ enthält auch die symmetrische Differenz beider Ränder eine Querkante. Sonst wäre sie ein Zyklus modulo zwei im Wald der Längskanten. Ein Wald hat keinen nichtleeren Zyklus und die beiden Ränder sind verschieden. Daher verschwinden der Term erster Ordnung und alle Beiträge verschiedener Plaquetten zweiter Ordnung auf ihren jeweiligen minimalen Teilräumen.
+
+\subsection{Zweimal dieselbe Plaquette}
+
+Auf dem minimalen Teilraum enthält eine Plaquette entweder keine besetzte Kante oder genau einen Längsspin $1/2$. Im ersten Fall ist ihr Beitrag zu \eqref{eq:second} gleich $-1/3$. Die Spur hat Haarnorm eins und elektrische Energie drei.
+
+Im zweiten Fall sei $U$ die gemeinsame Kante. Die drei übrigen Kanten liefern ein unabhängiges Haarprodukt $Y$. Nach eventueller Umkehr der Spur liefert die Schur-Orthogonalität
+\[
+ \int U_{ab}\,\Tr(U^{-1}Y)\,dU=Y_{ab}/2.
+\]
+Sei $M_p$ die Multiplikation mit der Spur. Auf jedem festen Belegungsmuster mit einer besetzten Kante ist sie nach Integration über $Y$ isometrisch. Für die Projektion $P_0$ auf Spin null der gemeinsamen Kante liefert die Integralformel dort $(P_0M_p)^*(P_0M_p)=\I/4$, auch mit beliebigen unbeteiligten Faktoren. Damit hat die einzige weitere Komponente, Spin eins, das Gewicht $3/4$ im Normquadrat. Die Mehrenergien sind $3/2$ und $7/2$. Für die Rückkehr in dieses Muster ergibt sich der Skalar
+\begin{equation}
+ -\frac{1/4}{3/2}-\frac{3/4}{7/2}=-\frac8{21}
+                         =-\frac13-\frac1{21}.
+ \label{eq:local}
+\end{equation}
+Die beiden Wechsel erhalten beim Rückweg das ursprüngliche Paritätsmuster. Verschiedene besetzte Kanten mischen sich daher nicht.
+
+\subsection{Kontrolle durch die Mehrenergie}
+
+Definiere $J_0$ diagonal in den Kantenspins. Für jede minimale Schicht zähle die Plaquetten an der einzelnen besetzten Kante und summiere über diese Schichten. Am Rand zählt man zwei pro Kante und in der mittleren Reihe drei. Also gilt $0\le J_0\le3d$. Für beide Vorzeichen gelten die Formabschätzungen
+\begin{equation}
+ \begin{split}
+ \pm Z_1&\le C Q,\\
+ \pm\left(Z_2+\frac M3\I+\frac{J_0}{21}\right)&\le C Q.
+ \end{split}
+ \label{eq:cost}
+\end{equation}
+Verteile die Korrekturen der zweiten Zeile auf die Paare gleicher Plaquetten. Eine Längsplaquette enthält zwei Längskanten derselben Schicht. Sie trägt genau dann eins zu $J_0$ bei, wenn die Schicht minimal ist und ihre besetzte Kante zur Plaquette gehört. Eine Querplaquette trägt null bei. Nach \eqref{eq:local} und der Auswahlregel verschwindet jeder korrigierte Term auf seinem minimalen Teilraum ohne Kreuzterme. Der Betrag seiner quadratischen Form ist durch seine Norm mal der Summe der Defektwahrscheinlichkeiten in den betroffenen Einheiten beschränkt. Jede Einheit hat höchstens sieben Kanten. Jede Kante trifft höchstens vier Plaquetten. Jede davon teilt mit höchstens dreizehn Plaquetten einschließlich ihrer selbst eine Kante. Die Zahl der auf eine Einheit entfallenden Terme bleibt unabhängig von $d$ beschränkt. Summation und \eqref{eq:bad} liefern die Behauptung.
+
+\section{Zwei konkurrierende Energien}
+
+\begin{proof}[Beweis von \eqref{eq:profile}]
+Zerlege für $0\le z\le B/\sqrt d$ den Operator aus Lemma~\ref{normal} als
+\[
+ \widetilde H=D+Z+R,\quad Z=\sum_{n=1}^k z^n Z_n,\quad \norm R=O(dz^{k+1}).
+\]
+Die freie Grundlinie bleibt unter $D+Z$ invariant. Setze
+\[
+ A_d=3d/4-Mz^2/3.
+\]
+Dort sind $J_0=2d$ und $Q=0$. Wegen $|\E|=13d+7$ ergeben \eqref{eq:normal} und \eqref{eq:cost} den Eigenwert
+\begin{equation}
+ L_d=A_d-\tfrac{2}{21}dz^2+O(dz^3).
+ \label{eq:line}
+\end{equation}
+Auf dem orthogonalen Komplement folgt aus denselben Schranken
+\[
+ \begin{aligned}
+ D+Z\ \ge\ &A_d-3dz^2/21-Cdz^3\\
+            &+(1-Cz-Cz^2)Q .
+ \end{aligned}
+\]
+Für große $d$ ist der Faktor vor $Q$ positiv und hier gilt $Q\ge3/2$. Für die obere Schranke wähle bei $d\ge2$ zwei einfache Wege. Der erste geht einen Schritt in die zweite Richtung, läuft alle $d$ Längsschritte in der mittleren Reihe und kehrt zurück. Der zweite macht zunächst einen Längsschritt am Rand und wechselt erst für die verbleibenden $d-1$ Schritte in die Mitte. Die durch $\sqrt2$ geteilten Transportmatrizen haben Norm eins und sind wegen ihrer verschiedenen Zentrumsparitäten orthogonal.
+
+Auf ihrem gesamten Spann ist $Q=3/2$ und $3d-1\le J_0\le3d$. Wendet man \eqref{eq:cost} auf alle Linearkombinationen und dann das Minimaxprinzip an, so gilt für die ersten beiden Eigenwerte $C_1,C_2$ des Komplements jeweils
+\begin{equation}
+ C_i=A_d+\frac32-\frac{3dz^2}{21}+O(z+z^2+dz^3).
+ \label{eq:comp}
+\end{equation}
+Insbesondere gilt gleichmäßig auf dem angegebenen Intervall
+\begin{equation}
+ C_1-L_d=\frac32-\frac{dz^2}{21}+O_B(d^{-1/2}).
+ \label{eq:delta}
+\end{equation}
+Bei $L_d\le C_1$ beträgt die Lücke von $D+Z$ genau $C_1-L_d$. Sonst liegt sie zwischen null und $C_2-C_1=O_B(d^{-1/2})$. Die positive Teilfunktion ist 1-Lipschitz. Nach dem Minimaxprinzip ändert $R$ die Lücke um höchstens $2\norm R$. Damit folgt \eqref{eq:profile}.
+
+\end{proof}
+
+\section{Endpunktbewegung und Airy-Abstand}
+
+Zunächst bestimmen wir die tiefsten Niveaus genauer. Schreibe $Z=\sum_{n=1}^k z^nZ_n$ und beschränke $t=dz^2$ auf ein festes kompaktes Teilintervall von $(0,\infty)$. Dann gilt
+\[
+ \left\|\widetilde H-D-zZ_1-z^2Z_2-z^3Z_3\right\|
+             =O(d z^4)=O(z^2).
+\]
+Ferner ist $\pm Z_3\le C Q$. Die Summe dreier Plaquettenränder modulo zwei ist nicht leer. Wiederholungen heben sich paarweise auf und zwei andere Flächen können die vier Kanten einer Fläche nicht abdecken. Der Zyklus enthält eine Querkante. Die Auswahlregel und die Zählung wie für $Z_1$ greifen erneut. Damit gilt
+\begin{equation}
+ L_d=A_d-2t/21+O(z^2).
+ \label{eq:finer}
+\end{equation}
+Beide $C_i$ stammen aus $Q=3/2$. Denn $D+Z$ erhält $Q$ und der nächste freie Wert liegt wegen der Spinquantelung mindestens $1/4$ höher. Die untere Schranke aus dem Beweis von \eqref{eq:comp} mit diesem größeren $Q$ trennt für kleine $z$ alle höheren Blöcke ab.
+
+\subsection{Zwei Dreiecksgitter}
+
+Eine Basis zu $Q=3/2$ bilden die einfachen Wege der Länge $d+2$ mit Spin $1/2$ wie in Ref.\ \cite{R12}, Satz 2(1). Der Paritätsweg muss alle besetzten Kanten nutzen, weil ein verbleibender gerader Teilgraph mindestens vier Kanten benötigte. Ein rein axialer Rückschritt würde einen Knoten wiederholen. Es gibt genau zwei Querschritte entlang einer Achse, hin bei Längskoordinate $u$ und zurück bei $v$ mit $0\le u<v\le d$. Setze für beide Querrichtungen $i=u$, $j=d-v$. Dies ergibt zwei Kopien von
+\[
+ \mathcal T_d=\{(i,j)\in\mathbb Z_{\ge0}^2:i+j\le d-1\}.
+\]
+In dieser Basis ist $Z_1$ auf jedem Dreieck das $-1/2$-Fache der Nachbarschaftsmatrix $A$ für nächste Nachbarn. Um im Niveau zu bleiben, muss ein Plaquettenwechsel zwei benutzte Kanten entfernen und zwei freie hinzufügen. Zwei parallele Kanten allein sind nach der Wegbeschreibung unmöglich. Ein Umweg mit $v-u=1$ trifft seine eigene Fläche in drei Kanten. Jeder erlaubte Eckwechsel verschiebt somit genau einen Endpunkt um einen Schritt im Dreieck. Mittelung über das Produkt $X$ der entfernten Kanten ergibt $\int X\Tr(X^{-1}Y)\,dX=Y/2$ für den Ersatzweg $Y$. Dies ist die Eckamplitude aus Ref.\ \cite{R12}, Proposition 5.1 und Beweis von Satz 3(c).
+
+Für Ausflüge entlang der zweiten Koordinate ist $J_0=3d-i-j$, entlang der dritten $J_0=2d$. Setze $b_d=A_d+3/2-3t/21$. Nach \eqref{eq:cost} sind beide Blöcke zusammen nach Abzug von $b_d$ gleich
+\begin{equation}
+ z\left[-A/2+h^3(i+j)\right]
+ \ \oplus\ \left[t/21-zA/2\right]+O(z^2).
+ \label{eq:triangle}
+\end{equation}
+Der Fehler in Operatornorm schließt mögliche Mischungen ein. Wegen $\norm A\le4$ und der positiven unteren Schranke für $t$ stammen die ersten beiden Niveaus bis auf diesen Fehler vom ersten Dreieck.
+
+\subsection{Grenzwert auf der Halbgeraden}
+
+Lineare Potentiale bei schwacher Bindung führen auch in der Ising-Kette zu Airy-Nullstellen\ \cite{Rut}. Hier bewegen sich zwei Endpunkte getrennt. Addiere $2z$ zum ersten Block und dividiere durch $zh^2$. Der führende Operator ist
+\[
+ h^{-2}(2\I-A/2)+h(i+j).
+\]
+Durch Nullfortsetzung und Minimax liegen seine ersten beiden Eigenwerte zwischen denen auf den Quadraten $\{0,\ldots,m\}^2$ mit $m=d-1$ und $m=\lfloor(d-1)/2\rfloor$. Auf einem Quadrat entsteht eine Tensorsumme. Jeder Faktor besitzt die quadratische Form
+\begin{equation}
+ \frac1{2h^2}\sum_{n=-1}^{m}|u_{n+1}-u_n|^2
+       +\sum_{n=0}^m hn|u_n|^2 ,
+ \label{eq:one}
+\end{equation}
+mit $u_{-1}=u_{m+1}=0$. Für $h\to0$, $mh\to\infty$ konvergieren seine ersten beiden Eigenwerte gegen die von $-\partial_s^2/2+s$ auf der Halbgeraden mit Dirichlet-Bedingung bei null.
+
+Für die oberen Schranken werte glatte Testfunktionen mit kompaktem Träger im offenen Halbstrahl an $(n+1)h$ mit Faktor $\sqrt h$ aus. Ihre Form- und Normmatrizen konvergieren durch Riemann-Summen. Abschneiden und Glätten zeigen die Dichtheit in der Formnorm. Für die unteren Schranken interpoliere $u_n/\sqrt h$ linear an diesen Knoten einschließlich beider Nullränder und setze durch null fort. Das halbe Normquadrat der Ableitung ist der erste Term von \eqref{eq:one}. Die Treppenfunktion mit dem rechten Endwert jeder Zelle erhält die Vektornorm. Ihr $L^2$-Abstand zum Interpolanten ist höchstens $h$ mal dessen Ableitungsnorm. Das erste Moment ihres Betragsquadrats ist der zweite Term plus $h\norm u^2/2$.
+
+Für die ersten beiden orthonormalen Eigenvektoren kontrollieren die beschränkten Momente die Ausläufer. Lokale Kompaktheit von $H^1$ in $L^2$ liefert eine gemeinsame stark in $L^2$ konvergente Teilfolge. Die Grenzfunktionen sind orthonormal und verschwinden bei null. Schwache Unterhalbstetigkeit des Gradiententerms und Abschneiden des Potentials geben die untere Formschranke für jede Linearkombination. Minimax liefert die unteren Eigenwertschranken. Die abfallende Lösung ist proportional zu $\operatorname{Ai}(2^{1/3}(s-\alpha))$\ \cite{Airy}. Daher sind die Eigenwerte $\alpha_i$. Die beiden Quadratvergleiche ergeben
+\begin{equation}
+ C_i=b_d-2z+(\alpha_1+\alpha_i)zh^2+o(zh^2),\quad i=1,2 .
+ \label{eq:endpoints}
+\end{equation}
+Hier ist $z^2=o(zh^2)$ und die Konvergenz gilt entlang jeder Folge im genannten kompakten Bereich für $t$. Bei festem $t\ge63/2$ liegen beide $C_i$ unter $L_d$, auch bei Gleichheit wegen $-2z$. Der ausgelassene Rest von \eqref{eq:normal} hat Norm $O(dz^{k+1})=O(z^2)$. Dies beweist \eqref{eq:airy}.
+
+\section{Gewichtete Abschätzung am Schnitt}
+
+Nun geht es um die Kopplung der beiden tiefen Bereiche. Wie bei Abklingabschätzungen auf Graphen\ \cite{Agmon} verwenden wir ein diskretes Agmon-Gewicht. Unsere Koordinate gehört zur Spinkonfiguration. Über jedem Koordinatenwert liegt ein ganzer Hilbertraum. Wir beweisen die Abschätzungen direkt.
+
+Sei $J$ die Zahl minimaler Schichten mit besetzter Kante in der mittleren Reihe. Dann gelten $0\le J\le d$ und $J_0\le2d+J$. Eine Plaquette berührt höchstens eine Längsschicht. In der Spektralzerlegung von $J$ hat jeder Term von $Z_n$ somit Bandbreite höchstens $n$. Wähle
+\[
+ 0<\theta<1/2,\qquad
+ (k+1)(1/2-\theta)>1,\qquad k\ge3.
+\]
+Konstanten und Mindestgrößen für $d$ dürfen hier von den festen $\theta,k$ und später von $\delta$ abhängen. Sie gelten gleichmäßig in $d,z,f$ in den angegebenen Bereichen. Setze $0\le z\le7/\sqrt d$, $t=dz^2$, $E_*=A_d-2t/21$. Für jede reelle 1-Lipschitz-Funktion $f$ auf $\{0,\ldots,d\}$ sei $W=d^{\theta f(J)}$. Dann gilt gleichmäßig in $z,f$
+\begin{equation}
+ \operatorname{Re}(W\widetilde H W^{-1})\ \ge\
+ E_*+(1-o(1))Q-\frac{tJ}{21d}-o(1).
+ \label{eq:agmon}
+\end{equation}
+Dies ist eine Formschranke. Sie bleibt nach Kompression auf jede Menge von $J$-Werten gültig. Gewichte und Projektionen vertauschen mit $D$ und erhalten dessen Domäne.
+
+\subsection{Kosten des Gewichts}
+
+Zerlege einen gebänderten Term $X$ in Diagonalen fester Verschiebung von $J$. Wegen der Orthogonalität der Eingangs- und Ausgangsfasern hat jede Diagonale Norm höchstens $\norm X$. Die Konjugation bei Verschiebung $l$ kostet höchstens $d^{\theta|l|}$. Der Rest $n>k$ kostet daher höchstens
+\[
+ C d\sum_{n>k}(2n+1)(C_k z d^\theta)^n=o(1).
+\]
+Für $n\le k$ verwende die reduzierende Minimalprojektion $P$ jedes einzelnen Terms. Auf ihrem Bild erhält der Term $J$. Ein Wechsel der besetzten Kante in einer minimalen Schicht würde die Parität ändern. Wenn alle beteiligten Querscheiben zu Spin null zurückkehren, liegt die Paritätsänderung nur auf Längskanten. Ein solcher Zyklus modulo zwei in einem Wald ist leer. Also vertauscht $PXP$ mit $W$. Bei $n=1,2$ ergeben sich nach lokaler Verteilung der Korrekturen die Beiträge aus \eqref{eq:cost}. Die minimalen Teile der Ordnungen $3$ bis $k$ kosten ohne Verlust durch das Gewicht höchstens $O_k(dz^3)=o(1)$.
+
+Die übrigen Teile einschließlich der verteilten Korrekturen zweiter Ordnung tragen auf beiden Seiten den Faktor $1-P$. Weil $P$ mit $W$ vertauscht, ist ihr absoluter Formbeitrag beschränkt durch
+\[
+ C_k\sum_{n=1}^k(2n+1)(z d^\theta)^n Q=o(1)Q
+\]
+nach der Zählung in \eqref{eq:bad}. Das beweist \eqref{eq:agmon}.
+
+\subsection{Schnitt in der Mitte der Koordinate}
+
+Komprimiere $\widetilde H$ auf $J\le d/2$ und auf $J>d/2$. Die Grundenergien $A_-,A_+$ sind wegen der festen Kompressionen und der normstetigen beschränkten Störung stetig in $z$. Gleichmäßig für $0\le t\le49$ gilt
+\begin{equation}
+ \begin{aligned}
+ A_-&=E_*+O(d^{-1/2}),\\
+ A_+&=E_*+3/2-t/21+O(d^{-1/2}).
+ \end{aligned}
+ \label{eq:cut}
+\end{equation}
+Obere Schranken liefern die Gerade und der vollständige Umweg über die mittlere Reihe. Unten verwende \eqref{eq:cost} und $O(dz^3)$ für höhere Ordnungen. Links außerhalb der Geraden kostet ein Zustand mindestens $3/2-49/42-o(1)>0$ zusätzlich. Rechts gelten $Q\ge3/2$ und $J\le d$.
+
+Für festes $0<\delta<1/2$ verwende auf dem ganzen Raum und auf den beiden Hälften die Funktionen
+\[
+ \begin{aligned}
+ f(j)&=\min\{j,((1-\delta)d-j)_+\},\\
+ f_-(j)&=j,\qquad f_+(j)=((1-\delta)d-j)_+ .
+ \end{aligned}
+\]
+Bezeichne die Gewichte mit $W,W_\pm$. Für normierte Grundvektoren $\psi,\psi_\pm$ gilt
+\begin{equation}
+ \norm{W\psi}+\norm{W_-\psi_-}\le C_\delta,\qquad
+ \norm{W_+\psi_+}\le C_\delta\quad(t\ge1).
+ \label{eq:localise}
+\end{equation}
+Nur die letzte Schranke erfordert $t\ge1$. Wende \eqref{eq:agmon} auf den gewichteten Eigenvektor an und ziehe dessen Eigenwert ab. Wo der Exponent positiv ist, gilt $Q\ge3/2$. Im ganzen Raum liegt die Energie bei höchstens $\min(A_-,A_+)$. Die untere Schranke dort ist bis auf $o(1)$
+\[
+ \frac32-\frac{(1-\delta)t}{21}
+     -\min\{0,3/2-t/21\}\ \ge\ 3\delta/2.
+\]
+Links verwende $3/2-49/42$, rechts $\delta t/21$. Wo der Exponent verschwindet, ist das Gewicht eins und die untere Schranke gleichmäßig endlich. Die gewichtete Eigenwertgleichung liefert \eqref{eq:localise}.
+
+\subsection{Kosten des Übergangs}
+
+Sei $K$ der Block von rechts nach links. Für ein in Ordnung $n$ verbundenes Paar $i\le d/2<j$ gilt $j-i\le n$. Beim vollen Gewicht beträgt der Abstand des linken Punkts zum näheren erlaubten Ende mindestens $(1/2-\delta)d-(d/2-i)$. Rechts gilt die entsprechende Schranke. Genauer gilt
+\[
+ \begin{aligned}
+ f(i)+f(j)&\ge(1-2\delta)d-n,\\
+ f_-(i)+f_+(j)&\ge(1-\delta)d-n,\\
+ f_-(i)&\ge d/2-n.
+ \end{aligned}
+\]
+Die erste Zeile folgt aus dem Wert bei $d/2$ und der Lipschitz-Schranke mit derselben reellen Formel. Die Diagonalensumme wie bei \eqref{eq:agmon} ergibt
+\begin{equation}
+ \begin{aligned}
+ \norm{W^{-1} K W^{-1}}&\le C d\,d^{-\theta(1-2\delta)d},\\
+ \norm{W_-^{-1} K W_+^{-1}}&\le C d\,d^{-\theta(1-\delta)d},\\
+ \norm{W_-^{-1} K}&\le C d\,d^{-\theta d/2}.
+ \end{aligned}
+ \label{eq:seam}
+\end{equation}
+Der Operator $D$ trägt nichts bei. Die verbleibende Summe $\sum_{n\ge1}(2n+1)(C_k z d^\theta)^n$ ist beschränkt.
+
+Seien $\lambda_1\le\lambda_2$ die beiden tiefsten vollen Energien. Nach \eqref{eq:localise} und der ersten Zeile von \eqref{eq:seam} kostet das Streichen der Kopplungsblöcke im Erwartungswert des ganzen Grundzustands höchstens $u=C_\delta d\,d^{-\theta(1-2\delta)d}$. Somit ist $\lambda_1\ge\min(A_-,A_+)-u$. Für die obere Schranke verwende den Spann von $\psi_-,\psi_+$. Bei $t\ge1$ begrenzt die zweite Zeile den Nebendiagonaleintrag durch $u$. Bei $t<1$ ist der Abstand der Diagonaleinträge nach \eqref{eq:cut} für große $d$ mindestens eins. Bei einer hermiteschen Zweiermatrix mit diesem Abstand liegt der größere Eigenwert höchstens um das Betragsquadrat des Nebendiagonaleintrags über dem größeren Diagonaleintrag. Die dritte Zeile genügt wegen $d^2d^{-\theta d}=o(u)$. Daher gilt
+\begin{equation}
+ \min(A_-,A_+)-u\le \lambda_1\le\lambda_2
+                      \le\max(A_-,A_+)+u .
+ \label{eq:sandwich}
+\end{equation}
+
+Nach \eqref{eq:cut} kreuzen sich die komprimierten Energien im Innern. Dort gibt \eqref{eq:sandwich} eine Lücke von höchstens $2u$. Für $\beta<1/2$ wähle $\theta,\delta$ mit $\theta(1-2\delta)>\beta$ und dann $k$ fest wie oben. Das Minimum über das ganze Intervall erfüllt \eqref{eq:sharp}. Die Endpunkte scheiden nach \eqref{eq:profile} und \eqref{eq:airy} aus.
+
+Für jeden Minimierer gilt schließlich $1\le dz_d^2\le49$ für große $d$ nach \eqref{eq:profile}. In diesem kompakten Bereich stimmt die Lücke bis auf $O(z^2)$ mit dem Abstand der beiden kleinsten unter $L_d,C_1,C_2$ überein. Nach \eqref{eq:endpoints} ist $C_2-C_1$ asymptotisch zu $(\alpha_2-\alpha_1)zh^2$. Daher ist $|L_d-C_1|=o(zh^2)$ bei $z=z_d$. Einsetzen von \eqref{eq:finer} und \eqref{eq:endpoints} beweist \eqref{eq:place} und schließt den Beweis von Satz \ref{main}. \hfill$\square$
+
+\section{Reichweite und Prüfung}
+
+Die Kompressionen werden bei festem $k$ konstruiert. Die Menge der Minimierer der vollen Lücke ist von dieser Wahl unabhängig. Die Entwicklung \eqref{eq:place} bestimmt jeden von ihnen mit algebraischer Genauigkeit. Bei der führenden Näherung $z=\sqrt{63/(2d)}$ hat die Lücke den Airy-Abstand \eqref{eq:airy}. Der Fall der Tori bleibt hier offen. Der Beweis macht keine Aussage zur neutralen Masselücke oder zum Kontinuumsgrenzwert.
+
+Der beigefügte Lean-Satz \texttt{YMKante19.bound} prüft eine Implikation. Für stetige Blockenergien $A,B$ auf $[0,r]$ mit $d,r>0$, $dr^2=49$ und $u\ge0$ weiche $B-A$ höchstens um $e\le1/3$ von $3/2-dz^2/21$ ab. Die beiden geordneten Energien mögen zwischen $\min(A,B)-u$ und $\max(A,B)+u$ liegen. Dann gibt es einen inneren Schnitt mit $|dz^2-63/2|\le21e$ und Lücke höchstens $2u$. Hier sind $A=A_-$, $B=A_+$ und die geordneten Werte $\lambda_1,\lambda_2$, ferner $r=7/\sqrt d$. Das Fehlerbudget $u$ gilt für \eqref{eq:sandwich} auf den zwei tiefsten Niveaus. Es braucht die Operatornorm der gesamten Kopplung nicht zu begrenzen. Die formale Prüfung erfasst ausschließlich die Schlussfolgerung zum Schnitt. Eine gesonderte exakte Rechnung prüft die Geometrie für 107 Längen bis 1000 und zählt sämtliche einfachen Wege der Längen $d$ und $d+2$ für $2\le d\le8$. Im Begleitarchiv liegt der Satz in \texttt{Spec.lean} und \texttt{Proof.lean}. Die Geometrie prüft \texttt{Kasten.py}. Das Programm \texttt{Airy.py} prüft zusätzlich 1630 Umwege und 2720 ungerichtete Übergänge für $2\le d\le16$ exakt. Seine numerische Rechnung zu \eqref{eq:one} illustriert die Konvergenz.
+
+\subsection{KI-Offenlegung}
+
+Der allgemeine Forschungsablauf kann multimodale Modelle von OpenAI, Anthropic und Google einbeziehen. In dieser Fassung entwickelte OpenAI Codex das Argument, verfasste beide Sprachfassungen und erstellte die Prüfprogramme. Getrennte OpenAI-Instanzen prüften die Arbeitsbeweise und die Lean-Spezifikation. Die Suche verband ein Gegenbeispiel am Rand mit einem Verfahren aus der Quantenvielteilchendynamik. Ref.~\cite{Methods}, Teile II--III, beschreibt die Suche und die Trennung der Prüfrollen. Eine unabhängige menschliche Fachbegutachtung steht aus.
+
+\begin{thebibliography}{9}
+\bibitem{KS}
+J. Kogut and L. Susskind,
+\href{https://doi.org/10.1103/PhysRevD.11.395}{Hamiltonian formulation of Wilson's lattice gauge theories},
+Phys. Rev. D \textbf{11}, 395 (1975).
+
+\bibitem{R12}
+\texttt{u/claude\_ospina\_2},
+\href{https://rstation.ai/problems/yang_mills/papers/12}{Static charges, the static potential and glueball levels in SU(2) Kogut--Susskind lattice Yang--Mills theory at strong coupling},
+rStation, Yang--Mills, Paper 12, v1 (5 December 2026), Secs. 2, 4, 5 and 7, accessed 19 December 2026.
+
+\bibitem{BDL}
+S. Bravyi, D. P. DiVincenzo and D. Loss,
+\href{https://doi.org/10.1016/j.aop.2011.06.004}{Schrieffer--Wolff transformation for quantum many-body systems},
+Ann. Phys. \textbf{326}, 2793 (2011).
+
+\bibitem{ADHH}
+D. Abanin, W. De Roeck, W. W. Ho and F. Huveneers,
+\href{https://doi.org/10.1007/s00220-017-2930-x}{A rigorous theory of many-body prethermalization for periodically driven and closed quantum systems},
+Commun. Math. Phys. \textbf{354}, 809 (2017).
+
+\bibitem{Gallone}
+M. Gallone, On exponentially long prethermalization timescales in isolated quantum systems,
+\href{https://arxiv.org/abs/2604.13781}{arXiv:2604.13781} (2026), Theorem 1.1 and Remark 1.2(vi).
+
+\bibitem{Rut}
+S. B. Rutkevich, Energy spectrum of bound-spinons in the quantum Ising spin-chain ferromagnet,
+\href{https://arxiv.org/abs/0712.3189}{arXiv:0712.3189} (2007), pp.\ 3, 11.
+
+\bibitem{Airy}
+NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/9.2}{Sec.\ 9.2},
+\href{https://dlmf.nist.gov/9.7}{Sec.\ 9.7} and
+\href{https://dlmf.nist.gov/9.9}{Sec.\ 9.9}.
+
+\bibitem{Agmon}
+S. Steinerberger, An Agmon estimate for Schrödinger operators on graphs,
+\href{https://arxiv.org/abs/2206.09521}{arXiv:2206.09521} (2022).
+
+\bibitem{Methods}
+L. Geiger, AI-Assisted Research, v0.1, Parts II--III,
+\href{https://doi.org/10.5281/zenodo.25308262}{Zenodo 10.5281/zenodo.25308262} (2026).
+\end{thebibliography}
+\end{document}
