@@ -1,10 +1,8 @@
 #!/bin/bash
 # =============================================================================
 # download_mcmc_results.sh
-# Laedt Hu-Sawicki MCMC-Ergebnisse vom ellmos-services Server herunter.
+# Laedt Hu-Sawicki MCMC-Ergebnisse vom Compute-Server herunter.
 #
-# Server:  root@46.62.243.71 (ellmos-services)
-# SSH-Key: ~/.ssh/id_ed25519_mcmc
 # Quelle:  /opt/fst_calculations/husawicki_mcmc/
 # Ziel:    .RESEARCH/Natur&Technik/3 Folgebeweise/Dark Energy/results/
 #
@@ -13,9 +11,14 @@
 
 set -euo pipefail
 
+if [[ -z "${COMPUTE_SSH_KEY:-}" || -z "${COMPUTE_HOST:-}" || -z "${COMPUTE_USER:-}" ]]; then
+    echo "Usage: set COMPUTE_SSH_KEY, COMPUTE_HOST, and COMPUTE_USER before running this script." >&2
+    exit 1
+fi
+
 # --- Konfiguration ---
-SERVER="root@46.62.243.71"
-SSH_KEY="$HOME/.ssh/id_ed25519_mcmc"
+SERVER="${COMPUTE_USER}@${COMPUTE_HOST}"
+SSH_KEY="$COMPUTE_SSH_KEY"
 REMOTE_DIR="/opt/fst_calculations/husawicki_mcmc"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOCAL_DIR="${FST_MCMC_RESULTS_DIR:-$SCRIPT_DIR/../results/husawicki_mcmc}"
