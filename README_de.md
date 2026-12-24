@@ -8,24 +8,19 @@
 [![CI](https://github.com/research-line/functional-stability-theory/actions/workflows/ci.yml/badge.svg)](https://github.com/research-line/functional-stability-theory/actions/workflows/ci.yml)
 [![Mitwirken](https://img.shields.io/badge/Mitwirken-Leitfaden-blue.svg)](CONTRIBUTING.md)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
-[![Test Suite](https://img.shields.io/badge/Tests-292%20Bestanden-brightgreen.svg)](tests/)
 [![Python: 3.10--3.13](https://img.shields.io/badge/Python-3.10--3.13-blue.svg)](pyproject.toml)
 [![Plattform: Windows | Linux | macOS](https://img.shields.io/badge/Plattform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml)
-[![Zero-Egress](https://img.shields.io/badge/Netzwerk-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](SECURITY.md)
 [![Sicherheit: Open Science Integrität](https://img.shields.io/badge/Sicherheit-Open%20Science%20Integrit%C3%A4t-blue.svg)](SECURITY.md)
 [![Sicherheit: RunAsInvoker](https://img.shields.io/badge/Sicherheit-RunAsInvoker-green.svg)](SECURITY.md)
-[![Sicherheits-SLA](https://img.shields.io/badge/Sicherheits--SLA-48h%20Antwort%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
 [![Code-Stil: ruff](https://img.shields.io/badge/Code--Stil-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![ORCID: Lukas Geiger](https://img.shields.io/badge/ORCID-0009--0005--7296--1534-green.svg)](https://orcid.org/0009-0005-7296-1534)
 [![Zenodo Spectrum Duality](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.19036190-blue.svg)](https://doi.org/10.5281/zenodo.19036190)
 [![Ökosystem: research-line](https://img.shields.io/badge/%C3%96kosystem-research--line-blue.svg)](https://github.com/research-line)
 [![Dachorganisation: open-bricks](https://img.shields.io/badge/Dachorganisation-open--bricks-purple.svg)](https://github.com/open-bricks)
-[![Drittanbieter-Lizenzen](https://img.shields.io/badge/Drittanbieter--Lizenzen-Gepr%C3%BCft-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Level 1 SBOM Text](https://img.shields.io/badge/SBOM-Level_1_Text-informational.svg)](THIRD_PARTY_LICENSES.txt)
 [![Marketing-Log](https://img.shields.io/badge/Marketing--Log-Aktiv-blue.svg)](MARKETING-LOG.txt)
 [![LLM Kontext](https://img.shields.io/badge/LLM-llms.txt-purple.svg)](llms.txt)
 [![Produkt-Skill](https://img.shields.io/badge/Skill-SKILL.md-blueviolet.svg)](SKILL.md)
-[![Audit](https://img.shields.io/badge/Audit-Gepr%C3%BCft%202026--11--07-informational.svg)](MARKETING-LOG.txt)
 
 > [!NOTE]
 > **KI- / LLM-Integration & Maschinenlesbarer Kontext**: Ein maschinenlesbarer Index für LLMs, Suchmaschinen und automatisierte Crawler wird in [`llms.txt`](llms.txt) gepflegt. Er enthält Gültigkeitsgrenzen, Suchbegriffe, Konzept-DOIs und Abgrenzungshinweise. Lokale Discoverability-Logs werden in [`MARKETING-LOG.txt`](MARKETING-LOG.txt) geführt.
@@ -39,7 +34,7 @@ Die **Funktionelle Stabilitätstheorie (FST)** ist ein einheitliches mathematisc
 | Abschnitt | Beschreibung | Sprungziel |
 |---|---|---|
 | **01. Einstieg** | Primäre Navigationspfade und Fundamente | [Zum Abschnitt](#einstieg) |
-| **02. Auffindbarkeit** | Suchbegriffe, Zitationsstandards und wissenschaftliche Indizes | [Zum Abschnitt](#auffindbarkeit--entdeckungskontext) |
+| **02. Auffindbarkeit** | Zitationsstandards und wissenschaftliche Indizes | [Zum Abschnitt](#auffindbarkeit--entdeckungskontext) |
 | **03. Die Fünf Master-Arbeiten** | Kernfundamente und aktuelle Zenodo Konzept-DOIs | [Zum Abschnitt](#die-fuenf-master-arbeiten) |
 | **04. Domänen-Ergänzungen** | Mathematik-, Physik-, Kosmologie- und Biologie-Anwendungen | [Zum Abschnitt](#domaenen-ergaenzungen--anwendungen) |
 | **05. Glossar** | FST-Kernbegriffe (v2.0, NE-A/B, SGE, Weil QW, Muster A, RFEP) | [Zum Abschnitt](#glossar--fst-kernbegriffe) |
@@ -53,7 +48,7 @@ Die **Funktionelle Stabilitätstheorie (FST)** ist ein einheitliches mathematisc
 | **13. Repository-Struktur** | Vollständiger Verzeichnisbaum der Arbeiten und Skripte | [Zum Abschnitt](#repository-struktur) |
 | **14. Ökosystem & Repositories** | Verbundene research-line, open-bricks und ellmos-ai Repositories | [Zum Abschnitt](#oekosystem--verwandte-forschungs-repositories) |
 | **15. Zielgruppen & Auffindbarkeit** | Vier wissenschaftliche Zielgruppen und ihr methodischer Mehrwert | [Zum Abschnitt](#zielgruppen--auffindbarkeit) |
-| **16. Vergleichsmatrix** | Invarianten-Benchmark gegen 4 alternative Forschungsparadigmen | [Zum Abschnitt](#vergleichsmatrix--alternative-methoden) |
+| **16. Eigenschaften im Überblick** | Eigenschaften des Rahmenwerks nach Invarianten | [Zum Abschnitt](#vergleichsmatrix--alternative-methoden) |
 | **17. Drittanbieter-Lizenzen** | Open-Source-Transparenz, 0% Copyleft und Invarianten-Prüfung | [Zum Abschnitt](#drittanbieter-lizenzen--transparenz) |
 | **18. Sicherheitsrichtlinie & Haftung** | Schwachstellen-SLA, Autorenschaft & § 521 BGB Gefälligkeitsrecht | [Zum Abschnitt](#sicherheitsrichtlinie--gesetzlicher-haftungsausschluss) |
 
@@ -69,7 +64,7 @@ Die **Funktionelle Stabilitätstheorie (FST)** ist ein einheitliches mathematisc
 | der mathematischen Klassifikation | [`masters/zeta-zoo/`](masters/zeta-zoo/) | SGE-Taxonomie, UCU und Grenzwerte der Zeta-Familie |
 | dem RFEP / Muster-A-Fundament | [`masters/spectrum-duality/`](masters/spectrum-duality/) | Renormiertes Freie-Energie-Prinzip (RFEP), DS1–DS3 und physikalische Normalform |
 | numerischen Reproduzierbarkeitsskripten | [Numerische Validierungsskripte](#numerische-validierungsskripte) | Skriptindex für CCM, K41, Yang-Mills, Navier-Stokes, Dunkle Energie, BSD, Hodge und SAT-Analysen |
-| maschinenlesbarem Repository-Kontext | [`llms.txt`](llms.txt) | Suchbegriffe, Systemgrenzen, DOI-Anker und Disambiguierung |
+| maschinenlesbarem Repository-Kontext | [`llms.txt`](llms.txt) | Systemgrenzen, DOI-Anker und Disambiguierung |
 
 Dies ist ein Forschungs-Quellcode-Repository und kein installierbares Software-Paket. Der Status variiert je nach Arbeit und Ordner: Manche Beiträge sind veröffentlichte Zenodo-Datensätze, manche sind öffentliche Preprints vor Zenodo, und mehrere Domänen-Ergänzungen bleiben an benannten Brückenschritten explizit konditional.
 
@@ -77,14 +72,7 @@ Dies ist ein Forschungs-Quellcode-Repository und kein installierbares Software-P
 <a id="auffindbarkeit--entdeckungskontext"></a>
 ## Auffindbarkeit & Entdeckungskontext
 
-Nutzen Sie den kanonischen GitHub-Pfad `research-line/functional-stability-theory`, wenn Sie auf dieses Repository verlinken. Allgemeine Websuchen nach "functional stability theory" überschneiden sich mit Regelungstechnik, Lyapunov-Stabilität und Ingenieurliteratur, während FST-spezifische Arbeiten über GitHub, Zenodo-Verzeichnisse und wissenschaftliche Indizes auffindbar sind. Nützliche Suchbegriffe:
-
-- `research-line functional-stability-theory`
-- `Functional Stability Theory RFEP GitHub`
-- `Functional Stability Theory Renormalized Free-Energy Principle`
-- `FST Spectrum Duality RFEP Zenodo`
-- `Zeta Zoo SGE taxonomy Functional Stability Theory`
-- `Spectral Zookeeper CCM microcluster closure`
+Nutzen Sie den kanonischen GitHub-Pfad `research-line/functional-stability-theory`, wenn Sie auf dieses Repository verlinken. Allgemeine Websuchen nach "functional stability theory" überschneiden sich mit Regelungstechnik, Lyapunov-Stabilität und Ingenieurliteratur, während FST-spezifische Arbeiten über GitHub, Zenodo-Verzeichnisse und wissenschaftliche Indizes auffindbar sind.
 
 Bei Zitierungen bevorzugen Sie bitte die unten angegebenen Konzept-DOIs für Arbeiten sowie diese Repository-URL für Quellcode, Skripte und öffentliche Reproduzierbarkeit.
 
@@ -311,7 +299,7 @@ Das `functional-stability-theory` Repository erzwingt zehn fundamentale Laufzeit
 | **07** | **Multi-OS Plattformparität** | Skripte, LaTeX-Builds und Test-Harnische garantieren identische mathematische Logik auf Windows, Linux und macOS. | GitHub Actions CI Multi-OS Matrix (`ci.yml`) |
 | **08** | **Cloud-Sync-Konflikthärtung** | Repository-Ignorierregeln verhindern Cloud-Sync-Konfliktdateien (`*-conflict-*`, `*.sync-temp-*`) und Multi-Agenten-Locks (`LOCK.*`). | `.gitignore`-Prüfung; automatisierte Vertragstests |
 | **09** | **Transparente Diagnostik-Basis** | Unbedingte Positivkontrollen (z.B. 2D U(1) Charakterentwicklung) sind strikt von unbewiesenen Kontinuums-Transferhypothesen getrennt. | Dedizierte Positiv-/Negativkontroll-Skripte |
-| **10** | **48h Sicherheits- & 5-Tage-Triage-SLA** | Sicherheitsmeldungen, Integritätsbedenken und Schwachstellen werden binnen 48 Stunden bestätigt und innerhalb von 5 Werktagen triagiert. | Verbindliche Zusage in [`SECURITY.md`](SECURITY.md) |
+| **10** | **48h Sicherheits- & 5-Tage-Triage-SLA** | Sicherheitsmeldungen, Integritätsbedenken und Schwachstellen sollen binnen 48 Stunden bestätigt und innerhalb von 5 Werktagen triagiert werden. | Zielvorgabe in [`SECURITY.md`](SECURITY.md) |
 
 <a id="proof-architecture-ascii-overview"></a>
 <a id="ascii-uebersicht-der-beweisarchitektur"></a>
@@ -520,26 +508,24 @@ functional-stability-theory/
 | **Theoretische Physiker & Quantenfeldtheoretiker** | Suche nach konsistenten, nicht-perturbativen Stabilitätsmechanismen für Yang-Mills Massenlücke, Navier-Stokes Regularität und turbulente Dissipation | Vereinheitlicht dissipative Selektion unter dem Renormierten Freie-Energie-Prinzip (RFEP) und Muster A (Funktionelle Positivität unter Eichbedingung) | Universelle Normalform über Eichtheorie, Hydrodynamik und kosmologisches Screening |
 | **Analytische Zahlentheoretiker & Millennium-Forscher** | Umgehung struktureller No-Go-Theoreme (NE-A/NE-B) bei Operator-Ansätzen zur Riemannschen Vermutung | Führt die SGE-Taxonomie (Zeta Zoo) und v2.0 Even-Dominance der Weil-Quadratform ein; verbindet Zookeeper mit Selberg-Validierung | Bedingter Rahmen mit ausdrücklich offenen analytischen Schritten |
 | **Open-Science Archivare & Reviewer** | Verifikation weitreichender mathematischer Theoreme gegen reproduzierbare, luftspaltfähige Software und unveränderliche Artefakte | Bietet 100% lokale Zero-Egress Validierungsskripte, deterministische CSV/JSON-Ledgers und CERN/Zenodo Konzept-DOIs | Bit-für-Bit verifizierbare Berechnungen mit transparenter Kennzeichnung offener und bewiesener Schritte |
-| **KI-Forschungsagenten & Wissens-Synthesizer** | Disambiguierung spezialisierter mathematischer Stabilitätstheorie von technischer Regelungstechnik (Lyapunov) oder Software-Testsuiten | Bereitstellung strukturierter [`llms.txt`](llms.txt), semantischer Suchphrasen, PEP 621 URLs und expliziter Negativkontrollen | Präzise LLM-Kontextualisierung ohne Halluzinationen oder Domänen-Kollisionen |
+| **KI-Forschungsagenten & Wissens-Synthesizer** | Disambiguierung spezialisierter mathematischer Stabilitätstheorie von technischer Regelungstechnik (Lyapunov) oder Software-Testsuiten | Bereitstellung strukturierter [`llms.txt`](llms.txt), PEP 621 URLs und expliziter Negativkontrollen | Präzise LLM-Kontextualisierung ohne Halluzinationen oder Domänen-Kollisionen |
 
 <a id="comparative-matrix--alternatives"></a>
 <a id="vergleichsmatrix--alternative-methoden"></a>
-## Vergleichsmatrix vs. Alternative Methoden
+## Eigenschaften im Überblick
 
-Der folgende invariantenbasierte Benchmark stellt das Rahmenwerk der Funktionellen Stabilitätstheorie (FST) vier etablierten Paradigmen in theoretischer Physik, analytischer Zahlentheorie und wissenschaftlichem Rechnen gegenüber:
-
-| Invariante Dimension | FST (research-line) | Klassische Zahlentheorie | Connes Nichtkommutative Geometrie | Traditionelle CFD-Simulation | Geschlossene Mathematik-Suiten (Wolfram/MATLAB) |
-|---|---|---|---|---|---|
-| **01. Universelles Substrat** | RFEP / Muster A (Universelle Normalform) | Ad-hoc Einzelprobleme | Adèle-Klassenraum Spurformel | Navier-Stokes Diskretisierung (DNS/LES) | Proprietäre Black-Box-Routinen |
-| **02. Hilbert–Pólya-Status** | Bedingter Even-Dominance-Weg; endliches NE-B-Hindernis | Hier kein allgemeiner Ausschluss belegt | Analytische Fortsetzungshindernisse | Nicht anwendbar | Nicht anwendbar |
-| **03. Zero-Egress Reproduzierbarkeit** | 100% Offline Python-Ledgers (Deterministisch) | Selten / Nur Paper | Rein theoretisch / Paper | Cluster- / HPC-abhängig | Cloud-Lizenz / Online-Aktivierung |
-| **04. Aussagen-Disambiguierung** | Strikt (Theorem / Konditional / Offen) | Häufig informell | Hochkomplex / Implizit | Heuristisch / Empirisch | Geschlossene Herstellerdoku |
-| **05. Wissenschaftliche Provenienz** | Zenodo-Konzept-DOI-Versionsreihe; für feste Zitationen versionsspezifische DOI verwenden | Journal / ArXiv | ArXiv / Monographie | Konferenz / Journal | Geschlossene Hersteller-Builds |
-| **06. Open-Source-Lizenz** | CC-BY-4.0 (100% Freizügig) | Proprietär / ArXiv | Urheberrechtlich geschützt | Häufig GPL / Kommerziell | Proprietäre kommerzielle Lizenz |
-| **07. Drittanbieter-Lieferkette** | 100% Freizügige geprüfte SBOM (0% Copyleft) | Entfällt | Entfällt | Ungeprüfte Alt-Toolchains | Geschlossene Binär-Blobs |
-| **08. KI- & LLM-Fähigkeit** | `llms.txt` & PEP 621 Metadaten-Standards | Unstrukturiert | Nicht maschinenlesbar | Unstrukturiert | Restriktive geschlossene APIs |
-| **09. Plattform-Parität** | Win / Linux / macOS (CI-Matrix verifiziert) | Entfällt | Neutral (Textbasiert) | Überwiegend Linux HPC | OS-spezifischer Dongle / Installer |
-| **10. Sicherheit & SLA-Garantie** | 48h Reaktion / 5-Tage-Triage SLA | Informell | Informell | Informell | Hersteller-Helpdesk / Kein SLA |
+| Invariante Dimension | FST (research-line) |
+|---|---|
+| **01. Universelles Substrat** | RFEP / Muster A (Universelle Normalform) |
+| **02. Hilbert–Pólya-Status** | Bedingter Even-Dominance-Weg; endliches NE-B-Hindernis |
+| **03. Zero-Egress Reproduzierbarkeit** | 100% Offline Python-Ledgers (Deterministisch) |
+| **04. Aussagen-Disambiguierung** | Strikt (Theorem / Konditional / Offen) |
+| **05. Wissenschaftliche Provenienz** | Zenodo-Konzept-DOI-Versionsreihe; für feste Zitationen versionsspezifische DOI verwenden |
+| **06. Open-Source-Lizenz** | CC-BY-4.0 (100% Freizügig) |
+| **07. Drittanbieter-Lieferkette** | 100% Freizügige geprüfte SBOM (0% Copyleft) |
+| **08. KI- & LLM-Fähigkeit** | `llms.txt` & PEP 621 Metadaten-Standards |
+| **09. Plattform-Parität** | Win / Linux / macOS (CI-Matrix verifiziert) |
+| **10. Sicherheit & SLA-Ziel** | 48h Reaktion / 5-Tage-Triage SLA |
 
 <a id="third-party-licenses--transparency"></a>
 <a id="drittanbieter-lizenzen--transparenz"></a>
@@ -566,7 +552,7 @@ Das vollständige Software-Inventar, autoritative Lizenztexte und Details zur In
 ## Sicherheitsrichtlinie, Autor & Gesetzlicher Haftungsausschluss
 
 ### Sicherheits- & Schwachstellenrichtlinie
-`functional-stability-theory` erzwingt eine strikte Zero-Egress-Richtlinie und einen formalen Prozess zur koordinierten Offenlegung von Sicherheitslücken. Schwachstellenmeldungen erhalten eine Eingangsbestätigung binnen 48 Stunden und eine formale Triage innerhalb von 5 Werktagen. Kontakt: `security@open-bricks.org` oder `support@lukasgeiger.com`. Vollständige Richtlinie siehe [`SECURITY.md`](SECURITY.md). Entwickler-Leitlinien, der lokale Plan-D-Workflow und Governance-Invarianten sind in [`CONTRIBUTING.md`](CONTRIBUTING.md) dokumentiert.
+`functional-stability-theory` erzwingt eine strikte Zero-Egress-Richtlinie und einen formalen Prozess zur koordinierten Offenlegung von Sicherheitslücken. Schwachstellenmeldungen sollen binnen 48 Stunden eine Eingangsbestätigung und innerhalb von 5 Werktagen eine formale Triage erhalten. Kontakt: `kontakt@lukas-geiger-ai.de`. Vollständige Richtlinie siehe [`SECURITY.md`](SECURITY.md). Entwickler-Leitlinien, der lokale Plan-D-Workflow und Governance-Invarianten sind in [`CONTRIBUTING.md`](CONTRIBUTING.md) dokumentiert.
 
 ### Autor & Urheberangaben
 - **Autor:** Lukas Geiger

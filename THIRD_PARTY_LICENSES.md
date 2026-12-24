@@ -75,7 +75,7 @@ The dependency and software architecture directly supports the 10 Governance and
 7. **Multi-OS Platform Parity (INV-PLATFORM-07):** Continuous verification ensures identical results on Windows, Linux, and macOS.
 8. **Multi-Host & Cloud-Sync Hardening (INV-SYNCHARD-08):** Strict `.gitignore` rules prevent repository pollution from cloud-sync conflicts and multi-agent lock contention.
 9. **Transparent Diagnostic Floor (INV-FLOOR-09):** Positive controls remain strictly separated from conditional transfer hypotheses.
-10. **48h Security & 5-Day Triage SLA (INV-SLA-10):** Coordinated security disclosures through defined channels with guaranteed response times.
+10. **48h Security & 5-Day Triage SLA (INV-SLA-10):** Coordinated security disclosures through defined channels with targeted response times.
 
 ---
 

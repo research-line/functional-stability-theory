@@ -91,17 +91,13 @@ def test_readme_and_readme_de_badges():
     assert "Zenodo-10.5281" in readme_en
     assert "Security-Research%20Integrity" in readme_en
     assert "Security-RunAsInvoker" in readme_en
-    assert "Security%20SLA" in readme_en
     assert "Ecosystem-research--line" in readme_en
     assert "Umbrella-open--bricks" in readme_en
     assert "Attribution-NOTICE" in readme_en
-    assert "Third--Party%20Licenses-Audited-brightgreen" in readme_en
     assert "Marketing%20Log-Active-blue" in readme_en
     assert "llms.txt" in readme_en
-    assert ("Tests-292%20Passed" in readme_en or "Tests-271%20Passed" in readme_en or "Tests-146%2B%20Passed" in readme_en)
     assert "Python-3.10--3.13" in readme_en or "Python-3.10" in readme_en
     assert "Platform-Windows" in readme_en
-    assert ("Audit-Last--checked%202026--11--07" in readme_en or "Audit-Last--checked%202026--10--18" in readme_en or "Audit-Last--checked%202026--10--03" in readme_en or "Audit-Last--checked%202026--09--26" in readme_en or "Audit-Last--checked%202026--09--20" in readme_en)
 
     # Required badge signatures in German README
     assert "Lizenz-CC_BY_4.0" in readme_de or "License-CC_BY_4.0" in readme_de
@@ -112,16 +108,12 @@ def test_readme_and_readme_de_badges():
     assert "Zenodo-10.5281" in readme_de
     assert "Sicherheit-Open%20Science%20Integrit%C3%A4t" in readme_de
     assert "Sicherheit-RunAsInvoker" in readme_de
-    assert "Sicherheits--SLA" in readme_de
     assert "research--line" in readme_de
     assert "open--bricks" in readme_de
-    assert "Drittanbieter--Lizenzen-Gepr%C3%BCft-brightgreen" in readme_de
     assert "Marketing--Log-Aktiv-blue" in readme_de
     assert "llms.txt" in readme_de
-    assert ("Tests-292%20Bestanden" in readme_de or "Tests-271%20Bestanden" in readme_de or "Tests-146%2B%20Bestanden" in readme_de)
     assert "Python-3.10--3.13" in readme_de or "Python-3.10" in readme_de
     assert "Plattform-Windows" in readme_de
-    assert ("Audit-Gepr%C3%BCft%202026--11--07" in readme_de or "Audit-Gepr%C3%BCft%202026--10--18" in readme_de or "Audit-Gepr%C3%BCft%202026--10--03" in readme_de or "Audit-Gepr%C3%BCft%202026--09--26" in readme_de or "Audit-Gepr%C3%BCft%202026--09--20" in readme_de)
 
 
 def test_quick_navigation_parity():
@@ -148,7 +140,7 @@ def test_quick_navigation_parity():
         "13. Repository Structure",
         "14. Sibling Ecosystem",
         "15. Target Personas",
-        "16. Comparative Matrix",
+        "16. At a glance",
         "17. Third-Party Licenses",
         "18. Security Policy & Statutory Notice",
     ]
@@ -171,7 +163,7 @@ def test_quick_navigation_parity():
         "13. Repository-Struktur",
         "14. Ökosystem & Repositories",
         "15. Zielgruppen & Auffindbarkeit",
-        "16. Vergleichsmatrix",
+        "16. Eigenschaften im Überblick",
         "17. Drittanbieter-Lizenzen",
         "18. Sicherheitsrichtlinie & Haftung",
     ]
@@ -309,9 +301,7 @@ def test_security_policy_bilingual_parity():
     assert "## English" in content
     assert "## Deutsche Fassung" in content
     assert "Zero-Egress" in content or "0% Netzwerk-Egress" in content
-    assert "security@open-bricks.org" in content
-    assert "security@ellmos.ai" in content
-    assert "support@lukasgeiger.com" in content
+    assert "kontakt@lukas-geiger-ai.de" in content
     assert "48" in content
     assert "5" in content
 
@@ -630,8 +620,8 @@ def test_comparative_matrix_parity():
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
 
-    assert "## Comparative Matrix vs. Alternatives" in readme_en
-    assert "## Vergleichsmatrix vs. Alternative Methoden" in readme_de
+    assert "## At a glance" in readme_en
+    assert "## Eigenschaften im Überblick" in readme_de
 
     # Check for all 10 numbered invariant dimensions
     for i in range(1, 11):
@@ -641,9 +631,9 @@ def test_comparative_matrix_parity():
 
     # Check key columns
     assert "FST (research-line)" in readme_en
-    assert "Connes Noncommutative Geometry" in readme_en
+    assert "Connes Noncommutative Geometry |" not in readme_en
     assert "FST (research-line)" in readme_de
-    assert "Connes Nichtkommutative Geometrie" in readme_de
+    assert "Connes Nichtkommutative Geometrie |" not in readme_de
 
 
 def test_statutory_notice_bgb_521_parity():
@@ -855,11 +845,9 @@ def test_readme_badges_contributing_and_sbom():
 
     assert "Contributing-Guidelines-blue.svg" in readme_en
     assert "SBOM-Level_1_Text-informational.svg" in readme_en
-    assert ("Audit-Last--checked%202026--11--07" in readme_en or "Audit-Last--checked%202026--10--18" in readme_en or "Audit-Last--checked%202026--10--03" in readme_en)
 
     assert "Mitwirken-Leitfaden-blue.svg" in readme_de
     assert "SBOM-Level_1_Text-informational.svg" in readme_de
-    assert ("Audit-Gepr%C3%BCft%202026--11--07" in readme_de or "Audit-Gepr%C3%BCft%202026--10--18" in readme_de or "Audit-Gepr%C3%BCft%202026--10--03" in readme_de)
 
 
 def test_marketing_log_pfad_b_20261003_entry():
@@ -941,7 +929,6 @@ def test_navier_stokes_contract_test_presence():
     assert "test_compute_navier_stokes.py" in changelog
 
 
-
 def test_k41_contract_test_presence():
     """Validate that test_compute_k41.py exists and is documented in CHANGELOG.md."""
     k41_test = REPO_ROOT / "tests" / "test_compute_k41.py"
@@ -966,8 +953,7 @@ def test_code_of_conduct_presence_and_parity():
     assert "## Deutsch" in content
     assert "## English" in content
     assert "Contributor Covenant v2.1" in content
-    assert "conduct@ellmos.ai" in content
-    assert "lukas.geiger@outlook.com" in content or "support@lukasgeiger.com" in content
+    assert "kontakt@lukas-geiger-ai.de" in content
 
 
 def test_skill_and_llm_txt_presence_and_parity():

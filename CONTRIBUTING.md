@@ -22,7 +22,7 @@ All contributions, numerical validation scripts, and theoretical supplements mus
 7. **Multi-OS Platform Parity (`INV-PLATFORM-07`)**: Core scripts and LaTeX document builds deliver identical mathematical logic across Windows, POSIX Linux, and macOS environments.
 8. **Multi-Host & Cloud-Sync Hardening (`INV-SYNCHARD-08`)**: Rigorous `.gitignore` policies safeguard the working tree from cloud synchronization conflicts (`*-conflict-*`) and multi-agent lock contention (`LOCK.*`).
 9. **Transparent Diagnostic Floor (`INV-FLOOR-09`)**: Unconditional positive controls are strictly segregated from conditional transfer hypotheses.
-10. **48h Security Response & 5-Day Triage SLA (`INV-SLA-10`)**: Binding commitment to acknowledge security and integrity notifications within 48 hours and provide detailed triage within 5 business days via `security@open-bricks.org`, `security@ellmos.ai`, and `support@lukasgeiger.com`.
+10. **48h Security Response & 5-Day Triage SLA (`INV-SLA-10`)**: Goal to acknowledge security and integrity notifications within 48 hours and provide detailed triage within 5 business days via `kontakt@lukas-geiger-ai.de`.
 
 ### 2. Plan D Local Development Workflow
 
@@ -84,7 +84,7 @@ Alle Beiträge, numerischen Validierungsskripte und theoretischen Ergänzungen m
 7. **Plattform-Parität (`INV-PLATFORM-07`)**: Kernskripte und LaTeX-Kompilate liefern identische mathematische Logik unter Windows, POSIX Linux und macOS.
 8. **Multi-Host- & Cloud-Sync-Härtung (`INV-SYNCHARD-08`)**: Eine strenge `.gitignore`-Richtlinie schützt den Arbeitsbaum vor Cloud-Synchronisationskonflikten (`*-conflict-*`) und Multi-Agenten Lock-Kollisionen (`LOCK.*`).
 9. **Transparenter diagnostischer Mindeststandard (`INV-FLOOR-09`)**: Unbedingte Positivkontrollen sind strikt von konditionalen Transfer-Hypothesen isoliert.
-10. **48h Sicherheits-SLA & 5-Tage-Triage (`INV-SLA-10`)**: Verbindliche Zusage zur Bestätigung von Sicherheits- und Integritätsmeldungen innerhalb von 48 Stunden und vollständige Triage innerhalb von 5 Werktagen via `security@open-bricks.org`, `security@ellmos.ai` und `support@lukasgeiger.com`.
+10. **48h Sicherheits-SLA & 5-Tage-Triage (`INV-SLA-10`)**: Zielvorgabe zur Bestätigung von Sicherheits- und Integritätsmeldungen innerhalb von 48 Stunden und vollständige Triage innerhalb von 5 Werktagen via `kontakt@lukas-geiger-ai.de`.
 
 ### 2. Plan D Lokaler Entwicklungs-Workflow
 
