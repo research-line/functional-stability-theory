@@ -74,9 +74,6 @@ This is a research-source repository, not an installable software package. Claim
 
 Use the canonical GitHub path `research-line/functional-stability-theory` when linking this repository. Broad web searches for "functional stability theory" also collide with control-theory, Lyapunov, and engineering literature, while FST-specific records surface through GitHub, Zenodo-linked scholarly indexes, and topic pages.
 
-- `Zeta Zoo SGE taxonomy Functional Stability Theory`
-- `Spectral Zookeeper CCM microcluster closure`
-
 When citing, prefer the Concept-DOIs below for paper branches and this repository URL for source files, scripts, and public reproducibility context.
 
 <a id="the-five-masters"></a>

@@ -97,6 +97,6 @@ Wenn Sie eine Sicherheitslücke, unerwartetes Skriptverhalten oder Integritätsp
 - **E-Mail**: Senden Sie einen Bericht an [`kontakt@lukas-geiger-ai.de`](mailto:kontakt@lukas-geiger-ai.de).
 - **GitHub Security Advisory**: Erstellen Sie einen vertraulichen Hinweis via [GitHub Security Advisories](https://github.com/research-line/functional-stability-theory/security/advisories/new).
 - **Reaktions-SLA**: Wir bestätigen den Eingang und übermitteln eine Ersteinschätzung innerhalb von **48 Stunden**.
-- **Triage-Zielfrist**: Wir streben nach einer vollständigen Prüfung und Maßnahmenfestlegung innerhalb von **5 Werktagen**.
+- **Triage-Zielfrist**: Ziel ist eine vollständige Prüfung und Maßnahmenfestlegung innerhalb von **5 Werktagen**.
 
 Bitte erstellen Sie keine öffentlichen GitHub-Issues für sicherheitsrelevante Schwachstellen vor Abschluss der Prüfung.
