@@ -8,24 +8,19 @@
 [![CI](https://github.com/research-line/functional-stability-theory/actions/workflows/ci.yml/badge.svg)](https://github.com/research-line/functional-stability-theory/actions/workflows/ci.yml)
 [![Contributing](https://img.shields.io/badge/Contributing-Guidelines-blue.svg)](CONTRIBUTING.md)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
-[![Test Suite](https://img.shields.io/badge/Tests-292%20Passed-brightgreen.svg)](tests/)
 [![Python: 3.10--3.13](https://img.shields.io/badge/Python-3.10--3.13-blue.svg)](pyproject.toml)
 [![Platform: Windows | Linux | macOS](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](pyproject.toml)
-[![Zero-Egress](https://img.shields.io/badge/Network-100%25%20Offline%20%2F%20Zero--Egress-success.svg)](SECURITY.md)
 [![Security: Research Integrity](https://img.shields.io/badge/Security-Research%20Integrity-blue.svg)](SECURITY.md)
 [![Security: RunAsInvoker](https://img.shields.io/badge/Security-RunAsInvoker-green.svg)](SECURITY.md)
-[![Security SLA](https://img.shields.io/badge/Security%20SLA-48h%20Response%20%7C%205d%20Triage-blue.svg)](SECURITY.md)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![ORCID: Lukas Geiger](https://img.shields.io/badge/ORCID-0009--0005--7296--1534-green.svg)](https://orcid.org/0009-0005-7296-1534)
 [![Zenodo Spectrum Duality](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.19036190-blue.svg)](https://doi.org/10.5281/zenodo.19036190)
 [![Ecosystem: research-line](https://img.shields.io/badge/Ecosystem-research--line-blue.svg)](https://github.com/research-line)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-purple.svg)](https://github.com/open-bricks)
-[![Third-Party Licenses](https://img.shields.io/badge/Third--Party%20Licenses-Audited-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
 [![Level 1 SBOM Text](https://img.shields.io/badge/SBOM-Level_1_Text-informational.svg)](THIRD_PARTY_LICENSES.txt)
 [![Marketing Log](https://img.shields.io/badge/Marketing%20Log-Active-blue.svg)](MARKETING-LOG.txt)
 [![LLM Context](https://img.shields.io/badge/LLM-llms.txt-purple.svg)](llms.txt)
 [![Product Skill](https://img.shields.io/badge/Skill-SKILL.md-blueviolet.svg)](SKILL.md)
-[![Audit](https://img.shields.io/badge/Audit-Last--checked%202026--11--07-informational.svg)](MARKETING-LOG.txt)
 
 > [!NOTE]
 > **AI / LLM Integration & Machine-Readable Context**: A machine-readable index for LLMs, search engines, and automated crawlers is maintained in [`llms.txt`](llms.txt). It provides scope boundaries, search phrases, Concept-DOIs, and claim-level disambiguation notes. Local discoverability logs are tracked in [`MARKETING-LOG.txt`](MARKETING-LOG.txt).
@@ -39,7 +34,7 @@
 | Section | Description | Target |
 |---|---|---|
 | **01. Start Here** | Overview of primary navigation paths and foundations | [Jump to Section](#start-here) |
-| **02. Discovery Context** | Search phrases, scholarly indexes, and citation guidelines | [Jump to Section](#discovery-context) |
+| **02. Discovery Context** | Scholarly indexes and citation guidelines | [Jump to Section](#discovery-context) |
 | **03. The Five Masters** | Core foundation papers and latest Zenodo Concept-DOIs | [Jump to Section](#the-five-masters) |
 | **04. Domain Supplements** | Math, Physics, Cosmology, Biology, and Chemistry applications | [Jump to Section](#domain-supplements) |
 | **05. Glossary** | Core terminology (v2.0, NE-A/B, SGE, Weil QW, Pattern A, RFEP) | [Jump to Section](#glossary--fst-core-terms) |
@@ -53,7 +48,7 @@
 | **13. Repository Structure** | Complete tree layout of papers, domain folders, and scripts | [Jump to Section](#repository-structure) |
 | **14. Sibling Ecosystem** | Cross-linked research-line, open-bricks, and ellmos-ai packages | [Jump to Section](#ecosystem--sibling-research-repositories) |
 | **15. Target Personas** | Four target scholarly and technical personas and architectural value | [Jump to Section](#target-personas--discoverability) |
-| **16. Comparative Matrix** | Invariant-mapped benchmark against 4 alternative computing paradigms | [Jump to Section](#comparative-matrix--alternatives) |
+| **16. At a glance** | Properties of the framework by invariant | [Jump to Section](#comparative-matrix--alternatives) |
 | **17. Third-Party Licenses** | Supply chain transparency, zero-copyleft audit, and invariant compliance | [Jump to Section](#third-party-licenses--transparency) |
 | **18. Security Policy & Statutory Notice** | Vulnerability disclosure SLA, author attribution & § 521 BGB disclaimer | [Jump to Section](#security-policy--statutory-notice) |
 
@@ -69,7 +64,7 @@
 | the mathematical classification layer | [`masters/zeta-zoo/`](masters/zeta-zoo/) | SGE taxonomy, UCU, and zeta-family status boundaries |
 | the RFEP / Pattern A foundation | [`masters/spectrum-duality/`](masters/spectrum-duality/) | Renormalized Free-Energy Principle, DS1-DS3, and physical normal form |
 | numerical reproducibility assets | [Numerical Validation Scripts](#numerical-validation-scripts) | Script index for CCM, K41, Yang-Mills, Navier-Stokes, dark-energy, BSD, Hodge, and SAT diagnostics |
-| machine-readable repository context | [`llms.txt`](llms.txt) | Search phrases, scope boundaries, DOI anchors, and disambiguation notes |
+| machine-readable repository context | [`llms.txt`](llms.txt) | Scope boundaries, DOI anchors, and disambiguation notes |
 
 This is a research-source repository, not an installable software package. Claim levels vary by paper and folder: some entries are published Zenodo records, some are public guardrail candidates ahead of Zenodo, and several domain supplements remain explicitly conditional or open at the named bridge step.
 
@@ -77,12 +72,8 @@ This is a research-source repository, not an installable software package. Claim
 <a id="auffindbarkeit--entdeckungskontext"></a>
 ## Discovery Context
 
-Use the canonical GitHub path `research-line/functional-stability-theory` when linking this repository. Broad web searches for "functional stability theory" also collide with control-theory, Lyapunov, and engineering literature, while FST-specific records surface through GitHub, Zenodo-linked scholarly indexes, and topic pages. Useful search phrases:
+Use the canonical GitHub path `research-line/functional-stability-theory` when linking this repository. Broad web searches for "functional stability theory" also collide with control-theory, Lyapunov, and engineering literature, while FST-specific records surface through GitHub, Zenodo-linked scholarly indexes, and topic pages.
 
-- `research-line functional-stability-theory`
-- `Functional Stability Theory RFEP GitHub`
-- `Functional Stability Theory Renormalized Free-Energy Principle`
-- `FST Spectrum Duality RFEP Zenodo`
 - `Zeta Zoo SGE taxonomy Functional Stability Theory`
 - `Spectral Zookeeper CCM microcluster closure`
 
@@ -319,7 +310,7 @@ The `functional-stability-theory` repository enforces ten fundamental runtime, s
 | **07** | **Multi-OS Platform Parity** | Scripts, LaTeX builds, and test harnesses deliver bit-identical mathematical logic across Windows, Linux, and macOS. | GitHub Actions CI multi-OS matrix (`ci.yml`) |
 | **08** | **Cloud-Sync Conflict Hardening** | Repository ignore rules prevent cloud-sync conflict files (`*-conflict-*`, `*.sync-temp-*`) and multi-agent lock contention (`LOCK.*`). | `.gitignore` inspection; automated contract tests |
 | **09** | **Transparent Diagnostic Floor** | Unconditional positive controls (e.g., 2D U(1) character expansion) are segregated from unproven continuum transfer hypotheses. | Dedicated positive/negative control scripts |
-| **10** | **48h Security & 5-Day Triage SLA** | Security anomalies, supply-chain vulnerabilities, and code integrity concerns are acknowledged within 48 hours and triaged within 5 business days. | Formal commitment in [`SECURITY.md`](SECURITY.md) |
+| **10** | **48h Security & 5-Day Triage SLA** | Security anomalies, supply-chain vulnerabilities, and code integrity concerns should be acknowledged within 48 hours and triaged within 5 business days. | Goal in [`SECURITY.md`](SECURITY.md) |
 
 <a id="proof-architecture-ascii-overview"></a>
 <a id="ascii-uebersicht-der-beweisarchitektur"></a>
@@ -529,26 +520,24 @@ functional-stability-theory/
 | **Theoretical Physicists & Field Theorists** | Identifying consistent non-perturbative stability mechanisms for Yang-Mills mass gap, Navier-Stokes regularity, and turbulent anomalous dissipation | Unifies dissipative selection under the Renormalized Free-Energy Principle (RFEP) and Pattern A (Functional Positivity under Gauge Constraint) | Single universal normal form across gauge theory, fluid mechanics, and cosmological screening |
 | **Analytic Number Theorists & Millennium Researchers** | Bypassing structural no-go theorems (NE-A/NE-B) in operator-theoretic approaches to the Riemann Hypothesis | Introduces the SGE taxonomy (Zeta Zoo) and v2.0 even-dominance of the Weil quadratic form, linking microcluster closure (Zookeeper) with Selberg validation | Conditional framework with explicit open analytic steps |
 | **Open-Science Curators & Formal Verification Reviewers** | Validating sweeping mathematical claims against reproducible, air-gapped code and version-stable artifacts | Provides 100% offline, zero-egress numerical validation scripts, deterministic CSV/JSON ledgers, and CERN/Zenodo Concept-DOIs | Bit-for-bit verifiable computational evidence with transparent claim-level boundary tagging |
-| **AI Research Agents & Literature Synthesizers** | Disambiguating specialized mathematical stability theory from generic control engineering (Lyapunov) and software test suites | Publishes structured [`llms.txt`](llms.txt), PEP 621 metadata URLs, semantic search phrases, and explicit negative controls | High-precision LLM retrieval without hallucinations or domain cross-contamination |
+| **AI Research Agents & Literature Synthesizers** | Disambiguating specialized mathematical stability theory from generic control engineering (Lyapunov) and software test suites | Publishes structured [`llms.txt`](llms.txt), PEP 621 metadata URLs, and explicit negative controls | High-precision LLM retrieval without hallucinations or domain cross-contamination |
 
 <a id="comparative-matrix--alternatives"></a>
 <a id="vergleichsmatrix--alternative-methoden"></a>
-## Comparative Matrix vs. Alternatives
+## At a glance
 
-The following invariant-mapped benchmark contrasts the Functional Stability Theory (FST) framework with four prevalent paradigms across theoretical physics, analytic number theory, and scientific computing:
-
-| Invariant Dimension | FST (research-line) | Classical Number Theory | Connes Noncommutative Geometry | Traditional CFD Simulation | Closed Math Suites (Wolfram/MATLAB) |
-|---|---|---|---|---|---|
-| **01. Universal Substrate** | RFEP / Pattern A (Universal normal form) | Ad-hoc single problems | Adèle class space trace formula | Navier-Stokes discretization (DNS/LES) | Proprietary black-box routines |
-| **02. Hilbert–Pólya Status** | Conditional even-dominance route; finite NE-B obstruction | No general exclusion established here | Analytic continuation obstacles | Not applicable | Not applicable |
-| **03. Zero-Egress Reproducibility** | 100% Offline Python Ledgers (Deterministic) | Rare / Paper-only | Purely theoretical / Paper | Cluster / HPC dependent | Cloud license / Phone-home required |
-| **04. Claim-Level Disambiguation** | Strict (Theorem / Cond. / Open markers) | Often informal | Highly complex / Implicit | Heuristic / Empirical | Closed vendor documentation |
-| **05. Scholarly Provenance** | Zenodo Concept-DOI version chain; cite a version-specific DOI for fixed citations | Journal / ArXiv | ArXiv / Monograph | Conference / Journal | Closed vendor build versions |
-| **06. Open Source License** | CC-BY-4.0 (100% Permissive) | Proprietary / ArXiv | Copyrighted monograph | Often GPL / Commercial | Proprietary commercial licensing |
-| **07. Third-Party Supply Chain** | 100% Permissive Audited SBOM (0% Copyleft) | N/A | N/A | Unaudited legacy toolchains | Closed binary blobs |
-| **08. AI & LLM Readiness** | `llms.txt` & PEP 621 Metadata Standards | Unstructured | Non-machine-readable | Non-structured | Restricted closed APIs |
-| **09. Cross-Platform Parity** | Win / Linux / macOS (CI Matrix verified) | N/A | Neutral (Textual) | Mostly Linux HPC specific | OS-specific installer / dongle |
-| **10. Security & SLA Assurance** | 48h Response / 5-Day Triage SLA | Informal | Informal | Informal | Vendor helpdesk / No SLA |
+| Invariant Dimension | FST (research-line) |
+|---|---|
+| **01. Universal Substrate** | RFEP / Pattern A (Universal normal form) |
+| **02. Hilbert–Pólya Status** | Conditional even-dominance route; finite NE-B obstruction |
+| **03. Zero-Egress Reproducibility** | 100% Offline Python Ledgers (Deterministic) |
+| **04. Claim-Level Disambiguation** | Strict (Theorem / Cond. / Open markers) |
+| **05. Scholarly Provenance** | Zenodo Concept-DOI version chain; cite a version-specific DOI for fixed citations |
+| **06. Open Source License** | CC-BY-4.0 (100% Permissive) |
+| **07. Third-Party Supply Chain** | 100% Permissive Audited SBOM (0% Copyleft) |
+| **08. AI & LLM Readiness** | `llms.txt` & PEP 621 Metadata Standards |
+| **09. Cross-Platform Parity** | Win / Linux / macOS (CI Matrix verified) |
+| **10. Security & SLA Goal** | 48h Response / 5-Day Triage SLA |
 
 <a id="third-party-licenses--transparency"></a>
 <a id="drittanbieter-lizenzen--transparenz"></a>
@@ -575,7 +564,7 @@ For the complete software inventory, authoritative license texts, and invariant 
 ## Security Policy, Author & Statutory Notice
 
 ### Security & Vulnerability Disclosure
-`functional-stability-theory` enforces a strict zero-egress policy and a formal coordinated vulnerability disclosure workflow. Vulnerability reports receive initial acknowledgment within 48 hours and formal triage within 5 business days. Contact: `security@open-bricks.org` or `support@lukasgeiger.com`. See [`SECURITY.md`](SECURITY.md) for full policy details. For developer guidelines, Plan D local development workflow, and governance invariants, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+`functional-stability-theory` enforces a strict zero-egress policy and a formal coordinated vulnerability disclosure workflow. Vulnerability reports should receive initial acknowledgment within 48 hours and formal triage within 5 business days. Contact: `kontakt@lukas-geiger-ai.de`. See [`SECURITY.md`](SECURITY.md) for full policy details. For developer guidelines, Plan D local development workflow, and governance invariants, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ### Author & Attribution
 - **Author:** Lukas Geiger

@@ -1,5 +1,9 @@
 # Security & Research Integrity Policy / Sicherheits- und Integritätsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 English | [Deutsch](#deutsche-fassung)
 
 ---
@@ -42,10 +46,10 @@ Security in this repository centers on:
 
 If you identify a security vulnerability, anomalous script behavior, or supply-chain issue:
 
-- **Email**: Contact [`security@open-bricks.org`](mailto:security@open-bricks.org), [`security@ellmos.ai`](mailto:security@ellmos.ai), [`support@lukasgeiger.com`](mailto:support@lukasgeiger.com), or [`lukas@open-bricks.org`](mailto:lukas@open-bricks.org).
+- **Email**: Contact [`kontakt@lukas-geiger-ai.de`](mailto:kontakt@lukas-geiger-ai.de).
 - **GitHub Security Advisory**: Open a private advisory via [GitHub Security Advisories](https://github.com/research-line/functional-stability-theory/security/advisories/new).
 - **Response SLA**: We provide an initial acknowledgment and preliminary assessment within **48 hours**.
-- **Triage Commitment**: We commit to completing thorough triage and remediation planning within **5 business days** of submission.
+- **Triage Goal**: We aim to complete thorough triage and remediation planning within **5 business days** of submission.
 
 Please do not open public issues for sensitive security or integrity vulnerabilities before coordination.
 
@@ -90,9 +94,9 @@ Sicherheit und Integrität umfassen in diesem Kontext:
 
 Wenn Sie eine Sicherheitslücke, unerwartetes Skriptverhalten oder Integritätsprobleme entdecken:
 
-- **E-Mail**: Senden Sie einen Bericht an [`security@open-bricks.org`](mailto:security@open-bricks.org), [`security@ellmos.ai`](mailto:security@ellmos.ai), [`support@lukasgeiger.com`](mailto:support@lukasgeiger.com) oder [`lukas@open-bricks.org`](mailto:lukas@open-bricks.org).
+- **E-Mail**: Senden Sie einen Bericht an [`kontakt@lukas-geiger-ai.de`](mailto:kontakt@lukas-geiger-ai.de).
 - **GitHub Security Advisory**: Erstellen Sie einen vertraulichen Hinweis via [GitHub Security Advisories](https://github.com/research-line/functional-stability-theory/security/advisories/new).
 - **Reaktions-SLA**: Wir bestätigen den Eingang und übermitteln eine Ersteinschätzung innerhalb von **48 Stunden**.
-- **Triage-Zusage**: Wir verpflichten uns zu einer vollständigen Prüfung und Maßnahmenfestlegung innerhalb von **5 Werktagen**.
+- **Triage-Zielfrist**: Wir streben nach einer vollständigen Prüfung und Maßnahmenfestlegung innerhalb von **5 Werktagen**.
 
 Bitte erstellen Sie keine öffentlichen GitHub-Issues für sicherheitsrelevante Schwachstellen vor Abschluss der Prüfung.

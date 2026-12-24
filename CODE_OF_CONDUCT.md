@@ -29,8 +29,7 @@ Inakzeptables Verhalten umfasst:
 
 Wenn Sie problematisches oder den Standards widersprechendes Verhalten beobachten oder selbst davon betroffen sind, melden Sie dies bitte vertraulich per E-Mail an:
 
-- **E-Mail für Verhaltenskodex:** `conduct@ellmos.ai`
-- **Projektleitung:** `lukas.geiger@outlook.com` / `support@lukasgeiger.com`
+- **E-Mail für Verhaltenskodex:** `kontakt@lukas-geiger-ai.de`
 
 Sensible oder personenbezogene Meldungen dürfen nicht über öffentliche GitHub-Issues oder Pull Requests eingereicht werden. Alle Beschwerden werden vom Projektverantwortlichen (Lukas Geiger) zeitnah, gewissenhaft und diskret geprüft. Verstöße können temporäre oder dauerhafte Ausschlüsse aus dem Repository und seinen Kommunikationskanälen zur Folge haben.
 
@@ -61,8 +60,7 @@ Unacceptable behavior includes:
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be reported confidentially to the maintainer:
 
-- **Code of Conduct Contact:** `conduct@ellmos.ai`
-- **Project Lead:** `lukas.geiger@outlook.com` / `support@lukasgeiger.com`
+- **Code of Conduct Contact:** `kontakt@lukas-geiger-ai.de`
 
 Sensitive reports must never be posted in public GitHub issues or discussions. All complaints will be reviewed promptly, fairly, and confidentially by the maintainer (Lukas Geiger). The project leadership reserves the right and responsibility to remove, edit, or reject comments, commits, code, issues, or pull requests that violate this Code of Conduct, or to temporarily or permanently ban any contributor for behavior deemed inappropriate.
 
